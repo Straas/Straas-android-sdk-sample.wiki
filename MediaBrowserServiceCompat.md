@@ -1,6 +1,6 @@
 [MediaBrowserServiceCompat][mediabrowserservice] is our core to offer all playback functionality and videos information.
 
-We strongly recommend you read [MediaBrowserServiceCompat and the modern media playback app][medium]
+We strongly recommend you read [this article][medium]
 by Ian Lake first.
 It is a royal road to understand how [MediaBrowserServiceCompat][mediabrowserservice]
 and [MediaBrowserCompat][mediabrowser] system work together, how to easy browsing all exciting contents, and how to control everywhere either from bluetooth or UI-side.
