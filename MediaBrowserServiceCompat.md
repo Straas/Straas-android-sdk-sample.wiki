@@ -42,7 +42,7 @@ protected void onDestroy() {
 }
 ```
 
-## Sounds cool, and then?
+## Next steps
 
 So far, we’ve been focusing on the bare minimum needed to get the connection working. After that, you could do two things:
 
