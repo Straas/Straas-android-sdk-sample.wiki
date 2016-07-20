@@ -5,7 +5,7 @@ by Ian Lake first.
 It is a royal road to understand how [MediaBrowserServiceCompat][mediabrowserservice]
 and [MediaBrowserCompat][mediabrowser] system work together, how to easy browsing all exciting contents, and how to control everywhere either from bluetooth or UI-side.
 
-# Connect to the Service
+## Connect to the Service
 
 As you can see, the first step will be to create a [MediaBrowserCompat][mediabrowser] then connect to our `StraasIOService`, which extends [MediaBrowserServiceCompat][mediabrowserservice]. Thankfully, there is a helper class `StraasIOClient` getting things done:
 
@@ -42,7 +42,7 @@ protected void onDestroy() {
 }
 ```
 
-# Sounds cool, and then?
+## Sounds cool, and then?
 
 So far, we’ve been focusing on the bare minimum needed to get the connection working. After that, you could do two things:
 
