@@ -23,7 +23,15 @@ getSupportMediaController().getTransportControls()
           "bipbop_4x3/bipbop_4x3_variant.m3u8"), null);
 ```
 
-The second parameter is `null` currently. If you want to do some extra behavior, e.g. start from 30 secs timestamp, just fill with Bundle in second parameter. We wrap a `MediaControllerCompatHelper` in our sample code to help you execute those actions quickly.
+The second parameter is `null` currently. If you want to do some extra behavior, e.g. start from 30 secs timestamp, just fill with Bundle in second parameter. 
+```java
+Bundle bundle = new Bundle();
+bundle.putLong(StraasIOClient.PLAY_OPTION_SEEK_TIME, positionMs);
+getSupportMediaController().getTransportControls()
+    .playFromMediaId(mediaId, bundle);
+```
+
+We wrap a `MediaControllerCompatHelper` in our sample code to help you execute those actions quickly.
 
 Other common actions just work like a charm such as [_play()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#play()), [_pause()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#pause()), [_stop()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#stop()), [_seekTo()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#seekTo(long)), [_adjustVolume()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#adjustVolume(int, int)), etc.
 
@@ -45,7 +53,10 @@ mStraasClient.setImaHelper(new ImaHelper());
 ```
 When rolling with Ad, the [getActiveQueueItemId()](https://developer.android.com/reference/android/support/v4/media/session/PlaybackStateCompat.html#getActiveQueueItemId()) will be `StraasIOClient.AD_PLAYBACK_ID`.
 
+### Execute our commands or custom actions.
+If you want to get video quality list (e.g. 360p, 720p) or switch current quality to another, we could use [_sendCommand()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#sendCommand(java.lang.String, android.os.Bundle, android.os.ResultReceiver)) and [_sendCustomAction()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#sendCustomAction(java.lang.String, android.os.Bundle)) to achieve these goals.
 
+We wrap a `MediaControllerCompatHelper` in our sample code to help you execute those actions quickly. Call _`MediaControllerCompatHelper.showVideoQualityListDialog(mFragmentActivity)`_ will show a single choice dialog with video quality list, user could switch quality from dialog directly.
 
 
 
