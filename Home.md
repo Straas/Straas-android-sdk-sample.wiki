@@ -40,6 +40,14 @@ protected void onCreate(Bundle savedInstanceState) {
 }
 
 @Override
+protected void onStop() {
+    super.onStop();
+    if (getSupportMediaController() != null) {
+        getSupportMediaController().getTransportControls().pause();
+    }
+}
+
+@Override
 protected void onDestroy() {
     super.onDestroy();
     mMediaBrowser.disconnect();
