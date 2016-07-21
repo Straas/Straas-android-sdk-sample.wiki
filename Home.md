@@ -19,7 +19,6 @@ protected void onCreate(Bundle savedInstanceState) {
             new MediaBrowserCompat.ConnectionCallback() {
                 @Override
                 public void onConnected() {
-                    mMediaBrowser.unsubscribe(mediaBrowser.getRoot());
                     mMediaBrowser.subscribe(mediaBrowser.getRoot(),
                             new SubscriptionCallback() {
                                 @Override
