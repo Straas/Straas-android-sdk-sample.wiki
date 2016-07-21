@@ -4,7 +4,7 @@
 This wiki is your guide to use StraaS Android SDK.
 
 
-Below is an sample demonstrating some of the features of Android SDK. It will try to play the first content with rolling Interactive Media Ads (IMA) in your StraaS management system. This wiki together with the javadoc, explains how each part of the Android SDK works.
+Below is an sample demonstrating some of the features of Android SDK. It will try to play the first content with rolling [Interactive Media Ads (IMA)](https://developers.google.com/interactive-media-ads/) in your StraaS management system. This wiki together with the javadoc, explains how each part of the Android SDK works.
 
 ```java
 private MediaBrowserCompat mMediaBrowser;
