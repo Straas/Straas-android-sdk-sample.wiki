@@ -2,9 +2,10 @@ After [[connect|https://github.com/StraaS/android-sdk-sample/wiki/MediaBrowserSe
 
 ## The power of MediaControllerCompat
 
-With [MediaControllerCompat][mediacontroller], we could do two things:
+With [MediaControllerCompat][mediacontroller], we could do three things:
  * Control playbacks.
  * Get playback information by polling vales or register callback to keep UI synced with Service.
+ * Execute our commands or custom actions.
 
 ### Control playbacks
 Currently we support two starting point to play medias. Use [_playFromMediaId()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#prepareFromMediaId(java.lang.String, android.os.Bundle)) to play all your contents served by StraaS and [_playFromUri()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#prepareFromUri(android.net.Uri, android.os.Bundle)) to play any video link outside StraaS (e.g. [HLS samples](https://developer.apple.com/streaming/examples/)).
@@ -22,7 +23,30 @@ getSupportMediaController().getTransportControls()
           "bipbop_4x3/bipbop_4x3_variant.m3u8"), null);
 ```
 
-Other common actions just work like a charm such as _play()_, _pause()_, _stop()_, _seekTo()_, _adjustVolume()_, etc.
+The second parameter is `null` currently. If you want to do some extra behavior, e.g. start from 30 secs timestamp, just fill with Bundle in second parameter. We wrap a `MediaControllerCompatHelper` in our sample code to help you execute those actions quickly.
+
+Other common actions just work like a charm such as [_play()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#play()), [_pause()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#pause()), [_stop()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#stop()), [_seekTo()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#seekTo(long)), [_adjustVolume()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#adjustVolume(int, int)), etc.
+
+
+### Get playback information
+You could get latest data by polling vales or register callback to keep UI synced with Service.
+* Poll values
+  * get the current metadata with [_getMetadata()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#getMetadata())
+  * get the current playback state with [_getPlaybackState()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#getPlaybackState())
+
+* Register callbacks
+
+    If you want to keep UI synced with Service realtime, call [_registerCallback()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#registerCallback(android.support.v4.media.session.MediaControllerCompat.Callback)) fills your need.
+
+
+**NOTE:** If you enable advertisement integration with our SDK:
+```java
+mStraasClient.setImaHelper(new ImaHelper());
+```
+When rolling with Ad, the [getActiveQueueItemId()](https://developer.android.com/reference/android/support/v4/media/session/PlaybackStateCompat.html#getActiveQueueItemId()) will be `StraasIOClient.AD_PLAYBACK_ID`.
+
+
+
 
 
    [mediabrowserservice]: <https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html>
