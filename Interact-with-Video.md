@@ -44,7 +44,9 @@ You could get latest data by polling vales or register callback to keep UI synce
 
 * Register callbacks
 
-    If you want to keep UI synced with Service realtime, call [_registerCallback()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#registerCallback(android.support.v4.media.session.MediaControllerCompat.Callback)) fills your need.
+  * If you want to keep UI synced with Service realtime, call [_registerCallback()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#registerCallback(android.support.v4.media.session.MediaControllerCompat.Callback)) fills your need.
+
+  * [Buffered position](https://developer.android.com/reference/android/support/v4/media/session/PlaybackStateCompat.html#getBufferedPosition()) may change at any time in the same [state](https://developer.android.com/reference/android/support/v4/media/session/PlaybackStateCompat.html#getState()). 
 
 
 **NOTE:** If you enable advertisement integration with our SDK:
