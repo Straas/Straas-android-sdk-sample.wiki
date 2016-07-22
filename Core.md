@@ -1,4 +1,4 @@
-[MediaBrowserServiceCompat][mediabrowserservice] is our core to offer all playback functionality and videos information.
+[**MediaBrowserServiceCompat**][mediabrowserservice] is our core to offer all playback functionality and videos information.
 
 **We strongly recommend you read [this article][medium]
 by Ian Lake first.**
