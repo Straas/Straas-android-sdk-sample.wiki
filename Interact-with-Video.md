@@ -1,4 +1,4 @@
-After [[connect|https://github.com/StraaS/android-sdk-sample/wiki/MediaBrowserServiceCompat#connect-to-the-service]] to `StraasIOService`[(MediaBrowserServiceCompat)][mediabrowserservice] via `StraasIOClient`, we could use [getSupportMediaController()](https://developer.android.com/reference/android/support/v4/app/FragmentActivity.html#getSupportMediaController()) anywhere within this FragmentActivity (including Fragment, View, etc.).
+After [[connect|https://github.com/StraaS/android-sdk-sample/wiki/Core#connect-to-the-service]] to `StraasIOService`[(MediaBrowserServiceCompat)][mediabrowserservice] via `StraasIOClient`, we could use [getSupportMediaController()](https://developer.android.com/reference/android/support/v4/app/FragmentActivity.html#getSupportMediaController()) anywhere within this FragmentActivity (including Fragment, View, etc.).
 
 ## The power of MediaControllerCompat
 
