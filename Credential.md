@@ -23,7 +23,7 @@ The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(s
 3. Paste your Android certificate in the Android certificate field.
 
 ## Authenticate developer in code
-Create StraasCredential, then fill [Android certificate](https://github.com/StraaS/android-sdk-sample/wiki/Credential/_edit#create-android-certificate) and StraaS account UID to validate developer's identity.
+Create StraasCredential, then fill [Android certificate](https://github.com/StraaS/android-sdk-sample/wiki/Credential#create-android-certificate) and StraaS account UID to validate your identity.
 ```java
 StraasCredential credential = new StraasCredential(context);
 String androidCertificate;
