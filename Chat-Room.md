@@ -1,10 +1,10 @@
 # Overview
-Straas chat room SDK provides a easy way to establish a chat room for user to Real-Time talk.![](http://cultofthepartyparrot.com/parrots/fastparrot.gif)
+StraaS Messaging SDK provides a easy way to establish a Real-Time chat room or message board![](http://cultofthepartyparrot.com/parrots/fastparrot.gif)
 
 # Getting Started
-This shows you how to establish a chat step by step
+This shows you how to establish a chat room step by step
 
-* First of all, you have to initialize [Credential](https://github.com/StraaS/android-sdk-sample/wiki/Credential) module to enable Chat Room
+* First of all, you have to initialize [Credential](https://github.com/StraaS/android-sdk-sample/wiki/Credential) module to enable messag
  SDK.
 
 * Create StraasChatRoom and do initialization to verify your identity in the chat room. You can get the initialization result from the listener callback.
