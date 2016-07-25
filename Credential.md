@@ -33,7 +33,7 @@ String uid;
 */
 credential.validate(uid, androidCertificate, new ResultListener<Void, Error>() {
     @Override
-    public void onError(CredentialError error) {}
+    public void onError(CredentialFailReason reason) {}
 
         @Override
     public void onGetResult(Void void) { }
