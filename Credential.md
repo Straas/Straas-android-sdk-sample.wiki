@@ -1,1 +1,30 @@
 # Overview
+StraaS Credential implements authentication of developer. Only after passing the validation, developer can start using services in StraaS SDK.
+
+# Getting Started
+This shows you how to initialize StraaS Credential module.
+
+## Create Android certificate
+First, you have to create key hashes of your certificate's private key. Please note that the key must be the same as the one that your android app is signed with. You can generate key hashes by the following command.
+
+`keytool -exportcert -alias <alias name> -keystore <keystore file> | openssl sha1 -hex`
+
+And then you will get a string like the following one.
+
+(stdin)= 6d2eb151363ed0a10c53df11b7631e7b2e213b30
+
+The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(stdin)= ") is your Android certificate.
+
+## Paste Android certificate in StraaS CMS
+1. Sign in [StraaS CMS](https://github.com/StraaS/android-sdk-sample/wiki/Credential/).
+2. Open StraaS CMS Dashboard
+3. Paste your Android certificate in the Android certificate field.
+
+## Authenticate developer in code
+
+Initialize StraasCredential in code.
+```java
+StraasCredential credential;
+```
+
+
