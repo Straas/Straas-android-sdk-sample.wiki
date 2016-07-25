@@ -77,7 +77,7 @@ chatRoom.getUsers(200, new ResultListener<User[], Error>() {
     public void onGetResult(User[] users) { }
 });
 
-chatRoom.getMessages(200, new ResultListener<Message[], Error>() {
+chatRoom.getMessages(100, new ResultListener<Message[], Error>() {
 	@Override
     public void onError(Error error) {}
 
