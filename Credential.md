@@ -7,7 +7,9 @@ This shows you how to initialize StraaS Credential module.
 ## Create Android certificate
 First, you have to create key hashes of your certificate's private key. Please note that the key must be the same as the one that your android app is signed with. You can generate key hashes by the following command.
 
-`keytool -exportcert -alias <alias name> -keystore <keystore file> | openssl sha1 -hex`
+```bash
+keytool -exportcert -alias <alias name> -keystore <keystore file> | openssl sha1 -hex
+```
 
 And then you will get a string like the following one.
 
