@@ -1,5 +1,5 @@
 # Overview
-Straas chat room SDK provides a easy way to establish a chat room for user to Real-Time talk.
+Straas chat room SDK provides a easy way to establish a chat room for user to Real-Time talk.![](http://cultofthepartyparrot.com/parrots/fastparrot.gif)
 
 # Getting Started
 This shows you how to establish a chat step by step
