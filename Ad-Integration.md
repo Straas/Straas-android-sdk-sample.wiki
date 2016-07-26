@@ -1,6 +1,6 @@
 If you want to integration with Interactive Media Ads, first include our extension for IMA in _build.gradle_:
 ```java
-compile `io.straas.android.sdk:extension-ima:+`
+compile 'io.straas.android.sdk:extension-ima:+'
 ```
 
 All you have to do is to write this line in java code:
