@@ -68,6 +68,8 @@ EventListener eventListener = new EventListener() {
 }
 ```
 
+### Get users/messages
+
 * After getting in a chat room, you can ues getUsers(...) ,getMessages(...) or other methods to get the information required for setting up your UI.
 
 ```java
@@ -88,6 +90,7 @@ chatRoom.getMessages(100, new ResultListener<Message[], Error>() {
 });
 ```
 
+### Disconnect
 * If you want to leave the chat room, remember to call disconnect(...) method to notify server you leaves.
 
 ```java
