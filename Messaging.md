@@ -5,9 +5,10 @@ StraaS Messaging SDK provides a easy way to establish a Real-Time chat room or m
 ## Getting Started
 This shows you how to establish a chat room step by step
 
-### First of all, you have to initialize [Credential](https://github.com/StraaS/android-sdk-sample/wiki/Credential) module to enable messag
- SDK.
+### Prepared
+First of all, you have to initialize [Credential](https://github.com/StraaS/android-sdk-sample/wiki/Credential) module to enable messaging SDK.
 
+### Connect a chat room
 * Create StraasChatRoom and do initialization to verify your identity in the chat room. You can get the initialization result from the listener callback.
 
 ```java
@@ -21,7 +22,20 @@ chatroom.initialize(new ResultListener<StraasChatRoom, InitializationFailedReaso
     public void onGetResult(StraasChatRoom chatRoom) { }
 });
 ```
-* Create a EventListener to listen events sent from server. After onConnected(...) callback is invoked, it means you are able to receive other events in this listener. For example, when onNewMessage(...) callback is invoked, you would get the newest message. For more detail about Eventlistener, you can read the API document. To enable the EventListener, see next setp.
+* To get in a chat room you have gotten chatId, you have to invoke connect(...) method in StraasChatRoom. You have to put [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in and you can also put [EventLister](https://github.com/StraaS/android-sdk-sample/wiki/Messaging#listen-events) to enable it.
+
+```java
+chatRoom.connect(chatId, identity, eventListener, new ResultListener<Void, Error>() {
+	@Override
+    public void onError(Error error) {}
+
+    	@Override
+    public void onGetResult(Void void) { }
+})
+```
+
+### Listen events
+ Create a EventListener to listen events sent from server. After onConnected(...) callback is invoked, it means you are able to receive other events in this listener. For example, when onNewMessage(...) callback is invoked, you would get the newest message. For more detail about Eventlistener, you can read the API document. To enable the EventListener, see next setp.
 
 ```java
 EventListener eventListener = new EventListener() {
@@ -52,19 +66,6 @@ EventListener eventListener = new EventListener() {
 	@Override
     public void userCount(int memberCount, int guestCount) { }
 }
-```
-
-
-* To get in a specified chat room you have gotten chatId, you have to invoke connect(...) method in StraasChatRoom. You have to put [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in and you can also put EventLister created last step in to enable it.
-
-```java
-chatRoom.connect(chatId, identity, eventListener, new ResultListener<Void, Error>() {
-	@Override
-    public void onError(Error error) {}
-
-    	@Override
-    public void onGetResult(Void void) { }
-})
 ```
 
 * After getting in a chat room, you can ues getUsers(...) ,getMessages(...) or other methods to get the information required for setting up your UI.
