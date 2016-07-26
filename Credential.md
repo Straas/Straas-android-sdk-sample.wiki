@@ -34,16 +34,11 @@ The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(s
 </application>
 ```
 
-## Authenticate developer in code
-Create StraasCredential, then fill [Android certificate](https://github.com/StraaS/android-sdk-sample/wiki/Credential#create-android-certificate) and StraaS account UID to validate your identity.
+## Initialize StraaS SDK 
+This action **MUST** be called before using any of the service module, the behavior of StraaS SDK functions are
+undetermined if this function is not called.
 ```java
-StraasCredential credential = new StraasCredential(context);
-String androidCertificate;
-String uid;
-/*
- Fill uid and androidCertificate
-*/
-credential.validate(uid, androidCertificate, new ResultListener<Void, Error>() {
+StraasSdk.initialize(new ResultListener<Void, Error>() {
     @Override
     public void onError(CredentialFailReason reason) {}
 
