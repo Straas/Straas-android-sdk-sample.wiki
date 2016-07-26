@@ -1,10 +1,11 @@
 # Overview
-Identity provides a interface for developers to put user's JWT in for authentication.
+Identity represents a user known by StraaS server.
 
+* If you want to distinguish users, you can put StraaS member token in. Use two steps below to create a StraaS member token.
+ * [Create a StraaS member](https://github.com/StraaS/web-document/wiki/Register-a-member-avatar-in-StraaS#create-a-new-member)
+ * [Create Straas member token](https://github.com/StraaS/web-document/wiki/Create-Member-Token)
+* If the user is a guest, then set `JWT` to null;
 ```java
-String JWT;
-/*
-Get JWT from your own server
-*/
+String JWT = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcHBfaWQiOjEsImV4cCI6MTQ2NzM0OTMyOX0.5tVqlHFU5ZooFlgNWyNTz5ZfVLV8veDjYqBtGb3HnAI";
 Identity = new Identity(JWT);
 ```
