@@ -1,4 +1,5 @@
 SDK component
+* [Initialize SDK](https://github.com/StraaS/android-sdk-sample/wiki/Credential)
 * Media browser and playback
  * [Core](https://github.com/StraaS/android-sdk-sample/wiki/Core)
  * [Interact with video](https://github.com/StraaS/android-sdk-sample/wiki/Interact-with-Video)
