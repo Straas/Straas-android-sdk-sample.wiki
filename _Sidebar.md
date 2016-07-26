@@ -9,4 +9,4 @@ SDK component
 * [Messaging](https://github.com/StraaS/android-sdk-sample/wiki/Messaging)
  * [Connect to a chat room](https://github.com/StraaS/android-sdk-sample/wiki/Messaging#connect-to-a-chat-room)
  * [Get users/messages](https://github.com/StraaS/android-sdk-sample/wiki/Messaging#get-usersmessages)
- * [Listen events])https://github.com/StraaS/android-sdk-sample/wiki/Messaging#listen-events)
+ * [Listen events](https://github.com/StraaS/android-sdk-sample/wiki/Messaging#listen-events)
