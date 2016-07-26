@@ -14,7 +14,7 @@ StraasChatRoom chatRoom = new StraasChatRoom();
 
 chatroom.initialize(new ResultListener<StraasChatRoom, InitializationFailedReason>() {
 	@Override
-    public void onError(Error error) {}
+    public void onError(Error error) { }
 
 	@Override
     public void onGetResult(StraasChatRoom chatRoom) { }
