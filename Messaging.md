@@ -9,20 +9,20 @@ This shows you how to establish a chat room step by step
 First of all, you have to initialize [Credential](https://github.com/StraaS/android-sdk-sample/wiki/Credential) module to enable messaging SDK.
 
 ### Connect to a chat room
-* Create StraasChatRoom and do initialization to verify your identity in the chat room. You can get the initialization result from the listener callback.
+* Create ChatRoomManager and do initialization to verify your identity in the chat room. You can get the initialization result from the listener callback.
 
 ```java
-StraasChatRoom chatRoom = new StraasChatRoom();
+ChatRoomManager chatroom = new ChatRoomManager();
 
-chatroom.initialize(new ResultListener<StraasChatRoom, InitializationFailedReason>() {
+chatroom.initialize(new ResultListener<ChatRoomManager, InitializationFailedReason>() {
 	@Override
     public void onError(Error error) { }
 
 	@Override
-    public void onSuccess(StraasChatRoom chatRoom) { }
+    public void onSuccess(ChatRoomManager chatRoom) { }
 });
 ```
-* To get in a chat room you have gotten chatId, you have to invoke connect(...) method in StraasChatRoom. You have to put [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in to represent the user connectting the chat room.
+* To get in a chat room you have gotten chatId, you have to invoke connect(...) method. You have to put [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in to represent the user connectting the chat room.
 
 ```java
 chatRoom.connect(chatId, identity, new ResultListener<Void, Error>() {
@@ -58,7 +58,7 @@ chatRoom.getMessages(100, new ResultListener<Message[], Error>() {
 ```
 
 ### Listen events
-Create a EventListener to listen events sent from server. You can use setListener(...) method to set listener to StraasChatRoom. After onConnected(...) callback is invoked, it means you are able to receive other events in this listener. For example, when onNewMessage(...) callback is invoked, you would get the newest message. For more detail about Eventlistener, you can read the API document.
+Create a EventListener to listen events sent from server. You can use setListener(...) method to set listener to ChatRoomManager. After onConnected(...) callback is invoked, it means you are able to receive other events in this listener. For example, when onNewMessage(...) callback is invoked, you would get the newest message. For more detail about Eventlistener, you can read the API document.
 
 ```java
 chatRoom.setListener(eventListener);
