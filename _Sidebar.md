@@ -1,10 +1,9 @@
 SDK component
 * Media browser and playback
-  * [Core](https://github.com/StraaS/android-sdk-sample/wiki/Core)
-  * [Interact with video](https://github.com/StraaS/android-sdk-sample/wiki/Interact-with-Video)
-  * [Ad integration](https://github.com/StraaS/android-sdk-sample/wiki/Ad-Integration)
-  * [Browse items](https://github.com/StraaS/android-sdk-sample/wiki/Browse-items)
-
+ * [Core](https://github.com/StraaS/android-sdk-sample/wiki/Core)
+ * [Interact with video](https://github.com/StraaS/android-sdk-sample/wiki/Interact-with-Video)
+ * [Ad integration](https://github.com/StraaS/android-sdk-sample/wiki/Ad-Integration)
+ * [Browse items](https://github.com/StraaS/android-sdk-sample/wiki/Browse-items)
 * [Chat room](https://github.com/StraaS/android-sdk-sample/wiki/Messaging)
  * [Connect to a chat room](https://github.com/StraaS/android-sdk-sample/wiki/Messaging#connect-to-a-chat-room)
  * [Get users/messages](https://github.com/StraaS/android-sdk-sample/wiki/Messaging#get-usersmessages)
