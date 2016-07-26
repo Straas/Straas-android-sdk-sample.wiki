@@ -50,7 +50,7 @@ chatRoom.getUsers(200, new ResultListener<User[], Error>() {
 
 chatRoom.getMessages(100, new ResultListener<Message[], Error>() {
 	@Override
-    public void onError(Error error) {}
+    public void onError(Error error) { }
 
 	@Override
     public void onSuccess(Message[] messages) { }
@@ -70,7 +70,7 @@ chatRoom.setListener(eventListener);
 ```java
 chatRoom.disconnect(new ResultListener<Void, Error>() {
 	@Override
-    public void onError(Error error) {}
+    public void onError(Error error) { }
 
 	@Override
     public void onSuccess(Void result) { }
