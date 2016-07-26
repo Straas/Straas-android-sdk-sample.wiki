@@ -6,4 +6,4 @@ SDK component
   * [Browse items](https://github.com/StraaS/android-sdk-sample/wiki/Browse-items)
 
 ## Chat room
- [Messaging](https://github.com/StraaS/android-sdk-sample/wiki/Messaging)
+ * [Messaging](https://github.com/StraaS/android-sdk-sample/wiki/Messaging)
