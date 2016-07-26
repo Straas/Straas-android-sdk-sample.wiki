@@ -16,7 +16,7 @@ private StraasMediaCore mMediaCore;
 protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     // The usual setContentView, etc
-ResultListener<Void, Error> listener = new ResultListener<Void, Error>() {
+    ResultListener<Void, Error> listener = new ResultListener<Void, Error>() {
         @Override
         public void onError(CredentialFailReason reason) {}
     
