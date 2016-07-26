@@ -42,7 +42,7 @@ chatRoom.connect(chatId, identity, new ResultListener<Void, Error>() {
 ```java
 chatRoom.getUsers(200, new ResultListener<User[], Error>() {
 	@Override
-    public void onError(Error error) {}
+    public void onError(Error error) { }
 
 	@Override
     public void onSuccess(User[] users) { }
