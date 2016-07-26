@@ -34,6 +34,29 @@ chatRoom.connect(chatId, identity, eventListener, new ResultListener<Void, Error
 })
 ```
 
+
+### Get users/messages
+
+* After getting in a chat room, you can ues getUsers(...) ,getMessages(...) or other methods to get the information required for setting up your UI.
+
+```java
+chatRoom.getUsers(200, new ResultListener<User[], Error>() {
+	@Override
+    public void onError(Error error) {}
+
+	@Override
+    public void onGetResult(User[] users) { }
+});
+
+chatRoom.getMessages(100, new ResultListener<Message[], Error>() {
+	@Override
+    public void onError(Error error) {}
+
+	@Override
+    public void onGetResult(Message[] messages) { }
+});
+```
+
 ### Listen events
  Create a EventListener to listen events sent from server. It's required in connect(...) method introduced in [last step](https://github.com/StraaS/android-sdk-sample/wiki/Messaging#connect-a-chat-room). After onConnected(...) callback is invoked, it means you are able to receive other events in this listener. For example, when onNewMessage(...) callback is invoked, you would get the newest message. For more detail about Eventlistener, you can read the API document.
 
@@ -66,28 +89,6 @@ EventListener eventListener = new EventListener() {
 	@Override
     public void userCount(int memberCount, int guestCount) { }
 }
-```
-
-### Get users/messages
-
-* After getting in a chat room, you can ues getUsers(...) ,getMessages(...) or other methods to get the information required for setting up your UI.
-
-```java
-chatRoom.getUsers(200, new ResultListener<User[], Error>() {
-	@Override
-    public void onError(Error error) {}
-
-	@Override
-    public void onGetResult(User[] users) { }
-});
-
-chatRoom.getMessages(100, new ResultListener<Message[], Error>() {
-	@Override
-    public void onError(Error error) {}
-
-	@Override
-    public void onGetResult(Message[] messages) { }
-});
 ```
 
 ### Disconnect
