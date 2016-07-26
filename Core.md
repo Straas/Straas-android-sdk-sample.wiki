@@ -7,38 +7,48 @@ and [MediaBrowserCompat][mediabrowser] system work together, how to easy browsin
 
 ## Connect to the Service
 
-As you can see, the first step will be to create a [MediaBrowserCompat][mediabrowser] then connect to our `StraasIOService`, which extends [MediaBrowserServiceCompat][mediabrowserservice]. Thankfully, there is a helper class `StraasIOClient` getting things done:
+As you can see, the first step will be to create a [MediaBrowserCompat][mediabrowser] then connect to our `StraasIOService`, which extends [MediaBrowserServiceCompat][mediabrowserservice]. Thankfully, there is a helper class `StraasMediaCore` getting things done:
 
 ```java
-private StraasIOClient mStraasIOClient;
+private StraasMediaCore mMediaCore;
 
 @Override
 protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     // The usual setContentView, etc
-    // Now create the MediaBrowserCompat using StraasIOClient class
-    mStraasIOClient = new StraasIOClient(
-            // A Context which has to be FragmentActivity, to allow you to use
-            // getSupportMediaController() anywhere after successful connecting to MediaBrowserServiceCompat
-            this,
-            // Pass a connection callback so that we could tell you whether connection is successful or not
-            new MediaBrowserCompat.ConnectionCallback() {
-              @Override
-              public void onConnected() {
-                // Now you could use getSupportMediaController() anywhere!
-                // e.g. getSupportMediaController().getTransportControls().playFromMediaId("5aCtv82p", null);
-
-              }
+ResultListener<Void, Error> listener = new ResultListener<Void, Error>() {
+        @Override
+        public void onError(CredentialFailReason reason) {}
+    
+        @Override
+        public void onGetResult(Void void) {
+            // Initialization success!
+            // Now create the MediaBrowserCompat using StraasMediaCore class
+            mMediaCore = new StraasMediaCore(
+               // A Context which has to be FragmentActivity, to allow you to use
+               // getSupportMediaController() anywhere after successful connecting to MediaBrowserServiceCompat
+               this,
+               // Pass a connection callback so that we could tell you whether connection is successful or not
+                new MediaBrowserCompat.ConnectionCallback() {
+                    @Override
+                    public void onConnected() {
+                      // Now you could use getSupportMediaController() anywhere!
+                      // e.g. getSupportMediaController().getTransportControls().playFromMediaId("5aCtv82p", null);
+                    }
             });
-    // Now we could get the MediaBrowserCompat, it's time to connect!        
-    mStraasIOClient.getMediaBrowser().connect();
+            // Now we could get the MediaBrowserCompat, it's time to connect!        
+            mMediaCore.getMediaBrowser().connect();
+        }
+    };
+    // Be sure to initialize our SDK first!
+    StraasSdk.initialize(this, listener);
 }
 
 @Override
 protected void onDestroy() {
     super.onDestroy();
     // Don't forget to disconnect to say good-bye!
-    mStraasIOClient.getMediaBrowser().disconnect();
+    mMediaCore.getMediaBrowser().disconnect();
 }
 ```
 
