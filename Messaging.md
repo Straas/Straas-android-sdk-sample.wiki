@@ -1,6 +1,7 @@
 ## Overview
 StraaS Messaging SDK provides a easy way to establish a Real-Time chat room or message board![](http://cultofthepartyparrot.com/parrots/fastparrot.gif)
 
+
 ## Getting Started
 This shows you how to establish a chat room step by step
 
