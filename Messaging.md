@@ -22,10 +22,10 @@ chatroom.initialize(new ResultListener<StraasChatRoom, InitializationFailedReaso
     public void onSuccess(StraasChatRoom chatRoom) { }
 });
 ```
-* To get in a chat room you have gotten chatId, you have to invoke connect(...) method in StraasChatRoom. You have to put [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in and you can also put [EventLister](https://github.com/StraaS/android-sdk-sample/wiki/Messaging#listen-events) to enable it.
+* To get in a chat room you have gotten chatId, you have to invoke connect(...) method in StraasChatRoom. You have to put [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in to represent the user connectting the chat room.
 
 ```java
-chatRoom.connect(chatId, identity, eventListener, new ResultListener<Void, Error>() {
+chatRoom.connect(chatId, identity, new ResultListener<Void, Error>() {
 	@Override
     public void onError(Error error) { }
 
