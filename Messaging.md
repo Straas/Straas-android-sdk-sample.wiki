@@ -58,7 +58,7 @@ chatRoom.getMessages(100, new ResultListener<Message[], Error>() {
 ```
 
 ### Listen events
- Create a EventListener to listen events sent from server. It's required in connect(...) method introduced [before](https://github.com/StraaS/android-sdk-sample/wiki/Messaging#connect-a-chat-room). After onConnected(...) callback is invoked, it means you are able to receive other events in this listener. For example, when onNewMessage(...) callback is invoked, you would get the newest message. For more detail about Eventlistener, you can read the API document.
+ Create a EventListener to listen events sent from server. It's required in connect(...) method introduced [before](https://github.com/StraaS/android-sdk-sample/wiki/Messaging#connect-to-a-chat-room). After onConnected(...) callback is invoked, it means you are able to receive other events in this listener. For example, when onNewMessage(...) callback is invoked, you would get the newest message. For more detail about Eventlistener, you can read the API document.
 
 ```java
 EventListener eventListener = new EventListener() {
