@@ -23,8 +23,8 @@ The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(s
 3. Paste your Android certificate in the Android certificate field.
 
 ## Add StraaS App ID
-1. Open your strings.xml file. Example path: /app/src/main/res/values/strings.xml.
-2. Add a new string with the name straas_app_id and value as your StraaS App ID.
+1. Open your `strings.xml` file. Example path: /app/src/main/res/values/strings.xml.
+2. Add a new string with the name _**straas_app_id**_ and value as your StraaS App ID.
 3. Add a meta-data element to the application element:
 ```xml
 <application android:label="@string/app_name" ...>
