@@ -22,6 +22,18 @@ The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(s
 2. Open StraaS CMS Dashboard
 3. Paste your Android certificate in the Android certificate field.
 
+## Add StraaS App ID
+1. Open your strings.xml file. Example path: /app/src/main/res/values/strings.xml.
+2. Add a new string with the name straas_app_id and value as your StraaS App ID.
+3. Add a meta-data element to the application element:
+```xml
+<application android:label="@string/app_name" ...>
+    ...
+    <meta-data android:name="io.straas.sdk.ApplicationId" android:value="@string/straas_app_id"/>
+    ...
+</application>
+```
+
 ## Authenticate developer in code
 Create StraasCredential, then fill [Android certificate](https://github.com/StraaS/android-sdk-sample/wiki/Credential#create-android-certificate) and StraaS account UID to validate your identity.
 ```java
