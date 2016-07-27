@@ -12,14 +12,14 @@ First of all, you have to initialize [Credential](https://github.com/StraaS/andr
 * Create ChatRoomManager and do initialization to verify your identity in the chat room. You can get the initialization result from the listener callback.
 
 ```java
-ChatRoomManager chatroom = new ChatRoomManager();
-
-chatroom.initialize(new ResultListener<ChatRoomManager, InitializationFailedReason>() {
+ChatRoomManager.initialize(new ResultListener<ChatRoomManager, InitializationFailedReason>() {
 	@Override
     public void onFailure(InitializationFailedReason reason) { }
 
 	@Override
-    public void onSuccess(ChatRoomManager chatRoom) { }
+    public void onSuccess(ChatRoomManager chatRoom) {
+        // Keep your ChatRoomManager
+    }
 });
 ```
 * To get in a chat room you have gotten chatId, you have to invoke connect(...) method. You have to put [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in to represent the user connectting the chat room.
