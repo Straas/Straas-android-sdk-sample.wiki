@@ -30,7 +30,7 @@ chatRoom.connect(chatId, identity, new ResultListener<Void, Error>() {
     public void onError(Error error) { }
 
     	@Override
-    public void onSuccess(ChatRoomInfo chatroomInfo) { }
+    public void onSuccess(ChatRoomInfo info) { }
 });
 ```
 
