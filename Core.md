@@ -46,6 +46,24 @@ protected void onDestroy() {
 }
 ```
 
+## StraasMediaCore API
+
+StraasMediaCore is basically a MediaBrowserCompat generator, it helps you to set the right params we need such as the Service name, SDK credential, player view, user identity, etc. Some of them are optional.
+
+* _`setUiContainer`_ 
+
+  Means that where the video & ad render to, `StraasPlayerView` implement the `UiContainer` interface, you could just put it in this API, then it would show video & ad with default player UI. If you want to your own UI, use `StraasPlayerView` API or implement the `UiContainer`.
+
+* _`setImaHelper`_ 
+
+  Only if you need [Interactive Media Ads(IMA) intergration](https://github.com/StraaS/android-sdk-sample/wiki/Ad-Integration).
+
+* _`setIdentity`_
+
+  You have to put [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in to represent the user, or he/she will be guest.
+
+  Set different Identity after connected to StraasMediaService will cause whole service data **reset**, including the playback currently playing.
+
 ## Next steps
 
 So far, we’ve been focusing on the bare minimum needed to get the connection working. After that, you could do two things:
