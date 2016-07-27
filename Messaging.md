@@ -16,7 +16,7 @@ ChatRoomManager chatroom = new ChatRoomManager();
 
 chatroom.initialize(new ResultListener<ChatRoomManager, InitializationFailedReason>() {
 	@Override
-    public void onError(Error error) { }
+    public void onFailure(Error error) { }
 
 	@Override
     public void onSuccess(ChatRoomManager chatRoom) { }
@@ -27,7 +27,7 @@ chatroom.initialize(new ResultListener<ChatRoomManager, InitializationFailedReas
 ```java
 chatRoom.connect(chatId, identity, new ResultListener<Void, Error>() {
 	@Override
-    public void onError(Error error) { }
+    public void onFailure(Error error) { }
 
     	@Override
     public void onSuccess(ChatRoomInfo info) { }
@@ -42,7 +42,7 @@ chatRoom.connect(chatId, identity, new ResultListener<Void, Error>() {
 ```java
 chatRoom.getUsers(200, new ResultListener<User[], Error>() {
 	@Override
-    public void onError(Error error) { }
+    public void onFailure(Error error) { }
 
 	@Override
     public void onSuccess(User[] users) { }
@@ -50,7 +50,7 @@ chatRoom.getUsers(200, new ResultListener<User[], Error>() {
 
 chatRoom.getMessages(100, new ResultListener<Message[], Error>() {
 	@Override
-    public void onError(Error error) { }
+    public void onFailure(Error error) { }
 
 	@Override
     public void onSuccess(Message[] messages) { }
@@ -70,7 +70,7 @@ chatRoom.setListener(eventListener);
 ```java
 chatRoom.disconnect(new ResultListener<Void, Error>() {
 	@Override
-    public void onError(Error error) { }
+    public void onFailure(Error error) { }
 
 	@Override
     public void onSuccess(Void result) { }
