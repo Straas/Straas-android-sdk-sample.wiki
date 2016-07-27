@@ -1,5 +1,7 @@
 SDK component
-* [SDK Credential](https://github.com/StraaS/android-sdk-sample/wiki/Credential)
+* Security
+ * [SDK Credential](https://github.com/StraaS/android-sdk-sample/wiki/Credential)
+ * [User Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity)
 * [Media browser and playback](https://github.com/StraaS/android-sdk-sample/wiki/Media-browser-and-playback)
  * [Core](https://github.com/StraaS/android-sdk-sample/wiki/Core)
  * [Interact with video](https://github.com/StraaS/android-sdk-sample/wiki/Interact-with-Video)
