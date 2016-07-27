@@ -34,18 +34,4 @@ The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(s
 </application>
 ```
 
-## Initialize StraaS SDK 
-This action **MUST** be called before using any of the service module, the behavior of StraaS SDK functions are
-undetermined if this function is not called.
-```java
-StraasSdk.initialize(new ResultListener<Void, Error>() {
-    @Override
-    public void onError(CredentialFailReason reason) {}
-
-        @Override
-    public void onGetResult(Void void) { }
-});
-
-```
-
 
