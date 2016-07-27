@@ -16,7 +16,7 @@ What exactly the `extractPageToken()` does is under below, we put a page token a
 ```java
 public static String extractPageToken(@NonNull List<MediaItem> items) {
     return items.get(items.size() - 1)
-            .getDescription().getExtras().getString(StraasIOClient.KEY_PAGE_TOKEN);
+            .getDescription().getExtras().getString(StraasMediaCore.KEY_PAGE_TOKEN);
 }
 ```
 
