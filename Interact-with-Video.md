@@ -1,4 +1,4 @@
-After [[connect|https://github.com/StraaS/android-sdk-sample/wiki/Core#connect-to-the-service]] to `StraasIOService`[(MediaBrowserServiceCompat)][mediabrowserservice] via `StraasIOClient`, we could use [getSupportMediaController()](https://developer.android.com/reference/android/support/v4/app/FragmentActivity.html#getSupportMediaController()) anywhere within this FragmentActivity (including Fragment, View, etc.).
+After [[connect|https://github.com/StraaS/android-sdk-sample/wiki/Core#connect-to-the-service]] to `StraasMediaService`[(MediaBrowserServiceCompat)][mediabrowserservice] via `StraasMediaCore`, we could use [getSupportMediaController()](https://developer.android.com/reference/android/support/v4/app/FragmentActivity.html#getSupportMediaController()) anywhere within this FragmentActivity (including Fragment, View, etc.).
 
 ## The power of MediaControllerCompat
 
@@ -26,7 +26,7 @@ getSupportMediaController().getTransportControls()
 The second parameter is `null` currently. If you want to do some extra behavior, e.g. start from 30 secs timestamp, just fill with Bundle in second parameter. 
 ```java
 Bundle bundle = new Bundle();
-bundle.putLong(StraasIOClient.PLAY_OPTION_SEEK_TIME, positionMs);
+bundle.putLong(StraasMediaCore.PLAY_OPTION_SEEK_TIME, positionMs);
 getSupportMediaController().getTransportControls()
     .playFromMediaId(mediaId, bundle);
 ```
@@ -53,7 +53,7 @@ You could get latest data by polling vales or register callback to keep UI synce
 ```java
 mStraasClient.setImaHelper(new ImaHelper());
 ```
-When rolling with Ad, the [getActiveQueueItemId()](https://developer.android.com/reference/android/support/v4/media/session/PlaybackStateCompat.html#getActiveQueueItemId()) will be `StraasIOClient.AD_PLAYBACK_ID`.
+When rolling with Ad, the [getActiveQueueItemId()](https://developer.android.com/reference/android/support/v4/media/session/PlaybackStateCompat.html#getActiveQueueItemId()) will be `StraasMediaCore.AD_PLAYBACK_ID`.
 
 ### Execute our commands or custom actions.
 If you want to get video quality list (e.g. 360p, 720p) or switch current quality to another, we could use [_sendCommand()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#sendCommand(java.lang.String, android.os.Bundle, android.os.ResultReceiver)) and [_sendCustomAction()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#sendCustomAction(java.lang.String, android.os.Bundle)) to achieve these goals.
