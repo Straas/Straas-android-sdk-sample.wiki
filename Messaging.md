@@ -25,7 +25,7 @@ chatroom.initialize(new ResultListener<ChatRoomManager, InitializationFailedReas
 * To get in a chat room you have gotten chatId, you have to invoke connect(...) method. You have to put [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in to represent the user connectting the chat room.
 
 ```java
-chatRoom.connect(chatId, identity, new ResultListener<Void, Error>() {
+chatRoom.connect(chatId, identity, new ResultListener<ChatRoomInfo, Error>() {
 	@Override
     public void onFailure(Error error) { }
 
