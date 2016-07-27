@@ -7,7 +7,7 @@ and [MediaBrowserCompat][mediabrowser] system work together, how to easy browsin
 
 ## Connect to the Service
 
-As you can see, the first step will be to create a [MediaBrowserCompat][mediabrowser] then connect to our `StraasIOService`, which extends [MediaBrowserServiceCompat][mediabrowserservice]. Thankfully, there is a helper class `StraasMediaCore` getting things done:
+As you can see, the first step will be to create a [MediaBrowserCompat][mediabrowser] then connect to our `StraasMediaService`, which extends [MediaBrowserServiceCompat][mediabrowserservice]. Thankfully, there is a helper class `StraasMediaCore` getting things done:
 
 ```java
 private StraasMediaCore mMediaCore;
@@ -51,7 +51,7 @@ protected void onDestroy() {
 So far, we’ve been focusing on the bare minimum needed to get the connection working. After that, you could do two things:
 
 * Browsing 
- * Browse media content offered by our `StraasIOService`[(MediaBrowserServiceCompat)][mediabrowserservice].
+ * Browse media content offered by our `StraasMediaService`[(MediaBrowserServiceCompat)][mediabrowserservice].
 * Using [MediaControllerCompat][mediacontroller] 
  * Control playbacks.
  * Get playback information by polling vales or register callback to keep UI synced with Service.
