@@ -4,7 +4,7 @@
 This wiki is your guide to use StraaS Android SDK.
 This wiki together with the javadoc, explains how each part of the Android SDK works.
 
-* [Initialize SDK](https://github.com/StraaS/android-sdk-sample/wiki/Credential)
+* [SDK Credential](https://github.com/StraaS/android-sdk-sample/wiki/Credential)
 * [Media browser and playback](https://github.com/StraaS/android-sdk-sample/wiki/Media-browser-and-playback)
  * [Core](https://github.com/StraaS/android-sdk-sample/wiki/Core)
  * [Interact with video](https://github.com/StraaS/android-sdk-sample/wiki/Interact-with-Video)
