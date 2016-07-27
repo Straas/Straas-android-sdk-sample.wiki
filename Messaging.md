@@ -22,7 +22,7 @@ ChatRoomManager.initialize(new ResultListener<ChatRoomManager, InitializationFai
     }
 });
 ```
-* To get in a chat room you have gotten chatId, you have to invoke connect(...) method. You have to put [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in to represent the user connectting the chat room.
+* To get in a chat room you have gotten chatId, you can invoke connect(...) method. You have to put [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in to represent the user connecting the chat room.
 
 ```java
 chatRoom.connect(chatId, identity, new ResultListener<ChatRoomInfo, Error>() {
