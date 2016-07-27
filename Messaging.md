@@ -9,7 +9,7 @@ This shows you how to establish a chat room step by step
 First of all, you have to initialize [Credential](https://github.com/StraaS/android-sdk-sample/wiki/Credential) module to enable messaging SDK.
 
 ### Connect to a chat room
-* Create ChatRoomManager and do initialization to verify your identity in the chat room. You can get the initialization result from the listener callback.
+* Create ChatRoomManager and do initialization. This method will check if you are authorized developer. You can get the initialization result from the listener callback.
 
 ```java
 ChatRoomManager.initialize(new ResultListener<ChatRoomManager, InitializationFailedReason>() {
