@@ -16,7 +16,7 @@ ChatRoomManager chatroom = new ChatRoomManager();
 
 chatroom.initialize(new ResultListener<ChatRoomManager, InitializationFailedReason>() {
 	@Override
-    public void onFailure(Error error) { }
+    public void onFailure(InitializationFailedReason reason) { }
 
 	@Override
     public void onSuccess(ChatRoomManager chatRoom) { }
