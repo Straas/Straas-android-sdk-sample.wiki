@@ -40,7 +40,7 @@ chatRoom.connect(chatId, identity, new ResultListener<ChatRoomInfo, Error>() {
 * After getting in a chat room, you can ues getUsers(...) ,getMessages(...) or other methods to get the information required for setting up your UI.
 
 ```java
-chatRoom.getUsers(200, new ResultListener<User[], Error>() {
+chatRoom.getUsers(40, new ResultListener<User[], Error>() {
 	@Override
     public void onFailure(Error error) { }
 
@@ -48,7 +48,7 @@ chatRoom.getUsers(200, new ResultListener<User[], Error>() {
     public void onSuccess(User[] users) { }
 });
 
-chatRoom.getMessages(100, new ResultListener<Message[], Error>() {
+chatRoom.getMessages(40, new ResultListener<Message[], Error>() {
 	@Override
     public void onFailure(Error error) { }
 
