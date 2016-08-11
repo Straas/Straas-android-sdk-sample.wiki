@@ -22,7 +22,7 @@ ChatRoomManager.initialize(new ResultListener<ChatRoomManager, InitializationFai
     }
 });
 ```
-* To get in a chat room, you can invoke connect(...) method and put. You have to put target channel in and [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in to represent the user connecting to the chat room. You have to put EventListener in it to listen events, then you will able to get the connection result(onConnected(...) or onError(...)) from it.
+* To get in a chat room, you can invoke connect(...) method and put. You have to put target channel in and [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in to represent the user connecting to the chat room. You have to put [EventListener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging#listen-events) in it to listen events, then you will able to get the connection result(onConnected(...) or onError(...)) from it.
 
 ```java
 chatRoom.connect(channel, identity, true, mEventListener);
@@ -51,11 +51,7 @@ chatRoom.getMessages(40, new ResultListener<Message[], Error>() {
 ```
 
 ### Listen events
-Create a EventListener to listen events sent from server. You have to set listener when you connect to a chat room. After onConnected(...) callback is invoked, it means you are able to receive other events in this listener. For example, when onNewMessage(...) callback is invoked, you would get the real-time messages. For more detail about Eventlistener, you can read the API document.
-
-```java
-chatRoom.setListener(eventListener);
-```
+Create a EventListener to listen connection result and events sent from server. You have to set listener when you connect to a chat room. For example, when onNewMessage(...) callback is invoked, you would get the real-time messages. For more detail about Eventlistener, you can read the API document.
 
 ### Disconnect
 * If you want to leave the chat room, remember to call disconnect(...) method to notify server you leaves.
