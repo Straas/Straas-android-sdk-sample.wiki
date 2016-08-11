@@ -25,7 +25,7 @@ ChatRoomManager.initialize(new ResultListener<ChatRoomManager, InitializationFai
 * To get in a chat room you have gotten chatId, you can invoke connect(...) method. You have to put [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in to represent the user connecting the chat room.
 
 ```java
-chatRoom.connect(chatId, identity, new ResultListener<ChatRoomInfo, Error>() {
+chatRoom.connect(chatId, identity, true, new ResultListener<ChatRoomInfo, Error>() {
 	@Override
     public void onFailure(Error error) { }
 
@@ -68,13 +68,7 @@ chatRoom.setListener(eventListener);
 * If you want to leave the chat room, remember to call disconnect(...) method to notify server you leaves.
 
 ```java
-chatRoom.disconnect(new ResultListener<Void, Error>() {
-	@Override
-    public void onFailure(Error error) { }
-
-	@Override
-    public void onSuccess(Void result) { }
-});
+chatRoom.disconnect();
 ```
 
 You can see API documents for more details.
