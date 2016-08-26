@@ -54,7 +54,7 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
 
 ### Connect to a chat room
 
-* After getting ChatroomView in activity, you can invoke connectChatroom(...) to receive messages, or use getChatRoomManager() to learn more chat room information.
+* After getting ChatroomView in activity, you can invoke connectChatroom(...) to receive messages, or to get [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) by invoking getChatRoomManager() to learn more information.
 
 ```java
 @Override
