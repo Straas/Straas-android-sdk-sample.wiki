@@ -15,7 +15,7 @@ compile 'io.straas.android.sdk:straas-messaging-ui:+'
 ```
 
 ### Create a chat room ui
-Chatroom UI SDK provides ChatroomView widget to establish a chat room ui.
+Chatroom UI SDK provides `ChatroomView` widget to establish a chat room ui.
 
 * First, define ChatroomView in activity layout. (ex: activity_main.xml)
 
