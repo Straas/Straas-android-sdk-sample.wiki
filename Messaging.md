@@ -6,7 +6,7 @@ StraaS Messaging SDK provides a easy way to establish a Real-Time chat room or m
 This shows you how to establish a chat room step by step
 
 ### Prepared
-First of all, you have to [fill up our SDK credential](https://github.com/StraaS/android-sdk-sample/wiki/Credential) to enable messaging SDK.
+First of all, you have to fill up [Straas SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable messaging SDK.
 
 ### Connect to a chat room
 * Create ChatRoomManager and do initialization. This method will check if developer has passed [credential](https://github.com/StraaS/android-sdk-sample/wiki/Credential). You can get the initialization result from the listener callback.
