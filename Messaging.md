@@ -152,7 +152,7 @@ chatroom.setChatroomStatusListener(new ChatroomStatusListener() {
 });
 ``` 
 
-More details about callback in listeners, please refer API document.
+More details about callback in listeners, please refer [API document](https://straas.github.io/StraaS-android-sdk-sample/).
 
 ### Disconnect
 * If you want to leave the chat room, remember to call disconnect() method to notify server you leaves.
