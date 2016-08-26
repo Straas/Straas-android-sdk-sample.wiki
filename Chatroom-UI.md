@@ -17,7 +17,7 @@ compile 'io.straas.android.sdk:straas-messaging-ui:+'
 ### Create a chat room ui
 Chatroom UI SDK provides `ChatroomView` widget to establish a chat room ui.
 
-* First, define ChatroomView in activity layout. (ex: activity_main.xml)
+* First, define `ChatroomView` widget in activity layout. (ex: activity_main.xml)
 
 ```java
 <?xml version="1.0" encoding="utf-8"?>
@@ -36,7 +36,7 @@ Chatroom UI SDK provides `ChatroomView` widget to establish a chat room ui.
 </RelativeLayout>
 ```
 
-* Second, find ChatroomView view from activity.<br/>
+* Second, find `ChatroomView` view from activity.<br/>
 
 ```java
 @Override
@@ -54,7 +54,7 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
 
 ### Connect to a chat room
 
-* After getting ChatroomView in activity, you can invoke connectChatroom(...) to start receiving messages, ChatroomView adds new messages on list automatically. ChatroomView also provides getChatRoomManager() to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) for learning more chat room information.
+* After getting `ChatroomView` in activity, you can invoke `connectChatroom(...)` to start receiving messages, `ChatroomView` adds new messages on list automatically. `ChatroomView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) for learning more chat room information.
 
 ```java
 @Override
@@ -75,7 +75,7 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
     }
 ```
 
-You should inject target channel and [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) to connectChatroom(...)
+You should inject target channel and [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) to `connectChatroom(...)`
 
 * targetChannel：It means users connect to this channel.
 * [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity)：You should get jwt to create [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity)
@@ -83,7 +83,7 @@ You should inject target channel and [Identity](https://github.com/StraaS/StraaS
 ### Listen events
 Chatroom UI SDK provides listeners to learn chat room status. 
 
-* CredentialAuthorizeListener：When credential do authorization, this listener tell success or failure.
+* `CredentialAuthorizeListener`：When credential do authorization, this listener tell success or failure.
 
 ```java
 chatroom.setCredentialAuthorizeListener(new CredentialAuthorizeListener() {
@@ -95,7 +95,7 @@ chatroom.setCredentialAuthorizeListener(new CredentialAuthorizeListener() {
 });
 ```
 
-* SendMessageListener： When message send, this listener tell success or failure.
+* `SendMessageListener`： When message send, this listener tell success or failure.
 
 ```java
 chatroom.setSendMessageListener(new SendMessageListener() {
@@ -107,7 +107,7 @@ chatroom.setSendMessageListener(new SendMessageListener() {
 });
 ```
 
-* ChatroomStatusListener：This listener tell about chat room status.
+* `ChatroomStatusListener`：This listener tell about chat room status.
 
 ```java
 chatroom.setChatroomStatusListener(new ChatroomStatusListener() {
@@ -155,7 +155,7 @@ chatroom.setChatroomStatusListener(new ChatroomStatusListener() {
 More details about callback in listeners, please refer API document.
 
 ### Disconnect
-* If you want to leave the chat room, remember to call disconnect() method to notify server you leaves.
+* If you want to leave the chat room, remember to call `disconnect()` method to notify server you leaves.
 
 ```java
 chatroom.disconnect();
