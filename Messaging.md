@@ -9,7 +9,7 @@ First of all, you have to fill up [StraaS SDK-Credential](https://github.com/Str
 
 ### Connect to a chat room
 
-* Create ChatRoomManager and do initialization. This method will check if developer has passed [Straas SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential). You can get the initialization result from the listener callback.
+* Create ChatRoomManager and do initialization. This method will check if developer has passed [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential). You can get the initialization result from the listener callback.
 
 ```java
 ChatRoomManager.initialize(new OnResultListener<ChatRoomManager, CredentialFailReason>() {
