@@ -63,4 +63,4 @@ Create a EventListener to listen connection result and events sent from server. 
 chatRoom.disconnect();
 ```
 
-You can see API documents for more details.
+You can see [API document](https://straas.github.io/StraaS-android-sdk-sample/) for more details.
