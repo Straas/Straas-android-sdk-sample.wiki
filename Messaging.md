@@ -98,12 +98,12 @@ chatroom.setCredentialAuthorizeListener(new CredentialAuthorizeListener() {
 * SendMessageListener： When message send, this listener tell success or failure.
 
 ```java
-chatroom.setCredentialAuthorizeListener(new CredentialAuthorizeListener() {
+chatroom.setSendMessageListener(new SendMessageListener() {
     @Override
-    public void onSuccess(ChatRoomManager chatRoomManager) {}
-     
+    public void onSuccess(Void aVoid) {}
+
     @Override
-    public void onFailure(CredentialFailReason credentialFailReason) {}
+    public void onFailure(MessagingError messagingError) {}
 });
 ```
 
