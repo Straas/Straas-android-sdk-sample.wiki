@@ -1,65 +1,159 @@
 ## Overview
-StraaS Messaging SDK provides a easy way to establish a Real-Time chat room or message board![](http://cultofthepartyparrot.com/parrots/fastparrot.gif)
+StraaS Chatroom UI SDK provides a widget to establish a chat room ui
 
 
 ## Getting Started
-This shows you how to establish a chat room step by step
+This shows you how to establish a chat room ui step by step
 
 ### Prepared
-First of all, you have to fill up [Straas SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable messaging SDK.
+* you have to fill up [Straas SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable messaging SDK.
+
+* import the Chatroom UI SDK by setting build.gradle.
+
+```java
+compile 'io.straas.android.sdk:straas-messaging-ui:+'
+```
+
+### Create a chat room ui
+Chatroom UI SDK provides ChatroomView widget to establish a chat room ui.
+
+* First, define ChatroomView in activity layout. (ex: activity_main.xml)
+
+```java
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <io.straas.android.sdk.messaging.ui.ChatroomView
+        android:id="@+id/chatroom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+    </io.straas.android.sdk.messaging.ui.ChatroomView>
+
+</RelativeLayout>
+```
+
+* Second, find ChatroomView view from activity.<br/>
+
+```java
+@Override
+protected void onCreate(@Nullable Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    
+    setContentView(R.layout.activity_main);
+
+    ChatroomView chatroom = (ChatroomView) findViewById(R.id.chatroom);
+    
+    ...
+    
+}
+```
 
 ### Connect to a chat room
-* Create ChatRoomManager and do initialization. This method will check if developer has passed [Straas SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential). You can get the initialization result from the listener callback.
+
+* After getting ChatroomView in activity, you can invoke connectChatroom(...) to receive messages, or use getChatRoomManager() to learn more chat room information.
 
 ```java
-ChatRoomManager.initialize(new OnResultListener<ChatRoomManager, CredentialFailReason>() {
-    @Override
-    public void onSuccess(ChatRoomManager chatRoom) {
-        // Keep your ChatRoomManager
+@Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        
+        setContentView(R.layout.activity_main);
+
+        ChatroomView chatroom = (ChatroomView) findViewById(R.id.chatroom);
+
+        String targetChannel = "chaRay0809"
+        Identity identity = new Identity("");
+        
+        chatroom.connectChatroom(targetChannel, identity);
+        
+        ...
+
     }
-
-    @Override
-    public void onFailure(CredentialFailReason error) {
-
-    }
-});
-```
-* To get in a chat room, you can invoke connect(...) method and put. You have to put target channel in and [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) in to represent the user who connects to the chat room. You have to put [EventListener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging#listen-events) in it to listen events, then you will be able to get the connection result(onConnected(...) or onConnectFailed(...)) from it.
-
-```java
-chatRoom.connect(channel, identity, true, mEventListener);
 ```
 
-### Get users/messages
-
-* After getting in a chat room, you can ues getUsers(...) ,getMessages(...) or other methods to get the information required for setting up your UI.
-
-```java
-mChatRoom.getUsers(1, 20, new OnResultListener<User[], MessagingError>() {
-    @Override
-    public void onSuccess(User[] result) {}
-
-    @Override
-    public void onFailure(MessagingError error) {}
-});
-
-chatRoom.getMessages(1, 20, new OnResultListener<Message[], MessagingError>() {
-    @Override
-    public void onSuccess(Message[] messages) {}
-
-    @Override
-    public void onFailure(MessagingError error) {}
-});
-```
+You should inject target channel and [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) to connectChatroom(...)
 
 ### Listen events
-Create a EventListener to listen connection result and events sent from server. You have to set listener when you connect to a chat room. For example, when onNewMessage(...) callback is invoked, you would get the real-time messages. For more detail about EventListener, you can read the API document.
+Chatroom UI SDK provides listeners to learn chat room status. 
 
-### Disconnect
-* If you want to leave the chat room, remember to call disconnect(...) method to notify server you leaves.
+* CredentialAuthorizeListener：When credential do authorization, this listener tell success or failure.
 
 ```java
-chatRoom.disconnect();
+chatroom.setCredentialAuthorizeListener(new CredentialAuthorizeListener() {
+    @Override
+    public void onSuccess(ChatRoomManager chatRoomManager) {}
+     
+    @Override
+    public void onFailure(CredentialFailReason credentialFailReason) {}
+});
 ```
 
-You can see API documents for more details.
+* SendMessageListener： When message send, this listener tell success or failure.
+
+```java
+chatroom.setCredentialAuthorizeListener(new CredentialAuthorizeListener() {
+    @Override
+    public void onSuccess(ChatRoomManager chatRoomManager) {}
+     
+    @Override
+    public void onFailure(CredentialFailReason credentialFailReason) {}
+});
+```
+
+* ChatroomStatusListener：This listener tell about chat room status.
+
+```java
+chatroom.setChatroomStatusListener(new ChatroomStatusListener() {
+    @Override
+    public void onConnected() {}
+
+    @Override
+    public void onConnectFailed(MessagingError messagingError) {}
+
+    @Override
+    public void onError(MessagingError messagingError) {}
+
+    @Override
+    public void onDisconnected() {}
+
+    @Override
+    public void onChatWriteModeChanged(ChatMode chatMode) {}
+
+    @Override
+    public void onInputIntervalChanged(int i) {}
+
+    @Override
+    public void onMessageAdded(Message message) {}
+
+    @Override
+    public void onMessageRemoved(String s) {}
+
+    @Override
+    public void onMessageFlushed() {}
+
+    @Override
+    public void onUserJoined(User[] users) {}
+
+    @Override
+    public void onUserUpdated(User[] users) {}
+
+    @Override
+    public void onUserLeft(Integer[] integers) {}
+
+    @Override
+    public void userCount(int i, int i1) {}
+});
+``` 
+
+More details about callback in listeners, please refer API document.
+
+### Disconnect
+* If you want to leave the chat room, remember to call disconnect() method to notify server you leaves.
+
+```java
+chatroom.disconnect();
+```
