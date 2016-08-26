@@ -12,17 +12,19 @@ First of all, you have to fill up [Straas SDK-Credential](https://github.com/Str
 * Create ChatRoomManager and do initialization. This method will check if developer has passed [Straas SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential). You can get the initialization result from the listener callback.
 
 ```java
-ChatRoomManager.initialize(new ResultListener<ChatRoomManager, InitializationFailedReason>() {
-	@Override
-    public void onFailure(InitializationFailedReason reason) { }
-
-	@Override
+ChatRoomManager.initialize(new OnResultListener<ChatRoomManager, CredentialFailReason>() {
+    @Override
     public void onSuccess(ChatRoomManager chatRoom) {
         // Keep your ChatRoomManager
     }
+
+    @Override
+    public void onFailure(CredentialFailReason error) {
+
+    }
 });
 ```
-* To get in a chat room, you can invoke connect(...) method and put. You have to put target channel in and [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in to represent the user connecting to the chat room. You have to put [EventListener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging#listen-events) in it to listen events, then you will able to get the connection result(onConnected(...) or onError(...)) from it.
+* To get in a chat room, you can invoke connect(...) method and put. You have to put target channel in and [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) in to represent the user who connects to the chat room. You have to put [EventListener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging#listen-events) in it to listen events, then you will be able to get the connection result(onConnected(...) or onConnectFailed(...)) from it.
 
 ```java
 chatRoom.connect(channel, identity, true, mEventListener);
@@ -33,20 +35,20 @@ chatRoom.connect(channel, identity, true, mEventListener);
 * After getting in a chat room, you can ues getUsers(...) ,getMessages(...) or other methods to get the information required for setting up your UI.
 
 ```java
-chatRoom.getUsers(40, new ResultListener<User[], Error>() {
-	@Override
-    public void onFailure(Error error) { }
+mChatRoom.getUsers(1, 20, new OnResultListener<User[], MessagingError>() {
+    @Override
+    public void onSuccess(User[] result) {}
 
-	@Override
-    public void onSuccess(User[] users) { }
+    @Override
+    public void onFailure(MessagingError error) {}
 });
 
-chatRoom.getMessages(40, new ResultListener<Message[], Error>() {
-	@Override
-    public void onFailure(Error error) { }
+chatRoom.getMessages(1, 20, new OnResultListener<Message[], MessagingError>() {
+    @Override
+    public void onSuccess(Message[] messages) {}
 
-	@Override
-    public void onSuccess(Message[] messages) { }
+    @Override
+    public void onFailure(MessagingError error) {}
 });
 ```
 
