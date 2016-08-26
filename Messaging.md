@@ -77,6 +77,9 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
 
 You should inject target channel and [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) to connectChatroom(...)
 
+targetChannel means users connect to this channel. And You should get jwt to create [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity)
+
+
 ### Listen events
 Chatroom UI SDK provides listeners to learn chat room status. 
 
