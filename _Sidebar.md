@@ -13,4 +13,5 @@ SDK component
  * [Listen events](https://github.com/StraaS/android-sdk-sample/wiki/Messaging#listen-events)
 * [Chatroom UI](https://github.com/StraaS/android-sdk-sample/wiki/Messaging)
  * [Create a ChatroomView](https://github.com/StraaS/android-sdk-sample/wiki/Messaging#connect-to-a-chat-room)
+ * [Connect to a chat room](https://github.com/StraaS/android-sdk-sample/wiki/Messaging#connect-to-a-chat-room)
  * [Listen events](https://github.com/StraaS/android-sdk-sample/wiki/Messaging#listen-events)
