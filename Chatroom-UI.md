@@ -66,7 +66,7 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
         ChatroomView chatroom = (ChatroomView) findViewById(R.id.chatroom);
 
         String targetChannel = "chaRay0809"
-        Identity identity = new Identity("");
+        Identity identity = new Identity("Put your JWT");
         
         chatroom.connectChatroom(targetChannel, identity);
         
