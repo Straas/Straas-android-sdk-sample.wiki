@@ -36,7 +36,7 @@ chatRoom.connect(channel, identity, true, mEventListener);
 * After getting in a chat room, you can ues getUsers(...) ,getMessages(...) or other methods to get the information required for setting up your UI.
 
 ```java
-mChatRoom.getUsers(1, 20, new OnResultListener<User[], MessagingError>() {
+chatRoom.getUsers(1, 20, new OnResultListener<User[], MessagingError>() {
     @Override
     public void onSuccess(User[] result) {}
 
