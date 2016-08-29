@@ -50,8 +50,6 @@ After `findViewById` to set straasPlayerView, you have to invoke `initialize(...
 
 ### Play a media
 
-* It's easy to play a media by invoking `play(...)`
-
 ```java
 straasPlayerView.play("your media id");
 ```
