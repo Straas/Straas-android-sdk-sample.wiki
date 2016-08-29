@@ -6,9 +6,9 @@ StraaS sample app provides `StraasPlayerView` widget which is open source for de
 This shows you how to use `StraasPlayerView` step by step.
 
 ### Prepared
-1. you have to fill up [Straas SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable messaging SDK.
+1. You have to fill up [Straas SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable messaging SDK.
 
-2. you have to get media id. Please refer [Media browser and playback](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Media-browser-and-playback) to learn more.
+2. You have to get media id. Please refer [Media browser and playback](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Media-browser-and-playback) to learn more.
 
 ### Create a player ui
 
