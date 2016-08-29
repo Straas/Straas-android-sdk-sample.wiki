@@ -3,7 +3,7 @@ StraasPlayerView is a open source widget for developers to establish a player mo
 
 
 ## Getting Started
-This shows you how to use StraasPlayerView step by step
+This shows you how to use StraasPlayerView step by step.
 
 ### Prepared
 1. you have to fill up [Straas SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable messaging SDK.
