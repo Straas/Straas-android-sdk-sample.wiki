@@ -53,6 +53,10 @@ After `findViewById` to set straasPlayerView, you have to invoke `initialize(...
 ```java
 straasPlayerView.play("your media id");
 ```
+or
+```java
+straasPlayerView.play("your media id", "Start position millisecond");
+```
 
 ### Control media
 StraasPlayerView provides APIs to control media.
