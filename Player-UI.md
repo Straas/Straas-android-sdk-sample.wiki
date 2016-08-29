@@ -67,4 +67,4 @@ StraasPlayerView provides APIs to control media.
 
 * `stop()`：To stop a stream.
 
-* `seekTo(long position)`：To seek position from a stream.
+* `seekTo(long position)`：To seek position from a [stream](https://lh3.googleusercontent.com/M1cnuWdZ47654mp7vP3Sf-xUw71bkHM1xdufVULH0SfYwF5DqD0Ye-8412OPr3FiI67XyrRPa-ekZdx4H_B-4lv2w2jnTCYy7W46QDVR8gMnzQZusPL98JjQ1UF84BfEk-zQkQNkp_HyP0f9T7k0blrZtiM_nbB1yaXIlhxvcFU9iFHDvEbof3wScQQ-_cpvWrRAkWxAKk31gtqAUOVh3Ug4Yfv2koflqQ4cMW7p4M_OWqSry2KKq2Jchscj1fTw3q2kLN8w2Z8ZGp55EOZkD4lMp814icAF5Xk6Dtmjxwx559FjuegJRzxjbMDzL0HApCnDG0yHnkJOnXo-JKaKQ34hTHTTHychub-GxqtjRUDe3tAfYXqcG64OOEzGCFci4W2eQedx0JHmSkKpwUGWDTmDTC9hATCyN5e_HARw1JU2r3r7Mtw8kMX0v8rJf7dzY-wr4fZ5Bd4LcgfHCbobJ019LB7KLeB4cee67exvVxC1LIWZnSIOUj7_fvbGOsgvukthuOWGtVlKKOfRBalpDxvBNtuet96RJ3e_-a6OpKBpEpsmGA88OJZ2DrsoqwDULT9zx85f1FUgdgJWpDB6qVTXq0x4jaUcwxTd6a5JgzBhZFt1=w906-h504-no).
