@@ -1,5 +1,5 @@
 ## Overview
-StraasPlayerView is a open source widget for developers to establish a player more quickly.
+StraaS sample app provides `StraasPlayerView` widget which is open source for developers to establish a player more quickly.
 
 
 ## Getting Started
