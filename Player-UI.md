@@ -61,10 +61,10 @@ straasPlayerView.play("your media id", "Start position millisecond");
 ### Control media
 StraasPlayerView provides APIs to control media.
 
-* `play()`：To resume playing a stream. You have to [play](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Player-UI#play-a-media) and set video id first.
+* `play()`：To resume a stream. You have to [play](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Player-UI#play-a-media) and set video id first.
 
-* `pause()`：To pause playing a stream.
+* `pause()`：To pause a stream.
 
-* `stop()`：To stop playing a stream.
+* `stop()`：To stop a stream.
 
 * `seekTo(long position)`：To seek position from a stream.
