@@ -61,10 +61,6 @@ straasPlayerView.play("your media id", "Start position millisecond");
 ### Control media
 StraasPlayerView provides APIs to control media.
 
-* `play(String channelId, long startPosition)`：To start playing a stream by a video id, and it plays from a specific position.
-
-* `play(String channelId)`：To start playing a stream by a channel id.
-
 * `play()`：To resume playing a stream. You have to set video id from above one of APIs, or it shows error message.
 
 * `pause()`：To pause playing a stream.
