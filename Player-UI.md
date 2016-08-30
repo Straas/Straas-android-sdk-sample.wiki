@@ -107,3 +107,5 @@ straasPlayerView.setLogo("your drawable res id", CUSTOM_COLUMN_TOP_RIGHT);
 
 ```java
 straasPlayerView.setSwitchQualityViewPosition(CUSTOM_COLUMN_TOP_RIGHT);
+
+The switch quality set to top right position, shows as below image.
