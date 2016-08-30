@@ -25,8 +25,7 @@ This shows you how to use `StraasPlayerView` step by step.
     <com.ikala.android.straas.widget.StraasPlayerView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/straas">
-    </com.ikala.android.straas.widget.StraasPlayerView>
+        android:id="@+id/straas" />
 
 </LinearLayout>
 ```
