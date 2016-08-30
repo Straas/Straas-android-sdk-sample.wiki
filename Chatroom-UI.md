@@ -107,10 +107,10 @@ chatroom.setSendMessageListener(new SendMessageListener() {
 });
 ```
 
-* `ChatroomStatusListener`：This listener tell about chat room status.
+* `EventListener`：This listener tell about chat room status.
 
 ```java
-chatroom.setChatroomStatusListener(new ChatroomStatusListener() {
+chatroom.setEventListener(new EventListener() {
     @Override
     public void onConnected() {}
 
