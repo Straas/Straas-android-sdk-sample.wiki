@@ -76,7 +76,7 @@ StraasPlayerView provides some APIs for developers to custom UI. Before introduc
 3. CUSTOM_COLUMN_BOTTOM_RIGHT1
 4. CUSTOM_COLUMN_BOTTOM_RIGHT2
 
-### CUSTOM_COLUMN APIs
+### How to use CUSTOM_COLUMN APIs
 By invoking APIs you can set custom view or icon to specific position.
 
 * `removeViewAllCustomColumn()`：Remove all `CUSTOM_COLUMN` from StrassPlayerView.
