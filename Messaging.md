@@ -54,7 +54,7 @@ chatRoom.getMessages(1, 20, new OnResultListener<Message[], MessagingError>() {
 ```
 
 ### Listen events
-Create a EventListener to listen connection result and events sent from server. You have to set listener when you connect to a chat room. For example, when onNewMessage(...) callback is invoked, you would get the real-time messages. For more detail about Eventlistener, you can read the API document.
+Create a EventListener to listen connection result and events sent from server. You have to set listener when you connect to a chat room. For example, when onNewMessage(...) callback is invoked, you would get the real-time messages. For more detail about EventListener, you can read the API document.
 
 ### Disconnect
 * If you want to leave the chat room, remember to call disconnect(...) method to notify server you leaves.
