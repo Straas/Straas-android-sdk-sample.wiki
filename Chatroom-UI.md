@@ -30,9 +30,7 @@ Chatroom UI SDK provides `ChatroomView` widget to establish a chat room ui.
     <io.straas.android.sdk.messaging.ui.ChatroomView
         android:id="@+id/chatroom"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
-    </io.straas.android.sdk.messaging.ui.ChatroomView>
-
+        android:layout_height="wrap_content"/>
 </RelativeLayout>
 ```
 
@@ -120,35 +118,8 @@ chatroom.setEventListener(new EventListener() {
     @Override
     public void onError(MessagingError messagingError) {}
 
-    @Override
-    public void onDisconnected() {}
+    ...
 
-    @Override
-    public void onChatWriteModeChanged(ChatMode chatMode) {}
-
-    @Override
-    public void onInputIntervalChanged(int i) {}
-
-    @Override
-    public void onMessageAdded(Message message) {}
-
-    @Override
-    public void onMessageRemoved(String s) {}
-
-    @Override
-    public void onMessageFlushed() {}
-
-    @Override
-    public void onUserJoined(User[] users) {}
-
-    @Override
-    public void onUserUpdated(User[] users) {}
-
-    @Override
-    public void onUserLeft(Integer[] integers) {}
-
-    @Override
-    public void userCount(int i, int i1) {}
 });
 ``` 
 
