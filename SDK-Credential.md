@@ -18,7 +18,7 @@ And then you will get a string like the following one.
 The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(stdin)= ") is your Android certificate.
 
 ## Paste Android certificate in StraaS CMS
-1. Sign in [StraaS CMS](https://github.com/StraaS/android-sdk-sample/wiki/Credential/).
+1. Sign in StraaS CMS
 2. Open StraaS CMS Dashboard
 3. Paste your Android certificate in the Android certificate field.
 
