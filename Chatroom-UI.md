@@ -31,6 +31,7 @@ Chatroom UI SDK provides `ChatroomView` widget to establish a chat room ui.
         android:id="@+id/chatroom"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>
+
 </RelativeLayout>
 ```
 
