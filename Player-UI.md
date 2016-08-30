@@ -71,6 +71,8 @@ StraasPlayerView provides APIs to control media.
 ### Custom UI (CUSTOM_COLUMN)
 StraasPlayerView provides some APIs for developers to custom UI. Before introducing APIs, learn about `CUSTOM_COLUMN` is required. There are 4 types of `CUSTOM_COLUMN` for developer to use.
 
+[Alt text](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/images/custom_column.png)
+
 1. CUSTOM_COLUMN_TOP_RIGHT
 2. CUSTOM_COLUMN_BOTTOM_LEFT
 3. CUSTOM_COLUMN_BOTTOM_RIGHT1
