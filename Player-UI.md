@@ -67,3 +67,43 @@ StraasPlayerView provides APIs to control media.
 * `stop()`：To stop a stream.
 
 * `seekTo(long position)`：To seek position from a stream.
+
+### Custom UI (CUSTOM_COLUMN)
+StraasPlayerView provides some APIs for developers to custom UI. Before introducing APIs, learn about `CUSTOM_COLUMN` is required. There are 4 types of `CUSTOM_COLUMN` for developer to use.
+
+1. CUSTOM_COLUMN_TOP_RIGHT
+2. CUSTOM_COLUMN_BOTTOM_LEFT
+3. CUSTOM_COLUMN_BOTTOM_RIGHT1
+4. CUSTOM_COLUMN_BOTTOM_RIGHT2
+
+### CUSTOM_COLUMN APIs
+By invoking APIs you can set custom view or icon to specific position.
+
+* `removeViewAllCustomColumn()`：Remove all `CUSTOM_COLUMN` from StrassPlayerView.
+
+```java
+straasPlayerView.removeViewAllCustomColumn();
+```
+
+* `setCustomViewToColumn(@NonNull View customView, @CustomColumnPosition int position)`：Set custom view at specific CUSTOM_COLUMN.
+
+```java
+straasPlayerView.setCustomViewToColumn("Your custom view", CUSTOM_COLUMN_TOP_RIGHT);
+```
+
+* `removeViewFromCustomColumn(@CustomColumnPosition int position)`：Remove view from specific CUSTOM_COLUMN.
+
+```java
+straasPlayerView.removeViewFromCustomColumn(CUSTOM_COLUMN_TOP_RIGHT);
+```
+
+* `setLogo(@DrawableRes int resId, @CustomColumnPosition int position)`：Set a logo drawable res id at specific CUSTOM_COLUMN.
+
+```java
+straasPlayerView.setLogo("your drawable res id", CUSTOM_COLUMN_TOP_RIGHT);
+```
+
+* `setSwitchQualityViewPosition(@CustomColumnPosition int position)`：Set a default switch quality icon at specific CUSTOM_COLUMN.
+
+```java
+straasPlayerView.setSwitchQualityViewPosition(CUSTOM_COLUMN_TOP_RIGHT);
