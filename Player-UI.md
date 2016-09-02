@@ -30,7 +30,7 @@ This shows you how to use `StraasPlayerView` step by step.
 </LinearLayout>
 ```
 
-* Second, find `StraasPlayerView` view from activity.
+* Next, find `StraasPlayerView` view from activity.
 
 ```java
 @Override
