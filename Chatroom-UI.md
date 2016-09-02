@@ -35,7 +35,7 @@ Chatroom UI SDK provides `ChatroomView` widget to establish a chat room ui.
 </RelativeLayout>
 ```
 
-* Second, find `ChatroomView` view from activity.
+* Next, find `ChatroomView` view from activity.
 
 ```java
 @Override
