@@ -2,7 +2,10 @@
 
 
 This wiki is your guide to use StraaS Android SDK.
-This wiki together with the javadoc, explains how each part of the Android SDK works.
+
+This wiki together with the 
+[API document](https://straas.github.io/StraaS-android-sdk-sample/), explains how each part of the Android SDK works.
+
 
 * Security
  * [SDK Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential)
