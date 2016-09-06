@@ -1,6 +1,6 @@
 Below is an sample demonstrating some of the features of StraaS SDK media core. It will try to play the first content with rolling [Interactive Media Ads (IMA)](https://developers.google.com/interactive-media-ads/) in your StraaS management system. 
 
-**Be sure to [fill up our SDK credential](https://github.com/StraaS/android-sdk-sample/wiki/Credential) first.**
+**Be sure to [fill up our SDK credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) first.**
 
 ```java
 private MediaBrowserCompat mMediaBrowser;
