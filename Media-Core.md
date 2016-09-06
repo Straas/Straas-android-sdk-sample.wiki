@@ -60,7 +60,7 @@ StraasMediaCore is basically a MediaBrowserCompat generator, it helps you to set
 
 * _`setIdentity`_
 
-  You have to put [Identity](https://github.com/StraaS/android-sdk-sample/wiki/Identity) in to represent the user, or he/she will be guest.
+  You have to put [[Identity|User-Identity]] in to represent the user, or he/she will be guest.
 
   Set different Identity after connected to StraasMediaService will cause whole service data **reset**, including the playback currently playing.
 
