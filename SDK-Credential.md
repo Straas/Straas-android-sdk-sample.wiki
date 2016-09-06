@@ -17,7 +17,7 @@ And then you will get a string like the following one.
 
 The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(stdin)= ") is your Android certificate.
 
-## Contact [StraaS.io](https://straas.io/)
+## Contact StraaS.io
 Please contact [StraaS.io](https://straas.io/) for enabling this certificate.
 
 ## Add StraaS App ID
