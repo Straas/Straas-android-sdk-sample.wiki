@@ -21,6 +21,10 @@ getSupportMediaController().getTransportControls()
      .playFromUri(Uri.parse(
           "https://devimages.apple.com.edgekey.net/streaming/examples/" + 
           "bipbop_4x3/bipbop_4x3_variant.m3u8"), null);
+
+// play live event streaming
+getSupportMediaController().getTransportControls()
+     .playFromMediaId(StraasMediaCore.LIVE_ID_PREFIX + "ypV9mtmz", null);
 ```
 
 The second parameter is `null` currently. If you want to do some extra behavior, e.g. start from 30 secs timestamp, just fill with Bundle in second parameter. 
