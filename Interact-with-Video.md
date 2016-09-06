@@ -1,4 +1,4 @@
-After [[connect|https://github.com/StraaS/android-sdk-sample/wiki/Core#connect-to-the-service]] to `StraasMediaService`[(MediaBrowserServiceCompat)][mediabrowserservice] via `StraasMediaCore`, we could use [getSupportMediaController()](https://developer.android.com/reference/android/support/v4/app/FragmentActivity.html#getSupportMediaController()) anywhere within this FragmentActivity (including Fragment, View, etc.).
+After [[connect|Media-Core#connect-to-the-service]] to `StraasMediaService`[(MediaBrowserServiceCompat)][mediabrowserservice] via `StraasMediaCore`, we could use [getSupportMediaController()](https://developer.android.com/reference/android/support/v4/app/FragmentActivity.html#getSupportMediaController()) anywhere within this FragmentActivity (including Fragment, View, etc.).
 
 ## The power of MediaControllerCompat
 
@@ -55,7 +55,7 @@ You could get latest data by polling vales or register callback to keep UI synce
 
 **NOTE:** If you enable advertisement integration with our SDK:
 ```java
-mStraasClient.setImaHelper(new ImaHelper());
+mStraasClient.setImaHelper(ImaHelper.newInstance());
 ```
 When rolling with Ad, the [getActiveQueueItemId()](https://developer.android.com/reference/android/support/v4/media/session/PlaybackStateCompat.html#getActiveQueueItemId()) will be `StraasMediaCore.AD_PLAYBACK_ID`.
 
