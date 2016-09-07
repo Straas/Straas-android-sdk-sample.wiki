@@ -1,7 +1,8 @@
 After [[connect|https://github.com/StraaS/android-sdk-sample/wiki/Core#connect-to-the-service]] to `StraasMediaService`[(MediaBrowserServiceCompat)][mediabrowserservice] via `StraasMediaCore`, we could use the [MediaBrowserCompat][mediabrowser] to browse [list](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.html#subscribe(java.lang.String, android.support.v4.media.MediaBrowserCompat.SubscriptionCallback)) (pure list or playlist) or [single item](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.html#getItem(java.lang.String, android.support.v4.media.MediaBrowserCompat.ItemCallback)) in your StraaS management system.
 
-For the browsing basic you could read [this article][medium] by Ian Lake. 
+For the browsing basic you could read [this article][medium] by Ian Lake.
 
+##Pagination 
 StraaS management system support [pagination mechanism](https://developer.github.com/guides/traversing-with-pagination/). It means that you could navigate through the pages continuously without counting the current page number and total page number. Easy infinitely scrolling!
 
 ```java
@@ -21,6 +22,24 @@ public static String extractPageToken(@NonNull List<MediaItem> items) {
 ```
 
 If there is a page token at the last item, use this as the next `parentId` to [subscribe](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.html#subscribe(java.lang.String, android.support.v4.media.MediaBrowserCompat.SubscriptionCallback)), and you will get the next page, if the page token is empty means that you are reaching at the end of the list.
+
+## Interact with MediaItem
+After you got a list of MediaItem from a `parentId`, e.g. MediaBrowser root, playlist ID. If it is [playable](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.MediaItem.html#isPlayable()), You could use its [MediaId](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.MediaItem.html#getMediaId()) to play the media.
+
+```java
+mStraasMediaCore.getMediaBrowser().subscribe("your playlist ID", new SubscriptionCallback() {
+    @Override
+    public void onChildrenLoaded(@NonNull String parentId, List<MediaItem> children) {
+        MediaItem item = children.get(0);
+        if (item != null && item.isPlayable()) {
+            // play first video in playlist
+            getSupportMediaController().getTransportControls().playFromMediaId(item.getMediaId(), null);
+            // skip to the next
+            getSupportMediaController().getTransportControls().skipToNext();
+        }
+    }
+});
+```
 
 
 [mediabrowserservice]: <https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html>
