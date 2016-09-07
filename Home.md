@@ -15,6 +15,8 @@ This wiki together with the
  * [[Interact with video]]
  * [[Ad integration]]
  * [[Browse items]]
+    * [[Pagination|Browse-items#pagination]]
+    * [[Playlist|Browse-items#interact-with-mediaitem]]
  * [[Player UI]]
 * [[Chatroom|Messaging]]
  * [[Connect to a chat room|Messaging#connect-to-a-chat-room]]
