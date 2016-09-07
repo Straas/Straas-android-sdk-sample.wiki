@@ -24,7 +24,7 @@ public static String extractPageToken(@NonNull List<MediaItem> items) {
 If there is a page token at the last item, use this as the next `parentId` to [subscribe](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.html#subscribe(java.lang.String, android.support.v4.media.MediaBrowserCompat.SubscriptionCallback)), and you will get the next page, if the page token is empty means that you are reaching at the end of the list.
 
 ## Interact with MediaItem
-After you got a list of MediaItem from a `parentId`, e.g. MediaBrowser root, playlist ID. If it is [playable](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.MediaItem.html#isPlayable()), You could use its [MediaId](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.MediaItem.html#getMediaId()) to play the media.
+After you got a list of MediaItem from a `parentId`, e.g. MediaBrowser root, playlist ID. If it is [playable](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.MediaItem.html#isPlayable()), You could use its [MediaId](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.MediaItem.html#getMediaId()) to play the media. 
 
 ```java
 mStraasMediaCore.getMediaBrowser().subscribe("your playlist ID", new SubscriptionCallback() {
@@ -40,6 +40,7 @@ mStraasMediaCore.getMediaBrowser().subscribe("your playlist ID", new Subscriptio
     }
 });
 ```
+If the `parentId` is a playlist. It will auto play the next media when current media is end.
 
 
 [mediabrowserservice]: <https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html>
