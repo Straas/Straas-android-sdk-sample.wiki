@@ -4,8 +4,11 @@ StraaS Credential implements authentication of developer. Only after passing the
 # Getting Started
 This shows you how to initialize StraaS Credential module.
 
-## Create Android certificate
-First, you have to create key hashes of your certificate's private key. Please note that the key must be the same as the one that your android app is signed with. You can generate key hashes by the following command.
+## Generate Android certificate key hashes
+### Generate key hashes
+First, prepare certificate of your own APK. To generate certificate of your own APK, you can see [Android official guide](https://developer.android.com/studio/publish/app-signing.html).
+<p>
+Then, create key hashes of your certificate's private key. Please note that the key must be the same as the one that your android app is signed with. You can generate key hashes by the following command.
 
 ```bash
 keytool -exportcert -alias <alias name> -keystore <keystore file> | openssl sha1 -hex
@@ -15,10 +18,10 @@ And then you will get a string like the following one.
 
 (stdin)= 6d2eb151363ed0a10c53df11b7631e7b2e213b30
 
-The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(stdin)= ") is your Android certificate.
+The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(stdin)= ") is your Android certificate key hashes.
 
-## Contact StraaS.io
-Please contact [StraaS.io](https://straas.io/) for enabling this certificate.
+### Enable key hashes
+Please contact [StraaS.io](https://straas.io/) for enabling this key hashes.
 
 ## Add StraaS App ID
 1. Open your `strings.xml` file. Example path: /app/src/main/res/values/strings.xml.
