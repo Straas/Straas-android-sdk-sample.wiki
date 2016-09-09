@@ -6,7 +6,7 @@ This shows you how to initialize StraaS Credential module.
 
 ## Generate Android certificate key hashes
 ### Generate key hashes
-First, prepare certificate of your own APK. To generate certificate of your own APK, you can see [Android official guide](https://developer.android.com/studio/publish/app-signing.html).
+First, prepare certificate of your own APK. You can see information of certificate at [Android official guide](https://developer.android.com/studio/publish/app-signing.html)
 <p>
 Then, create key hashes of your certificate's private key. Please note that the key must be the same as the one that your android app is signed with. You can generate key hashes by the following command.
 
