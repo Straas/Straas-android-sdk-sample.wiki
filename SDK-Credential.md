@@ -22,12 +22,12 @@ Please contact [StraaS.io](https://straas.io/) for enabling this certificate.
 
 ## Add StraaS App ID
 1. Open your `strings.xml` file. Example path: /app/src/main/res/values/strings.xml.
-2. Add a new string with the name _**straas_app_id**_ and value as your StraaS App ID.
+2. Add a new string with the name _<**client_id>**_ and value as your StraaS App ID.
 3. Add a meta-data element to the application element:
 ```xml
 <application android:label="@string/app_name" ...>
     ...
-    <meta-data android:name="io.straas.sdk.ApplicationId" android:value="@string/straas_app_id"/>
+    <meta-data android:name="io.straas.sdk.ApplicationId" android:value="@string/client_id"/>
     ...
 </application>
 ```
