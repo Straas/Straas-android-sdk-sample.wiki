@@ -15,3 +15,5 @@ SDK component
  * [[Get users/messages|Messaging#get-usersmessages]]
  * [[Listen events|Messaging#listen-events]]
  * [[Chatroom UI]]
+
+[API document](https://straas.github.io/StraaS-android-sdk-sample/)
