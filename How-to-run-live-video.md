@@ -17,7 +17,7 @@ In `MediaCore` project, please modify `IDENTITY` in `OperationActivity.java`, yo
 public static final Identity IDENTITY = new Identity("Put in your JWT");
 ```
 
-### Set up `signingConfigs` at build.gradle in `MediaCore`
+### Set up signingConfigs at build.gradle in MediaCore
 
 ```java
 signingConfigs {
