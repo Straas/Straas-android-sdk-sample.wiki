@@ -11,7 +11,7 @@ public static final String LIVE_VIDEO_ID = "uM5tScVP";
 ```
 
 ### Set up `IDENTITY`
-In `MediaCore` project, please modify `IDENTITY` in `OperationActivity.java`, you can refer [User Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) to learn how to get identity
+In `MediaCore` project, please modify `IDENTITY` in `OperationActivity.java`, you can refer [User Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) to learn how to get identity.
 
 ```java
 public static final Identity IDENTITY = new Identity("Put in your JWT");
