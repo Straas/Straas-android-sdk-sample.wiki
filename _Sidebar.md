@@ -20,4 +20,4 @@ API document
 * [Java document](https://straas.github.io/StraaS-android-sdk-sample/)
 
 Sample code
-* [How to run live video](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/How-to-run-live-video-in-sample-code)
+* [How to run live video](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/How-to-run-live-video)
