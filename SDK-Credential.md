@@ -24,6 +24,14 @@ The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(s
 Please contact [StraaS.io](https://straas.io/) for enabling this key hashes.
 
 ## Add StraaS App ID
+### Version 0.3.0 or later
+Copy `client_id`s into `gradle.properties` at project root:
+```
+your_debug_client_id=xxxxx
+your_release_client_id=xxxxx
+```
+
+### Before Version 0.3.0
 1. Open your `strings.xml` file. Example path: /app/src/main/res/values/strings.xml.
 2. Add a new string with the name _**client_id**_ and value as your StraaS _<**client_id**>_.
 3. Add a meta-data element to the application element:
@@ -34,5 +42,3 @@ Please contact [StraaS.io](https://straas.io/) for enabling this key hashes.
     ...
 </application>
 ```
-
-
