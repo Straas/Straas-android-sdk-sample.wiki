@@ -1,8 +1,9 @@
 After getting [sample code](https://github.com/StraaS/StraaS-android-sdk-sample), you should set up some parameters in `MediaCore` project, and run this project.
 
-## In `MediaCore` project, please set up `LIVE_VIDEO_ID` in `OperationActivity.java`, you can get LIVE_VIDEO_ID from [StraaS Cms](https://cms.straas.io). When you start a live video, the url link shows the video id(ex: https://cms.straas.io/#/lives/`uM5tScVP`/produce)
+### set up `LIVE_VIDEO_ID`
+In `MediaCore` project, please set up `LIVE_VIDEO_ID` in `OperationActivity.java`, you can get LIVE_VIDEO_ID from [StraaS Cms](https://cms.straas.io). When you start a live video, the url link shows the video id(ex: https://cms.straas.io/#/lives/`uM5tScVP`/produce)
 
-Modify LIVE_VIDEO_ID
+### Modify LIVE_VIDEO_ID
 
 For example,
 
