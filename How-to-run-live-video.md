@@ -39,4 +39,4 @@ signingConfigs {
 ### Set client_id in gradle.properties
 If you want to run on debug mode, please uncomment `your_debug_client_id` in `gradle.properties` at root project and fill up `your_debug_client_id`. 
 
-For more details, please refer [SDK Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential).
+For more details about client_id, please refer [SDK Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential).
