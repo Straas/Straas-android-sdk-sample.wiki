@@ -18,3 +18,6 @@ SDK component
 
 API document
 * [Java document](https://straas.github.io/StraaS-android-sdk-sample/)
+
+Sample code
+* [How-to-run-live-video-in-sample-code](https://straas.github.io/StraaS-android-sdk-sample/)
