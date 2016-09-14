@@ -10,6 +10,32 @@ Next, please put video id in `LIVE_VIDEO_ID`
 public static final String LIVE_VIDEO_ID = "uM5tScVP";
 ```
 
+### Set up IDENTITY
+In `MediaCore` project, please modify `IDENTITY` in `OperationActivity.java`, you can refer [User Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) to get identity
+
+```java
+public static final Identity IDENTITY = new Identity("Put in your JWT");
+```
+
+### Set up `signingConfigs` at build.gradle in `MediaCore`
+
+```java
+signingConfigs {
+    debug {
+        storeFile file("../release.keystore")
+        storePassword "put your store password"
+        keyAlias "put your password"
+        keyPassword "put your key password"
+    }
+    release {
+        storeFile file("../release.keystore")
+        storePassword
+        keyAlias
+        keyPassword
+    }
+}
+```
+
 ### Set `client_id` in `gradle.properties`
 If you want to run on debug mode, please uncomment `your_debug_client_id` in `gradle.properties` at root project and fill up `your_debug_client_id`. 
 
