@@ -10,7 +10,7 @@ Next, please put video id in `LIVE_VIDEO_ID`
 public static final String LIVE_VIDEO_ID = "uM5tScVP";
 ```
 
-### Set up IDENTITY
+### Set up `IDENTITY`
 In `MediaCore` project, please modify `IDENTITY` in `OperationActivity.java`, you can refer [User Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) to get identity
 
 ```java
