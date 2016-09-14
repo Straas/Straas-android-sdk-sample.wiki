@@ -31,7 +31,7 @@ Then, you will get a `client id`.
 
 ## Set StraaS client ID
 ### Version `0.3.0` or later
-Copy [client_id](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#get-client-id) that you get from [] into `gradle.properties` at project root:
+Copy [client_id](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#get-client-id) into `gradle.properties` at project root:
 ```
 your_debug_client_id=xxxxx
 your_release_client_id=xxxxx
