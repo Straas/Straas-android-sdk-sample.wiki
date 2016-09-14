@@ -25,9 +25,11 @@ The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(s
 ### Enable key hashes
 Please contact [StraaS.io](https://straas.io/) for enabling this key hashes.
 
-## Add StraaS App ID
+Then, you will get a `client id`.
+
+## Set StraaS client ID
 ### Version `0.3.0` or later
-Copy `client_id` into `gradle.properties` at project root:
+Copy `client_id` that you get from [] into `gradle.properties` at project root:
 ```
 your_debug_client_id=xxxxx
 your_release_client_id=xxxxx
