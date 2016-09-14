@@ -9,4 +9,4 @@ public static final String LIVE_VIDEO_ID = "uM5tScVP";
 ```
 
 ### Set client_id in gradle.properties
-You can refer [SDK Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to get client_id. If you want to run on debug mode, please uncomment `your_debug_client_id` and fill up `your_debug_client_id`, please refer README.md in [sample code](https://github.com/StraaS/StraaS-android-sdk-sample).
+You can refer [SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to get client_id. If you want to run on debug mode, please uncomment `your_debug_client_id` and fill up `your_debug_client_id`, please refer README.md in [sample code](https://github.com/StraaS/StraaS-android-sdk-sample).
