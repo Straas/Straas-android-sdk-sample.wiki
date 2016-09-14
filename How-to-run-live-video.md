@@ -3,7 +3,7 @@ After getting [sample code](https://github.com/StraaS/StraaS-android-sdk-sample)
 ### Set up `LIVE_VIDEO_ID`
 In `MediaCore` project, please modify `LIVE_VIDEO_ID` in `OperationActivity.java`, you can get video id from [StraaS CMS](https://cms.straas.io). When you create a live video from [StraaS CMS](https://cms.straas.io), the url link shows the video id (ex: https://cms.straas.io/#/lives/uM5tScVP/produce)
 
-For example
+Next, please put video id in `LIVE_VIDEO_ID`
 ```java
 public static final String LIVE_VIDEO_ID = "uM5tScVP";
 ```
