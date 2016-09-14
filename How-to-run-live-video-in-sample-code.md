@@ -1,4 +1,4 @@
-After getting [sample code](https://github.com/StraaS/StraaS-android-sdk-sample), you should set up some parameters in `MediaCore` project, and run this project.
+After getting [sample code](https://github.com/StraaS/StraaS-android-sdk-sample), you should modify some parameters in `MediaCore` project, and run this project.
 
 ### set up `LIVE_VIDEO_ID`
 In `MediaCore` project, please set up `LIVE_VIDEO_ID` in `OperationActivity.java`, you can get LIVE_VIDEO_ID from [StraaS Cms](https://cms.straas.io). When you start a live video, the url link shows the video id(ex: https://cms.straas.io/#/lives/`uM5tScVP`/produce)
@@ -12,4 +12,4 @@ public static final String LIVE_VIDEO_ID = "uM5tScVP";
 ```
 
 ### Set client_id in gradle.properties
-You can refer [SDK Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to get client_id. If you want to run on debug mode, please uncomment `your_debug_client_id` and fill up `your_debug_client_id`
+You can refer [SDK Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to get client_id. If you want to run on debug mode, please uncomment `your_debug_client_id` and fill up `your_debug_client_id`, please refer README.md in [sample code](https://github.com/StraaS/StraaS-android-sdk-sample).
