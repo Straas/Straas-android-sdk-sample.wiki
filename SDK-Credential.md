@@ -8,7 +8,7 @@ This shows you how to initialize StraaS Credential module.
 Generate key hashes of your APK and contact [StraaS.io](https://straas.io/) to get a client id.
 
 ### Generate key hashes
-First, prepare certificate of your own APK. You could generate certificate by yourself or use the default certificate `debug.keystore` in root project. 
+First, prepare certificate of your own APK. You could generate certificate by yourself or use the default certificate [`debug.keystore`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/debug.keystore) in root project. 
 
 Read the information of certificate in [Android official guide](https://developer.android.com/studio/publish/app-signing.html)
 
@@ -31,7 +31,7 @@ Then, you will get a `client id`.
 
 ## Set StraaS client ID
 ### Version `0.3.0` or later
-Copy [client_id](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#get-client-id) into `gradle.properties` at project root:
+Copy [`client_id`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#get-client-id) into [`gradle.properties`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/gradle.properties#L8) at project root:
 ```
 your_debug_client_id=xxxxx
 your_release_client_id=xxxxx
