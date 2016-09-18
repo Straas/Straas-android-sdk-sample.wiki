@@ -1,9 +1,9 @@
 Below is an sample demonstrating some of the features of StraaS SDK media core. It will try to play the first content with rolling [Interactive Media Ads (IMA)](https://developers.google.com/interactive-media-ads/) in your StraaS management system. 
 
-**Be sure to [fill up our SDK credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) first.**
+**Be sure to [[fill up our SDK credential|SDK-Credential]] first.**
 
 ```java
-private MediaBrowserCompat mMediaBrowser;
+private StraasMediaCore mMediaCore;
 
 @Override
 protected void onCreate(Bundle savedInstanceState) {
@@ -11,11 +11,11 @@ protected void onCreate(Bundle savedInstanceState) {
     setContentView(R.layout.activity_main);
     StraasPlayerView straasPlayerView = (StraasPlayerView) findViewById(R.id.straas);
     straasPlayerView.initialize(this);     
-    mMediaBrowser = new StraasMediaCore(this,
+    mMediaCore = new StraasMediaCore(straasPlayerView, Identity.GUEST,
             new MediaBrowserCompat.ConnectionCallback() {
                 @Override
                 public void onConnected() {
-                    mMediaBrowser.subscribe(mediaBrowser.getRoot(),
+                    getMediaBrowser().subscribe(getMediaBrowser().getRoot(),
                             new SubscriptionCallback() {
                                 @Override
                                 public void onChildrenLoaded(@NonNull String parentId,
@@ -29,23 +29,30 @@ protected void onCreate(Bundle savedInstanceState) {
                             });
                 }
             })
-            .setUiContainer(straasPlayerView)
-            .setImaHelper(new ImaHelper())
-            .getMediaBrowser();
-    mMediaBrowser.connect();  
+            .setImaHelper(ImaHelper.newInstance());
+    getMediaBrowser().connect();  
+}
+
+private MediaBrowserCompat getMediaBrowser() {
+    return mMediaCore.getMediaBrowser();
 }
 
 @Override
 protected void onStop() {
     super.onStop();
     if (getSupportMediaController() != null) {
-        getSupportMediaController().getTransportControls().pause();
+        if (isFinishing()) {
+            getSupportMediaController().unregisterCallback(mMediaControllerCallback);
+            getSupportMediaController().getTransportControls().stop();
+        } else {
+            getSupportMediaController().getTransportControls().pause();
+        }
     }
 }
 
 @Override
 protected void onDestroy() {
     super.onDestroy();
-    mMediaBrowser.disconnect();
+    getMediaBrowser().disconnect();
 }
 ```
