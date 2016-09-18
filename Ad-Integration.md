@@ -5,7 +5,7 @@ compile 'io.straas.android.sdk:extension-ima:+'
 
 All you have to do is to write this line in java code:
 ```java
-mStraasMediaCore.setImaHelper(new ImaHelper());
+mStraasMediaCore.setImaHelper(ImaHelper.newInstance());
 ```
 
 Then everything is done.
