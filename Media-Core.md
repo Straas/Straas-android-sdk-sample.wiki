@@ -7,7 +7,9 @@ and [MediaBrowserCompat][mediabrowser] system work together, how to easy browsin
 
 ## Connect to the Service
 
-As you can see, the first step will be to create a [MediaBrowserCompat][mediabrowser] then connect to our `StraasMediaService`, which extends [MediaBrowserServiceCompat][mediabrowserservice]. Thankfully, there is a helper class `StraasMediaCore` getting things done:
+**Be sure to [[fill up our SDK credential|SDK-Credential]] first.**
+
+As you can see in the Medium article, the first step generally will be to create a [MediaBrowserCompat][mediabrowser] then connect to our `StraasMediaService`, which extends [MediaBrowserServiceCompat][mediabrowserservice]. Thankfully, there is a helper class `StraasMediaCore` getting things done:
 
 ```java
 private StraasMediaCore mMediaCore;
@@ -18,13 +20,14 @@ protected void onCreate(Bundle savedInstanceState) {
     // The usual setContentView, etc
     // Now create the MediaBrowserCompat using StraasMediaCore class
     mMediaCore = new StraasMediaCore(
-            // A Context which has to be FragmentActivity, to allow you to use
-            // getSupportMediaController() anywhere after successful connecting to MediaBrowserServiceCompat
-            this,
+            // The user who represents in the StraaS MediaBrowserServiceCompat
+            Identity.GUEST,
             // Pass a connection callback so that we could tell you whether connection is successful or not
             new MediaBrowserCompat.ConnectionCallback() {
                 @Override
                 public void onConnected() {
+                    // If you are using FragmentActivity
+                    setSupportMediaController(mMediaCore.getMediaController());
                     // Now you could use getSupportMediaController() anywhere!
                     // e.g. getSupportMediaController().getTransportControls().playFromMediaId("5aCtv82p", null);
                 }
@@ -34,8 +37,22 @@ protected void onCreate(Bundle savedInstanceState) {
                     // Forgot to fill up SDK credential?
                 }
             });
-    // Now we could get the MediaBrowserCompat, it's time to connect!        
+    // Now we could get the MediaBrowserCompat, it's time to connect!
     mMediaCore.getMediaBrowser().connect();
+}
+
+@Override
+protected void onStop() {
+    super.onStop();
+    if (getSupportMediaController() != null) {
+        if (isFinishing()) {
+            // If you want to destroy the Activity as well as the MediaBrowserServiceCompat,
+            // you have to stop all playback actions.
+            getSupportMediaController().getTransportControls().stop();
+        } else {
+            getSupportMediaController().getTransportControls().pause();
+        }
+    }
 }
 
 @Override
@@ -48,31 +65,21 @@ protected void onDestroy() {
 
 ## StraasMediaCore API
 
-StraasMediaCore is basically a MediaBrowserCompat generator, it helps you to set the right params we need such as the Service name, SDK credential, player view, user identity, etc. Some of them are optional.
+StraasMediaCore is basically a MediaBrowserCompat generator, it helps you to set the right parameters we need such as the Service name, SDK credential, player view, user identity, etc.
 
-* _`setUiContainer`_ 
-
-  Means that where the video & ad render to, `StraasPlayerView` implement the `UiContainer` interface, you could just put it in this API, then it would show video & ad with default player UI. If you want to your own UI, use `StraasPlayerView` API or implement the `UiContainer`.
-
-* _`setImaHelper`_ 
-
-  Only if you need [Interactive Media Ads(IMA) intergration](https://github.com/StraaS/android-sdk-sample/wiki/Ad-Integration).
-
-* _`setIdentity`_
-
-  You have to put [[Identity|User-Identity]] in to represent the user, or he/she will be guest.
-
-  Set different Identity after connected to StraasMediaService will cause whole service data **reset**, including the playback currently playing.
+More info please checkout [javadoc](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html).
 
 ## Next steps
 
 So far, we’ve been focusing on the bare minimum needed to get the connection working. After that, you could do two things:
 
-* Browsing 
+* [[Browsing|Browse-items]] 
  * Browse media content offered by our `StraasMediaService`[(MediaBrowserServiceCompat)][mediabrowserservice].
 * Using [MediaControllerCompat][mediacontroller] 
- * Control playbacks.
- * Get playback information by polling vales or register callback to keep UI synced with Service.
+ * [[Control playbacks|Interact-with-Video#control-playbacks]].
+ * Get playback information by [[polling vales or register callback|Interact-with-Video#get-playback-information]] to keep UI synced with Service.
+
+There is one more thing, we prepare a [[sample player view|Player-UI]] for you!
 
 These subjects are covered in detail in other chapters.
 
