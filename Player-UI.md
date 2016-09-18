@@ -1,14 +1,12 @@
 ## Overview
-StraaS sample app provides `StraasPlayerView` widget which is open source for developers to establish a player more quickly.
+In order to let `StraasMediaCore` renders the video and ad, you have to implement [UiContainer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.UiContainer.html). Thanksfully, we provides `StraasPlayerView` widget in sample project which is open source for developers to establish a player more quickly.![Alt text](https://camo.githubusercontent.com/78add1bbacd025250c0039a0a81278a4bd9c4fa0/687474703a2f2f63756c746f667468657061727479706172726f742e636f6d2f706172726f74732f66617374706172726f742e676966)
 
 
 ## Getting Started
 This shows you how to use `StraasPlayerView` step by step.
 
 ### Prepared
-1. You have to fill up [Straas SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable messaging SDK.
-
-2. You have to get media id. Please refer [Media browser and playback](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Media-browser-and-playback) to learn more.
+Be sure to have a [[connected StraasMediaCore|Media-Core#connect-to-the-service]]
 
 ### Create a player ui
 
@@ -41,32 +39,23 @@ protected void onCreate(Bundle savedInstanceState) {
     StraasPlayerView straasPlayerView = (StraasPlayerView) findViewById(R.id.straas);
     straasPlayerView.initialize(this);
 
-    straasPlayerView.play("your media id");
 }
 ```
 
 After `findViewById` to set straasPlayerView, you have to invoke `initialize(...)` to generate default ui for player.
 
-### Play a media
+### Give to us
+The final step, which is the most important, is to place into `StraasMediaCore`. 
 
+You could achieve it either in the constructor:
 ```java
-straasPlayerView.play("your media id");
+new StraasMediaCore(mStraasPlayerView, Identity.GUEST, mCallback);
 ```
-or
-```java
-straasPlayerView.play("your media id", "Start position millisecond");
-```
+
+or later using `mStraasMediaCore.setUiContainer(playerView)`
 
 ### Control media
-StraasPlayerView provides APIs to control media.
-
-* `play()`：To resume a stream. You have to [play](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Player-UI#play-a-media) and set video id first.
-
-* `pause()`：To pause a stream.
-
-* `stop()`：To stop a stream.
-
-* `seekTo(long position)`：To seek position from a stream.
+Follow the [[Control playbacks|Interact-with-Video#control-playbacks]]
 
 ### Custom UI (CUSTOM_COLUMN)
 StraasPlayerView provides some APIs for developers to custom UI. Before introducing APIs, learn about `CUSTOM_COLUMN` is required. There are 4 types of `CUSTOM_COLUMN` for developer to use.
