@@ -29,10 +29,17 @@ Chatroom UI SDK provides `ChatroomView` widget to establish a chat room ui.
 
     <io.straas.android.sdk.messaging.ui.ChatroomView
         android:id="@+id/chatroom"
+        android:background="@android:color/white"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>
 
 </RelativeLayout>
+```
+
+* You can modify attribute `android:background` to change background color.
+
+```java
+android:background="@android:color/white"
 ```
 
 * Next, find `ChatroomView` view from activity.
