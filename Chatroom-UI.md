@@ -36,7 +36,7 @@ Chatroom UI SDK provides `ChatroomView` widget to establish a chat room ui.
 </RelativeLayout>
 ```
 
-* You can modify attribute `android:background` to change background color.
+* You can modify attribute `android:background` to change `ChatroomView` background color.
 
 ```java
 android:background="@android:color/white"
