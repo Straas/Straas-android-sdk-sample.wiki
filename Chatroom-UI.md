@@ -143,4 +143,35 @@ chatroom.disconnect();
 ```
 
 ## Style
-* If you want to set the style of `ChatroomView`, you can create a style as the name `ChatroomTheme`
+* If you want to set the style of `ChatroomView`, you can create a style as the name `ChatroomTheme` to set attributes.
+For example:
+```
+    <style name="ChatroomTheme">
+        <item name="backgroundColor">@android:color/white</item>
+        <item name="msgAuthorColor">@android:color/black</item>
+        <item name="msgTextColor">#8b000000</item>
+        <item name="msgDividerColor">#EBEBEB</item>
+        <item name="msgRelativeTimeColor">#808080</item>
+        <item name="textSize">14sp</item>
+        <item name="bottomBarColor">#EFEFEF</item>
+        <item name="inputHintColor">#808080</item>
+        <item name="sendButtonColor">?attr/colorPrimary</item>
+    </style>
+```
+`backgroundColor` will influence the color of `background`.
+
+`msgAuthorColor` will influence the color of `message author name`.
+
+`msgTextColor` will influence the color of `message text`.
+
+`msgDividerColor` will influence the color of `message divider`.
+
+`msgRelativeTimeColor` will influence the color of `message relative time`.
+
+`textSize` will influence the size of `message author name` and `message text`.
+
+`bottomBarColor` will influence the color of `bottom bar`.
+
+`inputHintColor` will influence the color of `input hint text`.
+
+`sendButtonColor` will influence the color of `send button` and `input EditText bottom line`.
