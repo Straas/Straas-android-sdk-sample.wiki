@@ -28,7 +28,7 @@ ChatRoomManager.initialize(new OnResultListener<ChatRoomManager, CredentialFailR
 * To get in a chat room, you can invoke connect(...) method and put. You have to put target channel in and [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) in to represent the user who connects to the chat room. You have to put [EventListener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging#listen-events) in it to listen events, then you will be able to get the connection result(onConnected(...) or onConnectFailed(...)) from it.
 
 ```java
-chatRoom.connect(channel, identity, true, mEventListener);
+chatRoom.connect(chatroomName, identity, true, mEventListener);
 ```
 
 ### Get users/messages
