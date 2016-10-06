@@ -143,7 +143,7 @@ chatroom.disconnect();
 ```
 
 ## Style
-* If you want to set the style of `ChatroomView`, you can create a style as the name `ChatroomTheme` to set attributes.
+* If you want to set the style of `ChatroomView`, you can create a style as the name `ChatroomTheme` to set attributes. **Remember to override all of this attributes if you create this style.**
 For example:
 ```
     <style name="ChatroomTheme">
