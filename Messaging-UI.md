@@ -1,9 +1,9 @@
 ## Overview
-StraaS Chatroom UI SDK provides a widget to establish a chat room ui.
+StraaS Messaging UI SDK provides a widget to establish a chatroom ui.
 
 
 ## Getting Started
-This shows you how to establish a chat room ui step by step.
+This shows you how to establish a chatroom ui step by step.
 
 ### Prepared
 * you have to fill up [Straas SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable messaging SDK.
