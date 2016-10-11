@@ -4,7 +4,7 @@ StraaS Messaging SDK provides a easy way to establish a Real-Time chatroom or me
 [`straas-messaging`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) only provides non-ui part of a chatroom, you can use [`straas-messaging-ui`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging-UI) instead if you want to create a chatroom fast with default UI.
 
 ## Getting Started
-This shows you how to establish a chat room step by step
+This shows you how to establish a chatroom step by step
 
 ### Include
 Add dependency on jCenter using Gradle.
@@ -18,7 +18,7 @@ compile 'io.straas.android.sdk:straas-messaging:X.X.X'
 ### Credential
 Fill up [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable messaging SDK.
 
-### Connect to a chat room
+### Connect to a chatroom
 
 * Create ChatRoomManager and do initialization. This method will check if developer has passed [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential). You can get the initialization result from the listener callback.
 
@@ -36,7 +36,7 @@ ChatRoomManager.initialize(new OnResultListener<ChatRoomManager, CredentialFailR
 });
 ```
 
-* To get in a chat room, you can invoke connect(...) method and put. You have to put target channel in and [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) in to represent the user who connects to the chat room. You have to put [EventListener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging#listen-events) in it to listen events, then you will be able to get the connection result(onConnected(...) or onConnectFailed(...)) from it.
+* To get in a chatroom, you can invoke connect(...) method and put. You have to put target channel in and [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) in to represent the user who connects to the chatroom. You have to put [EventListener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging#listen-events) in it to listen events, then you will be able to get the connection result(onConnected(...) or onConnectFailed(...)) from it.
 
 ```java
 chatRoom.connect(chatroomName, identity, true, mEventListener);
@@ -44,7 +44,7 @@ chatRoom.connect(chatroomName, identity, true, mEventListener);
 
 ### Get users/messages
 
-* After getting in a chat room, you can ues getUsers(...) ,getMessages(...) or other methods to get the information required for setting up your UI.
+* After getting in a chatroom, you can use getUsers(...) ,getMessages(...) or other methods to get the information required for setting up your UI.
 
 ```java
 chatRoom.getUsers(1, 20, new OnResultListener<User[], MessagingError>() {
@@ -65,10 +65,10 @@ chatRoom.getMessages(1, 20, new OnResultListener<Message[], MessagingError>() {
 ```
 
 ### Listen events
-Create a EventListener to listen connection result and events sent from server. You have to set listener when you connect to a chat room. For example, when onNewMessage(...) callback is invoked, you would get the real-time messages. For more detail about EventListener, you can read the API document.
+Create a EventListener to listen connection result and events sent from server. You have to set listener when you connect to a chatroom. For example, when onNewMessage(...) callback is invoked, you would get the real-time messages. For more detail about EventListener, you can read the API document.
 
 ### Disconnect
-* If you want to leave the chat room, remember to call disconnect(...) method to notify server you leaves.
+* If you want to leave the chatroom, remember to call disconnect(...) method to notify server you leaves.
 
 ```java
 chatRoom.disconnect();
