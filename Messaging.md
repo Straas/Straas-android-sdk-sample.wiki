@@ -4,8 +4,16 @@ StraaS Messaging SDK provides a easy way to establish a Real-Time chat room or m
 ## Getting Started
 This shows you how to establish a chat room step by step
 
+### Include
+Add dependency on jCenter using Gradle.
+X.X.X is your preferred version. For the version information, see 
+[CHANGELOG](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md)
+```
+compile 'io.straas.android.sdk:straas-messaging:X.X.X'
+```
+
 ### Prepared
-First of all, you have to fill up [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable messaging SDK.
+Fill up [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable messaging SDK.
 
 ### Connect to a chat room
 
