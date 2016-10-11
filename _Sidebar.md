@@ -11,10 +11,14 @@ SDK component
     * [[Playlist|Browse-items#interact-with-mediaitem]]
  * [[Player UI]]
 * [[Chatroom|Messaging]]
- * [[Connect to a chat room|Messaging#connect-to-a-chat-room]]
- * [[Get users/messages|Messaging#get-usersmessages]]
- * [[Listen events|Messaging#listen-events]]
- * [[Chatroom UI]]
+ * [[Messaging|Messaging]]
+    * [[Include|Messaging#include]]
+    * [[Credential|Messaging#credential]]
+    * [[Connect to a chat room|Messaging#connect-to-a-chat-room]]
+    * [[Get users/messages|Messaging#get-usersmessages]]
+    * [[Listen events|Messaging#listen-events]]
+    * [[Disconnect|Messaging#disconnect]]
+ * [[Messaging UI]]
 
 API document
 * [Java document](https://straas.github.io/StraaS-android-sdk-sample/)
