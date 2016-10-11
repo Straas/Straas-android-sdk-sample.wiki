@@ -1,7 +1,7 @@
 ## Overview
 StraaS Messaging UI SDK provides a widget to establish a chatroom ui.
 
-[`straas-messaging-ui`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging-UI) provides a default UI for a chatroom, you can use pure logic SDK [`straas-messaging`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) instead if you want to customize your chatroom view.
+[`straas-messaging-ui`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging-UI) provides a default UI for a chatroom, you can use non-ui SDK [`straas-messaging`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) instead if you want to customize your chatroom view.
 
 ## Getting Started
 This shows you how to establish a chatroom ui step by step.
