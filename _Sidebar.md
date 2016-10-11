@@ -13,5 +13,6 @@ SDK component
 * Chatroom
  * [[Messaging|Messaging]]
  * [[Messaging UI]]
+
 API document
-* [Java document](https://straas.github.io/StraaS-android-sdk-sample/)
+ * [Java document](https://straas.github.io/StraaS-android-sdk-sample/)
