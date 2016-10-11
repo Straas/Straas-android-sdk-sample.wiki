@@ -1,7 +1,7 @@
 ## Overview
 StraaS Messaging SDK provides a easy way to establish a Real-Time chatroom or message board![Alt text](https://camo.githubusercontent.com/78add1bbacd025250c0039a0a81278a4bd9c4fa0/687474703a2f2f63756c746f667468657061727479706172726f742e636f6d2f706172726f74732f66617374706172726f742e676966)
 
-straas-messaging only provides non-ui part of a chatroom, you can use [straas-messaging-ui](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging-UI) if you want to create a chatroom fast with default UI.
+[`straas-messaging`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) only provides non-ui part of a chatroom, you can use [`straas-messaging-ui`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging-UI) instead if you want to create a chatroom fast with default UI.
 
 ## Getting Started
 This shows you how to establish a chat room step by step
