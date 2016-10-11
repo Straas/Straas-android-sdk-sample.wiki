@@ -1,21 +1,25 @@
 ## Overview
 StraaS Messaging UI SDK provides a widget to establish a chatroom ui.
 
+[`straas-messaging-ui`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging-UI) provides a default UI for a chatroom, you can use pure logic SDK [`straas-messaging`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) instead if you want to customize your chatroom view.
 
 ## Getting Started
 This shows you how to establish a chatroom ui step by step.
 
-### Prepared
-* you have to fill up [Straas SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable messaging SDK.
+### Include
+Add dependency on jCenter using Gradle.
 
-* import the Chatroom UI SDK by setting build.gradle.
-
-```java
-compile 'io.straas.android.sdk:straas-messaging-ui:+'
+X.X.X is your preferred version. For the version information, see 
+[CHANGELOG](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md)
+```
+compile 'io.straas.android.sdk:straas-messaging-ui:X.X.X'
 ```
 
-### Create a chat room ui
-Chatroom UI SDK provides `ChatroomView` widget to establish a chat room ui.
+### Credential
+Fill up [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable `straas-messaging-ui` SDK.
+
+### Create a chatroom ui
+Chatroom UI SDK provides `ChatroomView` widget to establish a chatroom ui.
 
 * First, define `ChatroomView` widget in activity layout. (ex: activity_main.xml)
 
@@ -60,9 +64,9 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
 }
 ```
 
-### Connect to a chat room
+### Connect to a chatroom
 
-* After getting `ChatroomView` in activity, you can invoke `connectChatroom(...)` to start receiving messages, `ChatroomView` adds new messages automatically. `ChatroomView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) for learning more chat room information.
+* After getting `ChatroomView` in activity, you can invoke `connectChatroom(...)` to start receiving messages, `ChatroomView` adds new messages automatically. `ChatroomView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) for learning more chatroom information.
 
 ```java
 @Override
@@ -89,7 +93,7 @@ You should inject target channel and [Identity](https://github.com/StraaS/StraaS
 * [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity)：You should get JWT to create [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity)
 
 ### Listen events
-Chatroom UI SDK provides listeners to learn chat room status. 
+Chatroom UI SDK provides listeners to learn chatroom status. 
 
 * `CredentialAuthorizeListener`：When credential do authorization, this listener tell success or failure.
 
@@ -115,7 +119,7 @@ chatroom.setSendMessageListener(new SendMessageListener() {
 });
 ```
 
-* `EventListener`：This listener tell about chat room status.
+* `EventListener`：This listener tell about chatroom status.
 
 ```java
 chatroom.setEventListener(new EventListener() {
@@ -136,7 +140,7 @@ chatroom.setEventListener(new EventListener() {
 More details about callback in listeners, please refer API document.
 
 ### Disconnect
-* If you want to leave the chat room, remember to call `disconnect()` method to notify server you leaves.
+* If you want to leave the chatroom, remember to call `disconnect()` method to notify server you leaves.
 
 ```java
 chatroom.disconnect();
