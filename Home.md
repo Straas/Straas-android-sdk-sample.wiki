@@ -18,8 +18,6 @@ This wiki together with the
     * [[Pagination|Browse-items#pagination]]
     * [[Playlist|Browse-items#interact-with-mediaitem]]
  * [[Player UI]]
-* [[Chatroom|Messaging]]
- * [[Connect to a chat room|Messaging#connect-to-a-chat-room]]
- * [[Get users/messages|Messaging#get-usersmessages]]
- * [[Listen events|Messaging#listen-events]]
- * [[Chatroom UI]]
+* Chatroom
+ * [[Messaging|Messaging]]
+ * [[Messaging UI]]
