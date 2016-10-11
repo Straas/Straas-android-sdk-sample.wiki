@@ -6,6 +6,7 @@ This shows you how to establish a chat room step by step
 
 ### Include
 Add dependency on jCenter using Gradle.
+
 X.X.X is your preferred version. For the version information, see 
 [CHANGELOG](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md)
 ```
