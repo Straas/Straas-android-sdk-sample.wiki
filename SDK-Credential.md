@@ -12,7 +12,7 @@ First, prepare certificate of your own APK. You could generate certificate by yo
 
 Read the information of certificate in [Android official guide](https://developer.android.com/studio/publish/app-signing.html)
 
-Then, create key hashes(signature id) of your certificate's private key. Please note that the key must be the same as the one that your android app is signed with. You can generate key hashes by the following command.
+Then, create key hashes(signature) of your certificate's private key. Please note that the key must be the same as the one that your android app is signed with. You can generate key hashes(signature) by the following command.
 
 ```bash
 keytool -exportcert -alias <alias name> -keystore <keystore file> | openssl sha1 -hex
