@@ -64,6 +64,28 @@ chatRoom.getMessages(1, 20, new OnResultListener<Message[], MessagingError>() {
 });
 ```
 
+### Block/revive users
+
+* After getting in a chatroom, you can use blockUsers(...), reviveUsers(...) to block users to leave message or revive blocked users to normal members.
+
+```java
+chatRoom.getChatroomManager().blockUsers(users, new OnResultListener<Void, MessagingError>() {
+    @Override
+    public void onSuccess(Void result) {}
+
+    @Override
+    public void onFailure(MessagingError error) {}
+});
+
+chatRoom.getChatroomManager().reviveUsers(users, new OnResultListener<Void, MessagingError>() {
+    @Override
+    public void onSuccess(Void result) {}
+
+    @Override
+    public void onFailure(MessagingError error) {}
+});
+```
+
 ### Listen events
 Create a EventListener to listen connection result and events sent from server. You have to set listener when you connect to a chatroom. For example, when onNewMessage(...) callback is invoked, you would get the real-time messages. For more detail about EventListener, you can read the API document.
 
