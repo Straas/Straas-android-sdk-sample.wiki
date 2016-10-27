@@ -69,7 +69,7 @@ chatRoom.getMessages(1, 20, new OnResultListener<Message[], MessagingError>() {
 * After getting in a chatroom, you can use blockUsers(...), reviveUsers(...) to block users to leave message or revive blocked users to normal members.
 
 ```java
-chatRoom.getChatroomManager().blockUsers(users, new OnResultListener<Void, MessagingError>() {
+chatRoom.blockUsers(users, new OnResultListener<Void, MessagingError>() {
     @Override
     public void onSuccess(Void result) {}
 
@@ -77,7 +77,21 @@ chatRoom.getChatroomManager().blockUsers(users, new OnResultListener<Void, Messa
     public void onFailure(MessagingError error) {}
 });
 
-chatRoom.getChatroomManager().reviveUsers(users, new OnResultListener<Void, MessagingError>() {
+chatRoom.reviveUsers(users, new OnResultListener<Void, MessagingError>() {
+    @Override
+    public void onSuccess(Void result) {}
+
+    @Override
+    public void onFailure(MessagingError error) {}
+});
+```
+
+### Remove message
+
+* After getting in a chatroom, you can use removeMessage(...) to remove a message.
+
+```java
+chatRoom.removeMessage(message, new OnResultListener<Void, MessagingError>() {
     @Override
     public void onSuccess(Void result) {}
 
