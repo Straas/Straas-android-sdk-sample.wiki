@@ -13,15 +13,19 @@ X.X.X is your preferred version. For the version information, see
 compile 'io.straas.android.sdk:straas-stream:X.X.X'
 ```
 
+### Permission
+
+* Before using StreamManager, you have to get permission of [camera](https://developer.android.com/reference/android/Manifest.permission.html#CAMERA) and [microphone](https://developer.android.com/reference/android/Manifest.permission.html#RECORD_AUDIO) for StreamManager.
+
 ### Credential
 Fill up [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable StraaS stream SDK.
 
-### Initialization
+### Validate
 
-* Create StreamManager and do initialization. This method will check if developer has passed [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential). You will get a StreamManager if initialization successes.
+* To get a StreamManager, you should call StreamManager.validate(...). This method will check if developer has passed [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential). You will get a StreamManager if validation successes.
 
 ```java
-StreamManager.initialize(new OnResultListener<StreamManager, CredentialFailReason>() {
+StreamManager.validate(new OnResultListener<StreamManager, CredentialFailReason>() {
     @Override
     public void onSuccess(StreamManager streamManager) {
         // Keep your StreamManager
@@ -36,15 +40,38 @@ StreamManager.initialize(new OnResultListener<StreamManager, CredentialFailReaso
 
 ### Prepare
 
-* After getting a StreamManager, you can use prepare
+* After getting a StreamManager, you can use prepare(...) to put configuration in StreamManager and initialize.
 
 ```java
+StreamConfig config = new StreamConfig();
+config.setOutputSize(480, 480);
+config.setCamera(StreamConfig.CAMERA_FRONT);
+mStreamManager.prepare(config, mTextureView, new OnResultListener<CameraController, PrepareError>() {
+    @Override
+    public void onSuccess(CameraController result) {
+        // Keep your CameraController
+    }
+
+    @Override
+    public void onFailure(PrepareError error) {
+
+    }
+});
 ```
+mTextureView is a TextureView where you want to preview on. After prepare(...) successes, you will get a CameraController to get/set camera and flash state.
 
 ### Start streaming
+After prepare success, you will be able to call startSteaming(...) to start your stream.
 
 ```java
+Identity identity = new Identity("brocaster's member token");
+String title = "live event title";
+String synposis = "live event synopsis";
+boolean isListed = true;
+boolean reuseEvent = true;
+mStreamManager.startStreaming(identity, title, synopsis, isListed, reuseEvent, mEventListener);
 ```
+After start streaming, you will be able to 
 
 ### Stop streaming / destroy
 
