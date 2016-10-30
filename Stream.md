@@ -2,7 +2,8 @@
 StraaS Messaging SDK provides a easy way to establish a Real-Time streaming to StraaS!
 
 ## Getting Started
-This shows you how to start a streaming step by step
+This shows you how to start a streaming step by step.
+You could read [javadoc](https://straas.github.io/StraaS-android-sdk-sample/) for more detail about the code this page mentions below.  
 
 ### Include
 Add dependency on jCenter using Gradle.
@@ -22,7 +23,7 @@ Fill up [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sam
 
 ### Validate
 
-* To get a StreamManager, you should call StreamManager.validate(...). This method will check if developer has passed [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential). You will get a StreamManager if validation successes.
+* To get a StreamManager, you should call `StreamManager.validate(...)`. This method will check if developer has passed [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential). You will get a StreamManager if validation successes.
 
 ```java
 StreamManager.validate(new OnResultListener<StreamManager, CredentialFailReason>() {
@@ -40,7 +41,7 @@ StreamManager.validate(new OnResultListener<StreamManager, CredentialFailReason>
 
 ### Prepare
 
-* After getting a StreamManager, you can use prepare(...) to put configuration in StreamManager and initialize.
+* After getting a StreamManager, you can use `prepare(...)` to put configuration in StreamManager and initialize.
 
 ```java
 StreamConfig config = new StreamConfig();
@@ -58,33 +59,42 @@ mStreamManager.prepare(config, mTextureView, new OnResultListener<CameraControll
     }
 });
 ```
-mTextureView is a TextureView where you want to preview on. After prepare(...) successes, you will get a CameraController to get/set camera and flash state.
+mTextureView is a TextureView where you want to preview on. After `prepare(...)` successes, you will get a CameraController to get/set camera and flash state.
+
+### Set listener
+You can use `addEventListener(...)` or `connect(...)` to set listener about connecting events.
+```java
+mStreamManager.addEventListener(mEventListener);
+```
+or
+```java
+mStreamManager.startStreaming(identity, title, synopsis, isListed, reuseEvent, mEventListener);
+```
 
 ### Start streaming
-After prepare success, you will be able to call startSteaming(...) to start your stream.
+After [prepare](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Stream#prepare) success, you will be able to call `startSteaming(...)` to start your stream.
 
 ```java
-Identity identity = new Identity("brocaster's member token");
+Identity identity = new Identity("broadcaster's member token");
 String title = "live event title";
 String synposis = "live event synopsis";
 boolean isListed = true;
 boolean reuseEvent = true;
 mStreamManager.startStreaming(identity, title, synopsis, isListed, reuseEvent, mEventListener);
 ```
-After start streaming, you will be able to 
+You will get the `startStreaming(...)` result by EventListener set by you. After the operation successes, it means you are streaming to StraaS as the identity you provided in this method.
 
 ### Stop streaming / destroy
 
-* After getting in a chatroom, you can use removeMessage(...) to remove a message.
+* To stop streaming, you can call `stopStreaming()` to stop streaming and continue to preview.
 
 ```java
-chatRoom.removeMessage(message, new OnResultListener<Void, MessagingError>() {
-    @Override
-    public void onSuccess(Void result) {}
+mStreamManager.stopStreaming();
+```
+* To destroy StreamManager, you can call `destroy()` to stop streaming and previewing. 
 
-    @Override
-    public void onFailure(MessagingError error) {}
-});
+```java
+mStreamManager.destroy();
 ```
 
 You can see [API document](https://straas.github.io/StraaS-android-sdk-sample/) for more details.
