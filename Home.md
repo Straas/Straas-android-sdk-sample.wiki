@@ -22,4 +22,4 @@ This wiki together with the
  * [[Messaging|Messaging]]
  * [[Messaging UI]]
 * Streaming
- * [Streaming]
+ * [[Streaming]]
