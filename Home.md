@@ -19,7 +19,7 @@ This wiki together with the
     * [[Playlist|Browse-items#interact-with-mediaitem]]
  * [[Player UI]]
 * Chatroom
- * [[Messaging|Messaging]]
+ * [[Messaging]]
  * [[Messaging UI]]
 * Streaming
  * [[Streaming]]
