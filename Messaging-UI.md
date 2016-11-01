@@ -18,12 +18,15 @@ compile 'io.straas.android.sdk:straas-messaging-ui:X.X.X'
 ### Credential
 Fill up [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable `straas-messaging-ui` SDK.
 
-### Create a chatroom ui
+### Create a chatroom UI
+
+**Before 0.4.0**
+
 Chatroom UI SDK provides `ChatroomView` widget to establish a chatroom ui.
 
 * First, define `ChatroomView` widget in activity layout. (ex: activity_main.xml)
 
-```java
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -64,9 +67,49 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
 }
 ```
 
+**Since 0.4.0, we divide chatroom UI into ChatroomOutputView & ChatroomInputView**
+
+Output view provides messages list presenting, while input view provides user interface related to inputing e.g. type & send message.
+
+All API from `ChatroomView` is the same as `ChatroomOutputView` except for you have to bind `ChatroomInputView` to `ChatroomOutputView` via `chatroomOutputView.setChatroomInputView(chatroomInputView)`, or input view will not work.
+
+```xml
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+    <io.straas.android.sdk.messaging.ui.ChatroomOutputView
+        android:id="@+id/chat_room"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@android:id/inputArea"/>
+
+    <io.straas.android.sdk.messaging.ui.ChatroomInputView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:id="@android:id/inputArea"/>
+
+</RelativeLayout>
+```
+
+```java
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        //setContentView stuff
+
+        ChatroomOutputView outputView = (ChatroomOutputView) findViewById(R.id.chat_room);
+        outputView.setChatroomInputView((ChatroomInputView) findViewById(android.R.id.inputArea));
+        //outputView.connect(...);
+    }
+```
+
 ### Connect to a chatroom
 
-* After getting `ChatroomView` in activity, you can invoke `connectChatroom(...)` to start receiving messages, `ChatroomView` adds new messages automatically. `ChatroomView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) for learning more chatroom information.
+* After getting `ChatroomView` in activity, you can invoke `connect(...)` to start receiving messages, `ChatroomView` adds new messages automatically. `ChatroomView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) for learning more chatroom information.
+
+* Since 0.4.0, use `ChatroomOutputView` to connect to a chatroom, or init a chatroom then call `chatroomOutputView.setChatroomManager(chatroomManager)`.
 
 ```java
 @Override
@@ -80,7 +123,7 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
         String targetChannel = "chaRay0809"
         Identity identity = new Identity("Put JWT here");
         
-        chatroom.connectChatroom(targetChannel, identity);
+        chatroom.connect(targetChannel, identity);
         
         ...
 
@@ -149,7 +192,7 @@ chatroom.disconnect();
 ## Style
 * If you want to set the style of `ChatroomView`, you can create a style as the name `ChatroomTheme` to set attributes. **Remember to override all of this attributes if you create this style.**
 For example:
-```
+```xml
     <style name="ChatroomTheme">
         <item name="backgroundColor">@android:color/white</item>
         <item name="msgAuthorColor">@android:color/black</item>
@@ -160,6 +203,7 @@ For example:
         <item name="bottomBarColor">#EFEFEF</item>
         <item name="inputHintColor">#808080</item>
         <item name="sendButtonColor">?attr/colorPrimary</item>
+        <item name="showAvatar">false</item>
     </style>
 ```
 `backgroundColor` will influence the color of `background`.
@@ -179,3 +223,5 @@ For example:
 `inputHintColor` will influence the color of `input hint text`.
 
 `sendButtonColor` will influence the color of `send button` and `input EditText bottom line`.
+
+`showAvatar` will influence the visibility of the avatar. (since 0.4.0)
