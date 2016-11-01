@@ -21,3 +21,5 @@ This wiki together with the
 * Chatroom
  * [[Messaging|Messaging]]
  * [[Messaging UI]]
+* Streaming
+ * [Streaming]
