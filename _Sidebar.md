@@ -11,8 +11,10 @@ SDK component
     * [[Playlist|Browse-items#interact-with-mediaitem]]
  * [[Player UI]]
 * Chatroom
- * [[Messaging|Messaging]]
+ * [[Messaging]]
  * [[Messaging UI]]
+* Streaming
+ * [[Streaming]]
 
 API document
  * [Java document](https://straas.github.io/StraaS-android-sdk-sample/)
