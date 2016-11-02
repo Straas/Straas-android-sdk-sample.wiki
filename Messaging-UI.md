@@ -91,38 +91,27 @@ ChatroomOutputView provides messages list presenting, while ChatroomInputView pr
 
 </RelativeLayout>
 ```
-To activate `ChatroomInputView` from `ChatroomOutputView`, after getting `ChatroomOutputView` in activity, you can invoke `connect(...)` to start receiving messages, and `ChatroomOutputView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging). 
-
-After getting the `chatroomManager`, you can call `chatroomInputView.setChatroomManager(chatroomManager)` to activate the `ChatroomInputView`.
 
 ### Connect to a chatroom
 
-* After getting `ChatroomView` in activity, you can invoke `connect(...)` to start receiving messages, `ChatroomView` adds new messages automatically. `ChatroomView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) for learning more chatroom information.
+#### Before v0.4.0 
+
+* After getting `ChatroomView` in activity, you can invoke `connect(...)` to start receiving messages, `ChatroomView` adds new messages automatically. `ChatroomView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging).
+
+```java
+String targetChannel = "test_chatroom"
+Identity identity = new Identity("Put JWT here");
+chatroom.connect(targetChannel, identity);
+```
+
+#### v0.4.0 and later 
+
+* To activate `ChatroomInputView` from `ChatroomOutputView`, after getting `ChatroomOutputView` in activity, you can invoke `connect(...)` to start receiving messages, and `ChatroomOutputView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging).
+After getting the `chatroomManager`, you can call `chatroomInputView.setChatroomManager(chatroomManager)` to activate the `ChatroomInputView`.
 
 * Besides previous `connect(...)` function to connect to a chatroom (we keep this interface for backward compatibility). **Since 0.4.0**, you can also init a `chatroomManager` (the [detail of chatroomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging)) then call `chatroomOutputView.setChatroomManager(chatroomManager)` & `chatroomInputView.setChatroomManager(chatroomManager)` for connecting to a chatroom.
 
-You can also use common `events` to do further development.
-
-```java
-@Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        
-        setContentView(R.layout.activity_main);
-
-        ChatroomView chatroom = (ChatroomView) findViewById(R.id.chatroom);
-
-        String targetChannel = "test_chatroom"
-        Identity identity = new Identity("Put JWT here");
-        
-        chatroom.connect(targetChannel, identity);
-        
-        ...
-
-    }
-```
-
-You should inject target channel and [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) to `connectChatroom(...)`
+You should inject target channel and [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) in `connect(...)`
 
 * targetChannel：It means users connect to this channel.
 * [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity)：You should get JWT to create [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity)
