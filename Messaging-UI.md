@@ -67,7 +67,7 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
 }
 ```
 
-**Since 0.4.0, we divide chatroom UI into ChatroomOutputView & ChatroomInputView**
+#### Since 0.4.0, we divide chatroom UI into ChatroomOutputView & ChatroomInputView
 
 Output view provides messages list presenting, while input view provides user interface related to inputing e.g. type & send message.
 
@@ -105,11 +105,13 @@ All API from `ChatroomView` is the same as `ChatroomOutputView` except for you h
     }
 ```
 
+You can also use common `events` to do further development.
+
 ### Connect to a chatroom
 
 * After getting `ChatroomView` in activity, you can invoke `connect(...)` to start receiving messages, `ChatroomView` adds new messages automatically. `ChatroomView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) for learning more chatroom information.
 
-* Since 0.4.0, use `ChatroomOutputView` to connect to a chatroom, or init a chatroom then call `chatroomOutputView.setChatroomManager(chatroomManager)`.
+#### Since 0.4.0, use `ChatroomOutputView` to connect to a chatroom, or init a chatroom then call `chatroomOutputView.setChatroomManager(chatroomManager)`.
 
 ```java
 @Override
