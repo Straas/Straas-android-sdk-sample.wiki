@@ -107,12 +107,12 @@ All API from `ChatroomView` is the same as `ChatroomOutputView` except for you h
 
 You can also use common `events` to do further development.
 
-### Connect to a chatroo
+### Connect to a chatroom
 
 
 * After getting `ChatroomView` in activity, you can invoke `connect(...)` to start receiving messages, `ChatroomView` adds new messages automatically. `ChatroomView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) for learning more chatroom information.
 
-Besides previous `.connect` function to connect to a chatroom (we keep this interface for backward compatibility). Since 0.4.0, you can also init a `chatroomManager` (the detail of chatroomManager) then call `chatroomOutputView.setChatroomManager(chatroomManager)` for connecting to a chatroom.
+* Besides previous `.connect` function to connect to a chatroom (we keep this interface for backward compatibility). **Since 0.4.0**, you can also init a `chatroomManager` (the [detail of chatroomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging)) then call `chatroomOutputView.setChatroomManager(chatroomManager)` for connecting to a chatroom.
 
 ```java
 @Override
