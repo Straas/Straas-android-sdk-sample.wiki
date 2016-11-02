@@ -71,7 +71,6 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
 
 Output view provides messages list presenting, while input view provides user interface related to inputing e.g. type & send message.
 
-All API from `ChatroomView` is the same as `ChatroomOutputView` except for you have to bind `ChatroomInputView` to `ChatroomOutputView` via `chatroomOutputView.setChatroomInputView(chatroomInputView)`, or input view will not work.
 
 ```xml
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
