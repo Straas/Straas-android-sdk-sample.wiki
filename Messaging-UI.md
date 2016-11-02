@@ -24,7 +24,7 @@ Fill up [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sam
 
 Chatroom UI SDK provides `ChatroomView` widget to establish a chatroom ui.
 
-* First, define `ChatroomView` widget in activity layout. (ex: activity_main.xml)
+* First, define `ChatroomView` widget in activity layout. (e.g.: activity_main.xml)
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -69,7 +69,7 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
 
 #### Since 0.4.0, we divide chatroom UI into ChatroomOutputView & ChatroomInputView
 
-Output view provides messages list presenting, while input view provides user interface related to inputing e.g. type & send message.
+ChatroomOutputView provides messages list presenting, while ChatroomInputView provides user interface related to inputing, e.g. type & send message.
 
 
 ```xml
@@ -93,14 +93,13 @@ Output view provides messages list presenting, while input view provides user in
 ```
 To activate `ChatroomInputView` from `ChatroomOutputView`, after getting `ChatroomOutputView` in activity, you can invoke `connect(...)` to start receiving messages, and `ChatroomOutputView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging). 
 
-After get the `chatroomManager`, you can call `chatroomInputView.setChatroomManager(chatroomManager)` to activate the input view.
+After getting the `chatroomManager`, you can call `chatroomInputView.setChatroomManager(chatroomManager)` to activate the `ChatroomInputView`.
 
 ### Connect to a chatroom
 
-
 * After getting `ChatroomView` in activity, you can invoke `connect(...)` to start receiving messages, `ChatroomView` adds new messages automatically. `ChatroomView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) for learning more chatroom information.
 
-* Besides previous `.connect` function to connect to a chatroom (we keep this interface for backward compatibility). **Since 0.4.0**, you can also init a `chatroomManager` (the [detail of chatroomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging)) then call `chatroomOutputView.setChatroomManager(chatroomManager)` & `chatroomInputView.setChatroomManager(chatroomManager)` for connecting to a chatroom.
+* Besides previous `connect(...)` function to connect to a chatroom (we keep this interface for backward compatibility). **Since 0.4.0**, you can also init a `chatroomManager` (the [detail of chatroomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging)) then call `chatroomOutputView.setChatroomManager(chatroomManager)` & `chatroomInputView.setChatroomManager(chatroomManager)` for connecting to a chatroom.
 
 You can also use common `events` to do further development.
 
@@ -113,7 +112,7 @@ You can also use common `events` to do further development.
 
         ChatroomView chatroom = (ChatroomView) findViewById(R.id.chatroom);
 
-        String targetChannel = "chaRay0809"
+        String targetChannel = "test_chatroom"
         Identity identity = new Identity("Put JWT here");
         
         chatroom.connect(targetChannel, identity);
@@ -143,10 +142,10 @@ chatroom.setCredentialAuthorizeListener(new CredentialAuthorizeListener() {
 });
 ```
 
-* `SendMessageListener`： When message send, this listener tell success or failure.
+* `SendMessageListener`： When message sends, this listener tells success or failure.
 
 ```java
-chatroom.setSendMessageListener(new SendMessageListener() {
+chatroom.setSendMessageListener(new OnResultListener<Void, MessagingError>() {
     @Override
     public void onSuccess(Void aVoid) {}
 
@@ -173,7 +172,7 @@ chatroom.setEventListener(new EventListener() {
 });
 ``` 
 
-More details about callback in listeners, please refer API document.
+More details about callback in listeners, please refer [API document](https://straas.github.io/StraaS-android-sdk-sample/).
 
 ### Disconnect
 * If you want to leave the chatroom, remember to call `disconnect()` method to notify server you leaves.
