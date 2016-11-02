@@ -91,6 +91,9 @@ Output view provides messages list presenting, while input view provides user in
 
 </RelativeLayout>
 ```
+To activate `ChatroomInputView` from `ChatroomOutputView`, after getting `ChatroomOutputView` in activity, you can invoke `connect(...)` to start receiving messages, and `ChatroomOutputView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging). 
+
+After get the `chatroomManager`, you can call `chatroomInputView.setChatroomManager(chatroomManager)` to activate the input view.
 
 ### Connect to a chatroom
 
