@@ -20,7 +20,7 @@ Fill up [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sam
 
 ### Create a chatroom UI
 
-**Before 0.4.0**
+#### Before 0.4.0
 
 Chatroom UI SDK provides `ChatroomView` widget to establish a chatroom ui.
 
