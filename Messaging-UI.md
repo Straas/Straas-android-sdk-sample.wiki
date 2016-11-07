@@ -206,3 +206,6 @@ For example:
 `sendButtonColor` will influence the color of `send button` and `input EditText bottom line`.
 
 `showAvatar` will influence the visibility of the avatar. (since 0.4.0)
+
+* For the attributes not listed above, we use mostly the system default value to configure the UI. Here are some examples: 
+  * If you want to modify the input text color, you can modify `?attr/editTextColor` or `?android:attr/textColorPrimary` by adding a new theme and with pre-assigned `android:editTextColor`. You can also check [Android official reference](https://plus.google.com/+AndroidDevelopers/posts/JXHKyhsWHAH) and [our example](https://gist.github.com/ItsRay/ac43d65b1b67cdc27320a9d263274350).
