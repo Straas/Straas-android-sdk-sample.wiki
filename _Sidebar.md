@@ -13,6 +13,7 @@ SDK component
 * Chatroom
  * [[Messaging]]
  * [[Messaging UI]]
+ * [API Documents](https://straas.github.io/StraaS-android-sdk-sample/)
 * Streaming
  * [[Streaming]]
 
