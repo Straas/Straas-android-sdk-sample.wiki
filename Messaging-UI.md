@@ -170,6 +170,9 @@ More details about callback in listeners, please refer [API document](https://st
 chatroom.disconnect();
 ```
 
+### Sticker Panel
+* If you want to use default sticker panel, FragmentActivity is required
+
 ## Style
 * If you want to set the style of `ChatroomView`, you can create a style as the name `ChatroomTheme` to set attributes. **Remember to override all of this attributes if you create this style.**
 For example:
