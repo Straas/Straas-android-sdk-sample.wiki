@@ -111,6 +111,8 @@ After getting the `chatroomManager`, you can call `chatroomInputView.setChatroom
 
 * Besides previous `connect(...)` function to connect to a chatroom (we keep this interface for backward compatibility). **Since 0.4.0**, you can also init a `chatroomManager` (the [detail of chatroomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging)) then call `chatroomOutputView.setChatroomManager(chatroomManager)` & `chatroomInputView.setChatroomManager(chatroomManager)` for connecting to a chatroom.
 
+* To enable default Sticker Panel, FragmentActivity is required
+
 You should inject target channel and [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) in `connect(...)`
 
 * targetChannel：It means users connect to this channel.
@@ -169,9 +171,6 @@ More details about callback in listeners, please refer [API document](https://st
 ```java
 chatroom.disconnect();
 ```
-
-### Sticker Panel
-* If you want to use default sticker panel, FragmentActivity is required
 
 ## Style
 * If you want to set the style of `ChatroomView`, you can create a style as the name `ChatroomTheme` to set attributes. **Remember to override all of this attributes if you create this style.**
