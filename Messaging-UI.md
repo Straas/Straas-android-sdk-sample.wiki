@@ -114,7 +114,7 @@ After getting the `chatroomManager`, you can call `chatroomInputView.setChatroom
 * To enable default `Sticker Panel`, FragmentActivity is required.
 
 ```java
-//Please add maven repo for showing sticker panel 
+// Please add maven repo for showing sticker panel 
 maven { url "https://raw.github.com/laenger/maven-releases/master/releases" }
 ```
 
