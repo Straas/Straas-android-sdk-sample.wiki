@@ -97,4 +97,15 @@ mStreamManager.stopStreaming();
 mStreamManager.destroy();
 ```
 
+### Filter
+
+StraaS Streaming SDK provides a method for setting filter for video streaming.  
+We will introduce how to set a filter below. 
+
+* Before starting, you should study [OpenGLES](https://www.khronos.org/opengles/) first.
+
+* Create a [BaseImageFilter]() and override methods in it, you can implement the filter you want in BaseImageFilter.onDraw(...). For example, [GrayImageFilter]().
+
+* Use StreamingManager.setFilter(...) and put the BaseImageFilter in.
+
 You can see [API document](https://straas.github.io/StraaS-android-sdk-sample/) for more details.
