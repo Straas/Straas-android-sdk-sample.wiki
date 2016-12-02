@@ -104,7 +104,7 @@ We will introduce how to set a filter below.
 
 * Before starting, you should study [OpenGLES](https://www.khronos.org/opengles/) first.
 
-* Create a [BaseImageFilter]() and override methods in it, you can implement the filter you want in BaseImageFilter.onDraw(...). For example, [GrayImageFilter]().
+* You can implement BaseImageFilter and override methods in it to create a filter you want. Here is an [example](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/Streaming/src/main/java/io/straas/android/sdk/streaming/demo/filter/GrayImageFilter.java).
 
 * Use StreamingManager.setFilter(...) and put the BaseImageFilter in.
 
