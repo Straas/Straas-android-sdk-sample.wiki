@@ -36,7 +36,7 @@ ChatroomManager.initialize().addOnSuccessListener(new OnSuccessListener<Chatroom
 });
 ```
 
-* To get in a chatroom, you can invoke [connect(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#connect-java.lang.String-io.straas.android.sdk.base.identity.Identity-int-). You could decide the target chatroom name, who connect to this chatroom, and the flag about chatroom type.
+* To get in a chatroom, you can invoke [connect(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#connect-java.lang.String-io.straas.android.sdk.base.identity.Identity-int-). You could decide the target chatroom name, who connect to this chatroom, and the [flag](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging#connection-flag) about chatroom type.
 
 ```java
 chatroomManager.connect(CHATROOM_NAME, MemberIdentity.ME, ChatroomManager.IS_PERSONAL_CHAT | ChatroomManager.WITH_DATA_CHANNEL)
