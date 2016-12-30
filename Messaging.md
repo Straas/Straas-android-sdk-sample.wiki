@@ -31,7 +31,7 @@ ChatroomManager.initialize().addOnSuccessListener(new OnSuccessListener<Chatroom
 }).addOnFailureListener(new OnFailureListener() {
     @Override
     public void onFailure(@NonNull Exception e) {
-
+       //initialization fails
     }
 });
 ```
