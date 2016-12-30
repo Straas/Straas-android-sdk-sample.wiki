@@ -55,7 +55,7 @@ chatroomManager.connect(CHATROOM_NAME, MemberIdentity.ME, ChatroomManager.IS_PER
 
 ### Get users/messages
 
-* After getting in a chatroom, you can use [getUsers(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#getUsers-int-int-) ,[getMessages(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#getMessages-io.straas.android.sdk.messaging.message.MessageRequest-) or other methods to get the information required for setting up your UI.
+* After getting in a chatroom, you can use [getUsers(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#getUsers-int-int-), [getMessages(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#getMessages-io.straas.android.sdk.messaging.message.MessageRequest-) or other methods to get the information required for setting up your UI.
 
 ```java
 MessageRequest request = new MessageRequest.Builder()
@@ -77,7 +77,7 @@ chatroomManager.getMessages(request).addOnCompleteListener(new OnCompleteListene
 
 ### Block/revive users
 
-* After getting in a chatroom, you could use [blockUsers(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#blockUsers-java.util.List-) ,[reviveUsers(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#reviveUsers-java.util.List-) to change users [role](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/Role.html)
+* After getting in a chatroom, you could use [blockUsers(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#blockUsers-java.util.List-), [reviveUsers(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#reviveUsers-java.util.List-) to change users [role](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/Role.html)
 
 ```java
 chatroomManager.blockUsers(users).addOnCompleteListener(new OnCompleteListener<Void>() {
