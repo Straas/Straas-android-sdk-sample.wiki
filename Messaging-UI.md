@@ -122,7 +122,7 @@ You should inject target chatroom name, [Identity](https://github.com/StraaS/Str
 
 * target chatroom name：What chatroom name to connect to.
 * [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity)：Who connects to this chatroom
-* flag：See.
+* flag：See [Connection flag](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging#connection-flag).
 
 ### Listen events
 Chatroom UI SDK provides listeners to learn chatroom status. 
