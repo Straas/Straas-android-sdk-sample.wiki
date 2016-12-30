@@ -53,6 +53,9 @@ chatroomManager.connect(CHATROOM_NAME, MemberIdentity.ME, ChatroomManager.IS_PER
     });
 ```
 
+### Connection flag
+
+
 ### Get users/messages
 
 * After getting in a chatroom, you can use [getUsers(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#getUsers-int-int-), [getMessages(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#getMessages-io.straas.android.sdk.messaging.message.MessageRequest-) or other methods to get the information required for setting up your UI.
