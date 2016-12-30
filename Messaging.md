@@ -54,7 +54,9 @@ chatroomManager.connect(CHATROOM_NAME, MemberIdentity.ME, ChatroomManager.IS_PER
 ```
 
 ### Connection flag
-
+There are two flags about connection.
+* [`IS_PERSONAL_CHAT`](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#IS_PERSONAL_CHAT): Whether the target chatroom is a personal chatroom.
+* [WITH_DATA_CHANNEL](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#WITH_DATA_CHANNEL): Whether you want to enable the data channel feature or not.
 
 ### Get users/messages
 
