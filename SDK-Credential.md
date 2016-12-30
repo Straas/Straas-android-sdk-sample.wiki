@@ -31,11 +31,14 @@ Then, you will get a `client id`.
 
 ## Set StraaS client ID
 ### Version `0.3.0` or later
-Copy [`client_id`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#get-client-id) into [`gradle.properties`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/gradle.properties#L8) at project root:
+Copy [`client_id`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#get-client-id) into [`gradle.properties`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/gradle.properties#L11) at project root:
 ```
 your_debug_client_id=xxxxx
 your_release_client_id=xxxxx
 ```
+These value will finally be read in resValue by [`build.gralde`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/build.gradle#L36) in sample.
+
+If you don't want to set this value by [`gradle.properties`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/gradle.properties#L11), you could set resValue `client_id` immediately as well.
 
 ### Before Version `0.3.0`
 1. Open your `strings.xml` file. Example path: /app/src/main/res/values/strings.xml.
