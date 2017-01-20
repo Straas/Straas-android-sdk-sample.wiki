@@ -66,22 +66,38 @@ mStreamManager.prepare(config, mTextureView).addOnSuccessListener(new OnSuccessL
 You can use [addEventListener(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#addEventListener-io.straas.android.sdk.streaming.interfaces.EventListener-) to add listener about error.
 
 ### Start streaming
-After [prepare](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Stream#prepare) succeeds, you will be able to start streaming by the two ways below
-* You could use [startSteaming(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#startStreaming-java.lang.String-java.lang.String-boolean-boolean-) to create a live event and start streaming immediately.
-* You could use [createLiveEvent](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#createLiveEvent-java.lang.String-java.lang.String-boolean-boolean-) and [startStreaming](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#startStreaming-java.lang.String-) two separate these two steps.
+After [prepare](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Stream#prepare) succeeds, you will be able to start streaming by the two steps below
+* Use [createLiveEvent](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#createLiveEvent-io.straas.android.sdk.streaming.LiveEventConfig-) to create a live event.
 
 ```java
 String title = "live event title";
 String synopsis = "live event synopsis";
-mStreamManager.startStreaming(title, synopsis, true, true).addOnSuccessListener(new OnSuccessListener<String>() {
+LiveEventConfig config = new LiveEventConfig.Builder()
+        .title(title)
+        .synopsis(synopsis)
+        .build();
+mStreamManager.createLiveEvent(config)
+        .addOnSuccessListener(new OnSuccessListener<String>() {
+        @Override
+        public void onSuccess(String liveId) {
+            // Keep live event id
+        }})
+```
+
+* Then use [startStreaming](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#startStreaming-java.lang.String-) to start streaming by live event id.
+```
+//Live event id you got in last step
+String liveId;
+mStreamManager.startStreaming(liveId)
+        .addOnSuccessListener(new OnSuccessListener<String>() {
     @Override
     public void onSuccess(String liveId) {
-        //Keep current live event id
+        //Change UI
     }
 }).addOnFailureListener(new OnFailureListener() {
     @Override
     public void onFailure(@NonNull Exception e) {
-        //Handle error
+        //Error handling
     }
 });
 ```
@@ -103,7 +119,7 @@ mStreamManager.stopStreaming().addOnCompleteListener(new OnCompleteListener<Void
                 }
             });
         } else {
-            //Handle error
+            //Error handling
         }
     }
 });
