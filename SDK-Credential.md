@@ -37,6 +37,11 @@ manifestPlaceholders = [straas_client_id: "$your_client_id"]
 ```
 The value `$your_client_id` could copied from [[client_id|SDK-Credential#get-client-id]]
 
+*Note:* Because [manifestPlaceholders](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:manifestPlaceholders) is a Map, if you have multiple key-value pairs in your application, make sure append them like this:
+```
+manifestPlaceholders = [straas_client_id: "$your_client_id", keyA:"valueA", keyB:"valueB", ...]
+```
+
 ### Version `0.3.0 ~ 0.5.x` 
 Copy [[client_id|SDK-Credential#get-client-id]] into [`gradle.properties`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/gradle.properties#L11) at project root:
 ```
