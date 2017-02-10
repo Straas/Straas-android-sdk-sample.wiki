@@ -30,13 +30,20 @@ Please contact [StraaS.io](https://straas.io/) for enabling this key hashes.
 Then, you will get a `client id`.
 
 ## Set StraaS client ID
-### Version `0.3.0` or later
-Copy [`client_id`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#get-client-id) into [`gradle.properties`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/gradle.properties#L11) at project root:
+### Version 0.6.0 or later
+Set `straas_client_id` key-value pair with [manifestPlaceholders](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:manifestPlaceholders) property:
+```
+manifestPlaceholders = [straas_client_id: "$your_client_id"]
+```
+The value `$your_client_id` could copied from [[client_id|SDK-Credential#get-client-id]]
+
+### Version `0.3.0 ~ 0.5.x` 
+Copy [[client_id|SDK-Credential#get-client-id]] into [`gradle.properties`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/gradle.properties#L11) at project root:
 ```
 your_debug_client_id=xxxxx
 your_release_client_id=xxxxx
 ```
-These value will finally be read in resValue by [`build.gralde`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/build.gradle#L36) in sample.
+These value will finally be read in [resValue](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:resValue(java.lang.String, java.lang.String, java.lang.String)) by [`build.gralde`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/build.gradle#L36) in sample.
 
 If you don't want to set this value by [`gradle.properties`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/gradle.properties#L11), you could set resValue `client_id` immediately as well.
 
