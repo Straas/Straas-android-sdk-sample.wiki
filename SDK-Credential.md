@@ -30,7 +30,7 @@ Please contact [StraaS.io](https://straas.io/) for enabling this key hashes.
 Then, you will get a `client id`.
 
 ## Set StraaS client ID
-### Version 0.6.0 or later
+### Version `0.6.0` or later
 Set `straas_client_id` key-value pair with [manifestPlaceholders](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:manifestPlaceholders) property:
 ```
 manifestPlaceholders = [straas_client_id: "$your_client_id"]
