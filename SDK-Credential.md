@@ -5,7 +5,7 @@ StraaS Credential implements authentication of developer. Only after passing the
 This shows you how to initialize StraaS Credential module.
 
 ## Get client id
-Generate key hashes of your APK and contact [StraaS.io](https://straas.io/) to get a client id.
+Generate key hashes of your APK and [app package name](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)) then contact [StraaS.io](https://straas.io/) to get a client id.
 
 ### Generate key hashes
 First, prepare certificate of your own APK. You could generate certificate by yourself or use the default certificate[`debug.keystore`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/debug.keystore) in root project. 
