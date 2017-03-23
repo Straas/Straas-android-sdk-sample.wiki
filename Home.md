@@ -24,7 +24,7 @@ This wiki together with the
 * Streaming
     * [[Streaming]]
 
-If you need the sdks in other platforms: 
+If you need the sdks of other platforms: 
 
 * [StraaS-web-document](https://github.com/StraaS/StraaS-web-document/wiki)
 * [StraaS-iOS-sdk](https://github.com/StraaS/StraaS-iOS-sdk)
