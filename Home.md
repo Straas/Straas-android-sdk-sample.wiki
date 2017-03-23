@@ -23,3 +23,9 @@ This wiki together with the
     * [[Messaging UI]]
 * Streaming
     * [[Streaming]]
+
+If you need the sdks in other platforms: 
+
+* [StraaS-web-document](https://github.com/StraaS/StraaS-web-document/wiki)
+* [StraaS-iOS-sdk](https://github.com/StraaS/StraaS-iOS-sdk)
+* [StraaS-web-messaging](https://github.com/StraaS/StraaS-web-messaging)
