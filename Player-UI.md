@@ -1,5 +1,5 @@
 ## Overview
-In order to let `StraasMediaCore` renders the video and ad, you have to implement [UiContainer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.UiContainer.html). Thanksfully, we provides `StraasPlayerView` widget in sample project which is open source for developers to establish a player more quickly.![Alt text](https://camo.githubusercontent.com/78add1bbacd025250c0039a0a81278a4bd9c4fa0/687474703a2f2f63756c746f667468657061727479706172726f742e636f6d2f706172726f74732f66617374706172726f742e676966)
+In order to let `StraasMediaCore` renders the video and ad, you have to implement [UiContainer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.UiContainer.html). Thanksfully, we provide `StraasPlayerView` widget in sample project which is open source for developers to establish a player more quickly.![Alt text](https://camo.githubusercontent.com/78add1bbacd025250c0039a0a81278a4bd9c4fa0/687474703a2f2f63756c746f667468657061727479706172726f742e636f6d2f706172726f74732f66617374706172726f742e676966)
 
 
 ## Getting Started
