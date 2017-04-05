@@ -2,7 +2,7 @@ After [[connect|https://github.com/StraaS/android-sdk-sample/wiki/Core#connect-t
 
 For the browsing basic you could read [this article][medium] by Ian Lake.
 
-##Pagination 
+## Pagination 
 
 StraaS management system support [pagination mechanism](https://developer.github.com/guides/traversing-with-pagination/). It means that you could navigate through the pages continuously without counting the current page number and total page number. Easy infinitely scrolling!
 
