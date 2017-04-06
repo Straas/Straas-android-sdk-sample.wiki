@@ -1,6 +1,9 @@
 SDK component
 * Security
  * [[SDK Credential]]
+   * [[Overview|SDK Credential#overview]]
+   * [[Getting Started|SDK Credential#getting-started]]
+   * [[Troubleshooting|SDK Credential#troubleshooting]]
  * [[User Identity]]
 * [[Media browser and playback]]
  * [[Core|Media-Core]]
