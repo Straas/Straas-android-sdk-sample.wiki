@@ -63,3 +63,45 @@ If you don't want to set this value by [`gradle.properties`](https://github.com/
     ...
 </application>
 ```
+
+# Troubleshooting 
+If you meet [CredentialFailException.WrongInformationException](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/base/credential/CredentialFailException.WrongInformationException.html) after starting your app like this:
+```bash
+E/StraaS Credential: io.straas.android.sdk.base.credential.CredentialFailException$WrongInformationException: Please check your client ID, keystore hashes and applicationId.
+                     https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential
+```
+
+It may be related to providing the wrong client id, package name, or key hashes.
+You can manually modify the sample code to use the right key hash. For example in `StraasDemoActivity` class make a temporary change to the `onCreate()`:
+```java
+@Override
+public void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    
+    // Add code to print out the key hash and package name
+    try {
+        PackageInfo info = getPackageManager().getPackageInfo(
+                getPackageName(),
+                PackageManager.GET_SIGNATURES);
+        for (Signature signature : info.signatures) {
+            MessageDigest md = MessageDigest.getInstance("SHA");
+            md.update(signature.toByteArray());
+            Log.d("applicationId", getPackageName());
+            Log.d("KeyHash", ByteString.of(md.digest()).hex());
+        }
+    } catch (NameNotFoundException e) {
+
+    } catch (NoSuchAlgorithmException e) {
+
+    }
+    
+    ...
+```
+
+Save your changes and re-run the sample. Check your logcat output for a message similar to this:
+```bash
+04-06 18:28:49.696 24594-24594/io.straas.android.sdk.demo D/applicationId: io.straas.android.sdk.demo
+04-06 18:28:49.696 24594-24594/io.straas.android.sdk.demo D/KeyHash: c1e14cba9320b0ccbad09a2zeie7d00ff7b0fe35
+```
+
+Then please check your client ID is binding with the same package name and key hashes.
