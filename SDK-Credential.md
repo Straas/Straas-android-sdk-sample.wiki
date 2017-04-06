@@ -86,8 +86,8 @@ public void onCreate(Bundle savedInstanceState) {
         for (Signature signature : info.signatures) {
             MessageDigest md = MessageDigest.getInstance("SHA");
             md.update(signature.toByteArray());
-            Log.d("applicationId", getPackageName());
-            Log.d("KeyHash", ByteString.of(md.digest()).hex());
+            Log.d("Straas", "applicationId: " + getPackageName());
+            Log.d("Straas", "KeyHash: " + ByteString.of(md.digest()).hex());
         }
     } catch (NameNotFoundException e) {
 
