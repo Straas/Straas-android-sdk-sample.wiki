@@ -86,8 +86,8 @@ public void onCreate(Bundle savedInstanceState) {
         for (Signature signature : info.signatures) {
             MessageDigest md = MessageDigest.getInstance("SHA");
             md.update(signature.toByteArray());
-            Log.d("Straas", "applicationId: " + getPackageName());
-            Log.d("Straas", "KeyHash: " + ByteString.of(md.digest()).hex());
+            Log.d("Straas", "applicationId: " + getPackageName() +
+                    "\nKeyHash: " + ByteString.of(md.digest()).hex());
         }
     } catch (NameNotFoundException e) {
 
@@ -100,8 +100,8 @@ public void onCreate(Bundle savedInstanceState) {
 
 Save your changes and re-run the sample. Check your logcat output for a message similar to this:
 ```bash
-04-06 18:28:49.696 24594-24594/io.straas.android.sdk.demo D/applicationId: io.straas.android.sdk.demo
-04-06 18:28:49.696 24594-24594/io.straas.android.sdk.demo D/KeyHash: c1e14cba9320b0ccbad09a2zeie7d00ff7b0fe35
+18:28:49.696 24594-24594/io.straas.android.sdk.demo D/Straas: applicationId: io.straas.android.sdk.demo
+                                                              KeyHash: c1e14cba9320b0ccbad09a2zeie7d00ff7b0fe35
 ```
 
 Then please check your client ID is binding with the same package name and key hashes.
