@@ -69,3 +69,20 @@ We wrap a `MediaControllerCompatHelper` in our sample code to help you execute t
    [mediabrowserservice]: <https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html>
    [mediabrowser]: <https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.html>
    [mediacontroller]: <https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html>
+
+### Foreground Service
+If you want your [MediaBrowserServiceCompat](https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html) [run in foreground](https://developer.android.com/reference/android/app/Service.html#startForeground), you can use custom command [COMMAND_FOREGROUND](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND) to achieve this.  
+Here is an example: 
+```
+MediaControllerCompat controller = MediaControllerCompat.getMediaController(this);
+Bundle bundle = new Bundle();
+bundle.putParcelable(StraasMediaCore.KEY_NOTIFICATION_OPTIONS, new NotificationOptions.Builder().build());
+controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_FOREGROUND, bundle);
+```
+You could use [NotificationOptions](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/notification/NotificationOptions.html) to adjust your [Notification](https://developer.android.com/reference/android/app/Notification.html).  
+After sending [COMMAND_FOREGROUND](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND), your [MediaBrowserServiceCompat](https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html) will run in foreground and shows a notification when playing.  
+If you want to disable this feature, you could use [COMMAND_STOP_FOREGROUND](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_STOP_FOREGROUND) like the following code:
+```
+MediaControllerCompat controller = MediaControllerCompat.getMediaController(this);
+controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_STOP_FOREGROUND, null);
+```
