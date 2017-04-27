@@ -48,7 +48,7 @@ Copy [[client_id|SDK-Credential#get-client-id]] into [`gradle.properties`](https
 your_debug_client_id=xxxxx
 your_release_client_id=xxxxx
 ```
-These value will finally be read in [resValue](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:resValue(java.lang.String, java.lang.String, java.lang.String)) by [`build.gralde`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/build.gradle#L36) in sample.
+These value will finally be read in [resValue](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:resValue(java.lang.String%2C%20java.lang.String%2C%20java.lang.String)) by [`build.gralde`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/build.gradle#L36) in sample.
 
 If you don't want to set this value by [`gradle.properties`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/gradle.properties#L11), you could set resValue `client_id` immediately as well.
 
