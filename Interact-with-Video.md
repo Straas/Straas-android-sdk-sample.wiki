@@ -37,7 +37,7 @@ getSupportMediaController().getTransportControls()
 
 We wrap a `MediaControllerCompatHelper` in our sample code to help you execute those actions quickly.
 
-Other common actions just work like a charm such as [_play()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#play()), [_pause()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#pause()), [_stop()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#stop()), [_seekTo()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#seekTo(long)), [_adjustVolume()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#adjustVolume(int, int)), etc.
+Other common actions just work like a charm such as [_play()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#play()), [_pause()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#pause()), [_stop()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#stop()), [_seekTo()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.TransportControls.html#seekTo(long)), [_adjustVolume()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#adjustVolume(int%2C%20int)), etc.
 
 
 ### Get playback information
@@ -77,7 +77,7 @@ Here is an example:
 MediaControllerCompat controller = MediaControllerCompat.getMediaController(this);
 Bundle bundle = new Bundle();
 bundle.putParcelable(StraasMediaCore.KEY_NOTIFICATION_OPTIONS, new NotificationOptions.Builder().build());
-controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_FOREGROUND, bundle);
+controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_FOREGROUND%2C%20bundle);
 ```
 You could use [NotificationOptions](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/notification/NotificationOptions.html) to adjust your [Notification](https://developer.android.com/reference/android/app/Notification.html).  
 After sending [COMMAND_FOREGROUND](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND), your [MediaBrowserServiceCompat](https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html) will run in foreground and shows a notification when playing.  
