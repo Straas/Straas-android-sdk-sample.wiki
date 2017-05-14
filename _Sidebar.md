@@ -1,11 +1,11 @@
 SDK component
-* Security
+## Security
  * [[SDK Credential]]
    * [[Overview|SDK Credential#overview]]
    * [[Getting Started|SDK Credential#getting-started]]
    * [[Troubleshooting|SDK Credential#troubleshooting]]
  * [[User Identity]]
-* [[Media browser and playback]]
+## [[Media browser and playback]]
  * [[Core|Media-Core]]
  * [[Interact with video]]
  * [[Ad integration]]
@@ -13,11 +13,11 @@ SDK component
     * [[Pagination|Browse-items#pagination]]
     * [[Playlist|Browse-items#interact-with-mediaitem]]
  * [[Player UI]]
-* Chatroom
+## Chatroom
     * [[Messaging]]
     * [[Messaging UI]]
-* Streaming
+## Streaming
     * [[Streaming]]
 
-API document
+## API document
  * [Java document](https://straas.github.io/StraaS-android-sdk-sample/)
