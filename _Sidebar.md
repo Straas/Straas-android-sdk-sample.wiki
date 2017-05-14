@@ -1,6 +1,4 @@
-SDK component
-
-## Security
+## Authentication
  * [[SDK Credential]]
    * [[Overview|SDK Credential#overview]]
    * [[Getting Started|SDK Credential#getting-started]]
