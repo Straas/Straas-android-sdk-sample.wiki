@@ -17,11 +17,11 @@ After that, fill the form as below:
 * [**Package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070))
 
 Next, click **Save** and you will get a **Client ID** in this form.  
-Finally, after [set this Client ID in your project](#set-straas-client-id) and [sign this certificate](https://developer.android.com/studio/publish/app-signing.html) to your app, you will be able to use StraaS Android SDK.
+Finally, after [set this Client ID in your project](#set-straas-client-id) and [sign this certificate](https://developer.android.com/studio/publish/app-signing.html#debug-mode) to your app, you will be able to use StraaS Android SDK.
 
 
 ### Generate SHA-1 certificate signature
-Read the [Certificates and keystores](https://developer.android.com/studio/publish/app-signing.html) first.  
+Read the [Certificates and keystores](https://developer.android.com/studio/publish/app-signing.html#certificates-keystores) first.  
 Then, prepare a **keystore** of your own APK. You could generate a **keystore** by yourself or use the default keystore [`debug.keystore`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/debug.keystore) in root project.  
 Next, create **SHA-1 certificate signature** by your signing certificate in the keystore. Please note that the keystore must be the same as the one that your android app is signed with.  
 You could generate **SHA-1 certificate signature** by the following command.
