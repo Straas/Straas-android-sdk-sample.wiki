@@ -2,7 +2,7 @@
 StraaS Credential implements authentication of developer. Only after passing the validation, developer can start using services in StraaS Android SDK.
 
 # Getting Started
-This shows you how to initialize StraaS Credential module.
+This shows how to pass the validation of StraaS Android SDK.
 
 ## Get client id
 After you apply the official account from [StraaS.io](https://straas.io/), you could generate your client id by providing the [**SHA-1 certificate signature**](#generate-sha-1-certificate-signature) and [**package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)) for [StraaS CMS](https://cms.straas.io/#/applications).
