@@ -17,7 +17,7 @@ After you apply the official account from [StraaS.io](https://straas.io/), you c
 * [**Package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070))
 
 4. Click **Save** and you will get a **Client ID** in this form.  
-5. [Set this Client ID in your project](#set-straas-client-id) and [sign this certificate](https://developer.android.com/studio/publish/app-signing.html#debug-mode) to your app, you will be able to use StraaS Android SDK.
+5. [Set this Client ID in your project](#set-straas-client-id) and [sign this certificate to your app](https://developer.android.com/studio/publish/app-signing.html#debug-mode), you will be able to use StraaS Android SDK.
 
 
 ### Generate SHA-1 certificate signature
@@ -43,7 +43,7 @@ Set [`straas_client_id`](#get-client-id) key-value pair with [manifestPlaceholde
 ```
 manifestPlaceholders = [straas_client_id: "$your_client_id"]
 ```
-The value `$your_client_id` could be generated from [[client_id|SDK-Credential#get-client-id]]
+The value `$your_client_id` could be copied from [[client_id|SDK-Credential#get-client-id]]
 
 *Note:* Because [manifestPlaceholders](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:manifestPlaceholders) is a Map, if you have multiple key-value pairs in your application, make sure append them like this:
 ```
