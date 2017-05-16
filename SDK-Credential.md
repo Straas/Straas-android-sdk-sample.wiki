@@ -21,20 +21,21 @@ Finally, after [set this Client ID in your project](#set-straas-client-id) and [
 
 
 ### Generate SHA-1 certificate signature
-Read the [Certificates and keystores](https://developer.android.com/studio/publish/app-signing.html#certificates-keystores) first.  
-Then, prepare a **keystore** of your own APK. You could generate a **keystore** by yourself or use the default keystore [`debug.keystore`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/debug.keystore) in root project.  
-Next, create **SHA-1 certificate signature** by your signing certificate in the keystore. Please note that the keystore must be the same as the one that your android app is signed with.  
-You could generate **SHA-1 certificate signature** by the following command.
+
+1. Read the [Certificates and keystores](https://developer.android.com/studio/publish/app-signing.html#certificates-keystores).  
+2. Prepare a **keystore** of your own APK. You could generate a **keystore** by yourself or use the default keystore [`debug.keystore`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/debug.keystore) in root project.  
+3. Create **SHA-1 certificate signature** by your signing certificate in the keystore. Please note that the keystore must be the same as the one that your android app is signed with.  
+You could generate **SHA-1 certificate signature** by the following command:
 
 ```bash
 keytool -exportcert -alias <alias_name> -keystore <keystore_file> | openssl sha1 -hex
 ````
 
-Then, you will get a string like the following one.
+4. You will get a string like the following one:
 
-(stdin)= 6d2eb151363ed0a10c53df11b7631e7b2e213b30
+`(stdin)= 6d2eb151363ed0a10c53df11b7631e7b2e213b30`
 
-The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(stdin)= ") is your **SHA-1 certificate signature**.
+The string `6d2eb151363ed0a10c53df11b7631e7b2e213b30` (which does not includes "(stdin)= ") is your **SHA-1 certificate signature**.
 
 ## Set StraaS client ID
 ### Version `0.6.0` or later
