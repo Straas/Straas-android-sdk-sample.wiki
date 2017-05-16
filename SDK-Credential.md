@@ -1,28 +1,38 @@
 # Overview
-StraaS Credential implements authentication of developer. Only after passing the validation, developer can start using services in StraaS SDK.
+StraaS Credential implements authentication of developer. Only after passing the validation, developer can start using services in StraaS Android SDK.
 
 # Getting Started
 This shows you how to initialize StraaS Credential module.
 
 ## Get client id
-After you apply the official account from [StraaS.io](https://straas.io/), you can generate your client id by providing the **signature** and **package name** in [StraaS CMS](https://cms.straas.io). To generate the signature, you will need the key hashes of your APK. Please follow Android official guide to get the [signature](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#generate-key-hashes) and  [app package name](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)).
+After you apply the official account from [StraaS.io](https://straas.io/), you can generate your client id by providing the [**SHA-1 certificate signature**](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#generate-key-hashes) and [**package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)) for [StraaS CMS](https://cms.straas.io/#/applications).
 
-### Generate key hashes
-First, prepare certificate of your own APK. You could generate certificate by yourself or use the default certificate[`debug.keystore`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/debug.keystore) in root project. 
+First, go to the [StraaS CMS](https://cms.straas.io/#/applications) and click **Application** tab.  
+Then, click **Create Application**.  
+After that, fill the form as below:
+* **application name**: for yourself to recognize
+* **application type**: **Mobile**
+* [**SHA-1 certificate signature**](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#generate-key-hashes)
+* [**package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070))
 
-Read the information of certificate in [Android official guide](https://developer.android.com/studio/publish/app-signing.html)
+Next, click **save** and you will get a **Client ID** in this form.  
+Finally, after [set this **Client ID** in your project](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential/_edit#set-straas-client-id) and [sign this certificate](https://developer.android.com/studio/publish/app-signing.html) to your app, you will be able to use StraaS Android SDK.
 
-Then, create key hashes(signature) of your certificate's private key. Please note that the key must be the same as the one that your android app is signed with. You can generate key hashes(signature) by the following command.
+
+### Generate SHA-1 certificate signature
+Read the [Certificates and keystores](https://developer.android.com/studio/publish/app-signing.html) first.  
+Then, prepare a **keystore** of your own APK. You could generate a **keystore** by yourself or use the default keystore [`debug.keystore`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/debug.keystore) in root project.  
+Next, create **SHA-1 certificate signature** by your signing certificate in the keystore. Please note that the keystore must be the same as the one that your android app is signed with. You can generate **SHA-1 certificate signature** by the following command.
 
 ```bash
-keytool -exportcert -alias <alias name> -keystore <keystore file> | openssl sha1 -hex
+keytool -exportcert -alias <alias_name> -keystore <keystore_file> | openssl sha1 -hex
 ````
 
 And then you will get a string like the following one.
 
 (stdin)= 6d2eb151363ed0a10c53df11b7631e7b2e213b30
 
-The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(stdin)= ") is your Android certificate key hashes(signature).
+The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(stdin)= ") is your **SHA-1 certificate signature**.
 
 ## Set StraaS client ID
 ### Version `0.6.0` or later
@@ -82,7 +92,7 @@ public void onCreate(Bundle savedInstanceState) {
             MessageDigest md = MessageDigest.getInstance("SHA");
             md.update(signature.toByteArray());
             Log.d("Straas", "applicationId: " + getPackageName() +
-                    "\nKeyHash: " + ByteString.of(md.digest()).hex());
+                    "\nSHA-1 certificate signature: " + ByteString.of(md.digest()).hex());
         }
     } catch (NameNotFoundException e) {
 
@@ -96,7 +106,7 @@ public void onCreate(Bundle savedInstanceState) {
 Save your changes and re-run the sample. Check your logcat output for a message similar to this:
 ```bash
 18:28:49.696 24594-24594/io.straas.android.sdk.demo D/Straas: applicationId: io.straas.android.sdk.demo
-                                                              KeyHash: c1e14cba9320b0ccbad09a2zeie7d00ff7b0fe35
+                                                              SHA-1 certificate signature: c1e14cba9320b0ccbad09a2zeie7d00ff7b0fe35
 ```
 
-Then please check your client ID is binding with the same package name and key hashes.
+Then please check your client ID is binding with the same [package name](https://developer.android.com/studio/build/application-id.html) and [SHA-1 certificate signature](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#generate-key-hashes).
