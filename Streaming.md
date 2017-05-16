@@ -1,5 +1,5 @@
 # Overview
-StraaS Messaging SDK provides a easy way to establish a Real-Time streaming to StraaS!
+StraaS Streaming SDK provides a easy way to establish a Real-Time streaming to StraaS!
 
 # Getting Started
 This shows you how to start a streaming step by step.
