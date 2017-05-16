@@ -1,5 +1,5 @@
 # Registering your application
-You need to register your application, including your digitally signed `.apk` file's public certificate in the [StraaS.io](https://straas.io/), to be able to use all the StraaS Android SDK API modules. The following steps explain how to register your application and certificate as well as how to set up your application's authorization credentials.
+You need to register your application, including your digitally signed `.apk` file's public certificate in the [StraaS.io](https://straas.io/), to be able to use all the StraaS Android SDK modules. The following steps explain how to register your application and certificate as well as how to set up your application's authorization credentials.
 
 ## Get Client ID
 After you apply the official account from [StraaS.io](https://straas.io/), you could generate your Client ID by providing the [**SHA-1 certificate signature**](#generate-sha-1-certificate-signature) and [**package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)) for [StraaS CMS](https://cms.straas.io/#/applications).
