@@ -1,11 +1,8 @@
-# Overview
-StraaS Credential implements authentication of developer. Only after passing the validation, developer can start using services in StraaS Android SDK.
+# Registering your application
+You need to register your application, including your digitally signed `.apk` file's public certificate in the [StraaS.io](https://straas.io/), to be able to use all the StraaS Android SDK API modules. The following steps explain how to register your application and certificate as well as how to set up your application's authorization credentials.
 
-# Getting Started
-This shows how to pass the validation of StraaS Android SDK.
-
-## Get client id
-After you apply the official account from [StraaS.io](https://straas.io/), you could generate your client id by providing the [**SHA-1 certificate signature**](#generate-sha-1-certificate-signature) and [**package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)) for [StraaS CMS](https://cms.straas.io/#/applications).
+## Get Client ID
+After you apply the official account from [StraaS.io](https://straas.io/), you could generate your Client ID by providing the [**SHA-1 certificate signature**](#generate-sha-1-certificate-signature) and [**package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)) for [StraaS CMS](https://cms.straas.io/#/applications).
 
 1. Go to the [StraaS CMS](https://cms.straas.io/#/applications) and click **Application** tab.  
 2. Click **Create Application**.  
@@ -37,7 +34,7 @@ keytool -exportcert -alias <alias_name> -keystore <keystore_file> | openssl sha1
 
 The string `6d2eb151363ed0a10c53df11b7631e7b2e213b30` (which does not includes "(stdin)= ") is your **SHA-1 certificate signature**.
 
-## Set StraaS client ID
+## Set StraaS Client ID
 ### Version `0.6.0` or later
 Set [`straas_client_id`](#get-client-id) key-value pair with [manifestPlaceholders](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:manifestPlaceholders) property:
 ```
