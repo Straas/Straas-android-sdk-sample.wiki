@@ -35,8 +35,10 @@ keytool -exportcert -alias <alias_name> -keystore <keystore_file> | openssl sha1
 The string `6d2eb151363ed0a10c53df11b7631e7b2e213b30` (which does not includes "(stdin)= ") is your **SHA-1 certificate signature**.
 
 ## Set StraaS Client ID
+Open your `build.gradle` of your application Module (which apply the plugin with `com.android.application`).
+
 ### Version `0.6.0` or later
-Set [`straas_client_id`](#get-client-id) key-value pair with [manifestPlaceholders](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:manifestPlaceholders) property:
+Set [`straas_client_id`](#get-client-id) key-value pair with [manifestPlaceholders](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:manifestPlaceholders) property in your `android` > `buildTypes` > `debug`/`release` section:
 ```
 manifestPlaceholders = [straas_client_id: "$your_client_id"]
 ```
