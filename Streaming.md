@@ -1,11 +1,11 @@
-## Overview
+# Overview
 StraaS Messaging SDK provides a easy way to establish a Real-Time streaming to StraaS!
 
-## Getting Started
+# Getting Started
 This shows you how to start a streaming step by step.
 You could read [javadoc](https://straas.github.io/StraaS-android-sdk-sample/) for more detail about the code this page mentions below.  
 
-### Include
+## Include
 Add dependency on jCenter using Gradle.
 
 X.X.X is your preferred version. For the version information, see 
@@ -14,14 +14,14 @@ X.X.X is your preferred version. For the version information, see
 compile 'io.straas.android.sdk:straas-streaming:X.X.X'
 ```
 
-### Permission
+## Permission
 
 Before using StreamManager, you have to get permission of [camera](https://developer.android.com/reference/android/Manifest.permission.html#CAMERA) and [microphone](https://developer.android.com/reference/android/Manifest.permission.html#RECORD_AUDIO) for StreamManager.
 
-### Credential
-Fill up [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable StraaS Streaming SDK.
+## Credential
+Fulfill [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable StraaS Streaming SDK.
 
-### Validate
+## Validate
 
 * To get a StreamManager, you should call [StreamManager.initialize(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#initialize-io.straas.android.sdk.base.identity.Identity-). This method will check if developer has passed [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential). You will get a StreamManager if validation succeeds.
 * You have to put the [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) in. Then, any methods you call from the StreamManager you get will be done by this [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity). 
@@ -40,7 +40,7 @@ StreamManager.initialize(MemberIdentity.ME).addOnSuccessListener(new OnSuccessLi
 });
 ```
 
-### Prepare
+## Prepare
 
 * After getting a [StreamManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html), you can use [prepare(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#prepare-io.straas.android.sdk.streaming.StreamConfig-android.view.TextureView-) to put configuration in StreamManager and initialize.
 
@@ -62,10 +62,10 @@ mStreamManager.prepare(config, mTextureView).addOnSuccessListener(new OnSuccessL
 ```
 * mTextureView is a TextureView where you want to preview on. After `prepare(...)` succeeds, you will get a CameraController to get/set camera and flash state.
 
-### Set listener
+## Set listener
 You can use [addEventListener(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#addEventListener-io.straas.android.sdk.streaming.interfaces.EventListener-) to add listener about error.
 
-### Start streaming
+## Start streaming
 After [prepare](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Stream#prepare) succeeds, you will be able to start streaming by the two steps below
 * Use [createLiveEvent](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#createLiveEvent-io.straas.android.sdk.streaming.LiveEventConfig-) to create a live event.
 
@@ -103,7 +103,7 @@ mStreamManager.startStreaming(liveId)
 ```
 After the operation succeeds, it means you are streaming to StraaS as the identity you provided previously.
 
-### Stop streaming / destroy
+## Stop streaming / destroy
 
 * To stop streaming, you can call [stopStreaming()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#stopStreaming--) to stop streaming and continue to preview. After this, you could set the previous live event to ENDED by [cleanLiveEvent](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#cleanLiveEvent-java.lang.String-) if you want.
 
@@ -135,7 +135,7 @@ mStreamManager.destroy().addOnCompleteListener(new OnCompleteListener<Void>() {
 });
 ```
 
-### Filter
+## Filter
 
 StraaS Streaming SDK provides a method for setting filter for video streaming.  
 We will introduce how to set a filter below. 
