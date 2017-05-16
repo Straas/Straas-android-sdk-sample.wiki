@@ -1,5 +1,5 @@
 # Registering your application
-You need to register your application, including your digitally signed `.apk` file's public certificate in the [StraaS.io](https://straas.io/), to be able to use all the StraaS Android SDK modules. The following steps explain how to register your application and certificate as well as how to set up your application's authorization credentials.
+You need to register your application, including your digitally signed `.apk` file's public certificate in the [StraaS CMS](https://cms.straas.io/#/applications), to be able to use all the StraaS Android SDK modules. The following steps explain how to register your application and certificate as well as how to set up your application's authorization credentials.
 
 ## Get Client ID
 After you apply the official account from [StraaS.io](https://straas.io/), you could generate your Client ID by providing the [**SHA-1 certificate signature**](#generate-sha-1-certificate-signature) and [**package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)) for [StraaS CMS](https://cms.straas.io/#/applications).
@@ -40,9 +40,20 @@ Open your `build.gradle` of your application Module (which apply the plugin with
 ### Version `0.6.0` or later
 Set [`straas_client_id`](#get-client-id) key-value pair with [manifestPlaceholders](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:manifestPlaceholders) property in your `android` > `buildTypes` > `debug`/`release` section:
 ```
-manifestPlaceholders = [straas_client_id: "$your_client_id"]
+android {
+    buildTypes {
+        debug {
+            manifestPlaceholders = [straas_client_id: "$your_debug_client_id"]
+            // ... other debug setting
+        }
+        release {
+            manifestPlaceholders = [straas_client_id: "$your_release_client_id"]
+            // ... other release setting
+        }
+    }
+}
 ```
-The value `$your_client_id` could be copied from [[client_id|SDK-Credential#get-client-id]]
+The value `$your_debug/release_client_id` could be copied from [[client_id|SDK-Credential#get-client-id]]
 
 *Note:* Because [manifestPlaceholders](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:manifestPlaceholders) is a Map, if you have multiple key-value pairs in your application, make sure append them like this:
 ```
