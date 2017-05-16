@@ -14,10 +14,10 @@ After that, fill the form as below:
 * **application type**: **Mobile**
 * **system type**: **Android**
 * [**SHA-1 certificate signature**](#generate-sha-1-certificate-signature)
-* [** Package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070))
+* [**Package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070))
 
 Next, click **Save** and you will get a **Client ID** in this form.  
-Finally, after [set this **Client ID** in your project](#set-straas-client-id) and [sign this certificate](https://developer.android.com/studio/publish/app-signing.html) to your app, you will be able to use StraaS Android SDK.
+Finally, after [set this Client ID in your project](#set-straas-client-id) and [sign this certificate](https://developer.android.com/studio/publish/app-signing.html) to your app, you will be able to use StraaS Android SDK.
 
 
 ### Generate SHA-1 certificate signature
