@@ -5,18 +5,19 @@ StraaS Credential implements authentication of developer. Only after passing the
 This shows you how to initialize StraaS Credential module.
 
 ## Get client id
-After you apply the official account from [StraaS.io](https://straas.io/), you can generate your client id by providing the [**SHA-1 certificate signature**](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#generate-key-hashes) and [**package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)) for [StraaS CMS](https://cms.straas.io/#/applications).
+After you apply the official account from [StraaS.io](https://straas.io/), you can generate your client id by providing the [**SHA-1 certificate signature**](#generate-sha-1-certificate-signature) and [**package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)) for [StraaS CMS](https://cms.straas.io/#/applications).
 
 First, go to the [StraaS CMS](https://cms.straas.io/#/applications) and click **Application** tab.  
 Then, click **Create Application**.  
 After that, fill the form as below:
 * **application name**: for yourself to recognize
 * **application type**: **Mobile**
-* [**SHA-1 certificate signature**](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#generate-key-hashes)
-* [**package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070))
+* **system type**: **Android**
+* [**SHA-1 certificate signature**](#generate-sha-1-certificate-signature)
+* [** Package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070))
 
-Next, click **save** and you will get a **Client ID** in this form.  
-Finally, after [set this **Client ID** in your project](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential/_edit#set-straas-client-id) and [sign this certificate](https://developer.android.com/studio/publish/app-signing.html) to your app, you will be able to use StraaS Android SDK.
+Next, click **Save** and you will get a **Client ID** in this form.  
+Finally, after [set this **Client ID** in your project](#set-straas-client-id) and [sign this certificate](https://developer.android.com/studio/publish/app-signing.html) to your app, you will be able to use StraaS Android SDK.
 
 
 ### Generate SHA-1 certificate signature
@@ -109,4 +110,4 @@ Save your changes and re-run the sample. Check your logcat output for a message 
                                                               SHA-1 certificate signature: c1e14cba9320b0ccbad09a2zeie7d00ff7b0fe35
 ```
 
-Then please check your client ID is binding with the same [package name](https://developer.android.com/studio/build/application-id.html) and [SHA-1 certificate signature](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#generate-key-hashes).
+Then please check your client ID is binding with the same [package name](https://developer.android.com/studio/build/application-id.html) and [SHA-1 certificate signature](#generate-sha-1-certificate-signature).
