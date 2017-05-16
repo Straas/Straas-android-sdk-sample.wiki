@@ -5,7 +5,7 @@ StraaS Credential implements authentication of developer. Only after passing the
 This shows you how to initialize StraaS Credential module.
 
 ## Get client id
-After you apply the official account from [StraaS.io](https://straas.io/), you can generate your client id by providing the **signature** and **package name** in [StraaS CMS](https://cms.straas.io). To generate the signature, you will need the key hashes of your APK. Please follow Android official guide to get the [signature](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#generate-key-hashes) and  [app package name](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)) 
+After you apply the official account from [StraaS.io](https://straas.io/), you can generate your client id by providing the **signature** and **package name** in [StraaS CMS](https://cms.straas.io). To generate the signature, you will need the key hashes of your APK. Please follow Android official guide to get the [signature](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential#generate-key-hashes) and  [app package name](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)).
 
 ### Generate key hashes
 First, prepare certificate of your own APK. You could generate certificate by yourself or use the default certificate[`debug.keystore`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/debug.keystore) in root project. 
@@ -23,11 +23,6 @@ And then you will get a string like the following one.
 (stdin)= 6d2eb151363ed0a10c53df11b7631e7b2e213b30
 
 The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(stdin)= ") is your Android certificate key hashes(signature).
-
-### Enable key hashes
-Please contact [StraaS.io](https://straas.io/) for enabling this key hashes.
-
-Then, you will get a `client id`.
 
 ## Set StraaS client ID
 ### Version `0.6.0` or later
