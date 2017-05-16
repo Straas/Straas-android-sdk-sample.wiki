@@ -38,7 +38,7 @@ The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(s
 
 ## Set StraaS client ID
 ### Version `0.6.0` or later
-Set [[`straas_client_id`|SDK-Credential#get-client-id]] key-value pair with [manifestPlaceholders](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:manifestPlaceholders) property:
+Set [`straas_client_id`](#get-client-id) key-value pair with [manifestPlaceholders](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:manifestPlaceholders) property:
 ```
 manifestPlaceholders = [straas_client_id: "$your_client_id"]
 ```
