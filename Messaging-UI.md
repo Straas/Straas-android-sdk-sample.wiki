@@ -1,12 +1,12 @@
-## Overview
+# Overview
 StraaS Messaging UI SDK provides a widget to establish a chatroom ui.
 
 [`straas-messaging-ui`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging-UI) provides a default UI for a chatroom, you can use non-ui SDK [`straas-messaging`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) instead if you want to customize your chatroom view.
 
-## Getting Started
+# Getting Started
 This shows you how to establish a chatroom ui step by step.
 
-### Include
+## Include
 Add dependency on jCenter using Gradle.
 
 X.X.X is your preferred version. For the version information, see 
@@ -15,12 +15,12 @@ X.X.X is your preferred version. For the version information, see
 compile 'io.straas.android.sdk:straas-messaging-ui:X.X.X'
 ```
 
-### Credential
+## Credential
 Fill up [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable `straas-messaging-ui` SDK.
 
-### Create a chatroom UI
+## Create a chatroom UI
 
-#### Before 0.4.0
+### Before 0.4.0
 
 Chatroom UI SDK provides `ChatroomView` widget to establish a chatroom ui.
 
@@ -67,7 +67,7 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
 }
 ```
 
-#### Since 0.4.0, we divide chatroom UI into [ChatroomOutputView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html) & [ChatroomInputView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomInputView.html)
+### Since 0.4.0, we divide chatroom UI into [ChatroomOutputView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html) & [ChatroomInputView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomInputView.html)
 
 ChatroomOutputView provides messages list presenting, while ChatroomInputView provides user interface related to inputing, e.g. type & send message.
 
@@ -92,9 +92,9 @@ ChatroomOutputView provides messages list presenting, while ChatroomInputView pr
 </RelativeLayout>
 ```
 
-### Connect to a chatroom
+## Connect to a chatroom
 
-#### Before v0.4.0 
+### Before v0.4.0 
 
 * After getting `ChatroomView` in activity, you can invoke `connect(...)` to connect to a chatroom, `ChatroomView` adds new messages automatically. `ChatroomView` also provides `getChatRoomManager()` to return a  [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging) for non-ui operation.
 
@@ -104,7 +104,7 @@ Identity identity = new Identity("Put JWT here");
 chatroom.connect(targetChannel, identity);
 ```
 
-#### v0.4.0 and later 
+### v0.4.0 and later 
 
 * To activate `ChatroomInputView` from `ChatroomOutputView`, after getting `ChatroomOutputView` in activity, you can invoke [connect(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html#connect-java.lang.String-io.straas.android.sdk.base.identity.Identity-int-) to connect to a chatroom, and `ChatroomOutputView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging).
 After getting the `chatroomManager`, you can call `chatroomInputView.setChatroomManager(chatroomManager)` to activate the `ChatroomInputView`.
@@ -124,7 +124,7 @@ You should inject target chatroom name, [Identity](https://github.com/StraaS/Str
 * [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity)：Who connects to this chatroom
 * flag：See [Connection flag](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging#connection-flag).
 
-### Listen events
+## Listen events
 Chatroom UI SDK provides listeners to learn chatroom status. 
 
 * [`setCredentialAuthorizeListener`](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html#setCredentialAuthorizeListener-io.straas.android.sdk.messaging.ui.interfaces.CredentialAuthorizeListener-)：When credential do authorization, this listener tell success or failure.
@@ -179,7 +179,7 @@ chatroom.setEventListener(new EventListener() {
 
 More details about callback in listeners, please refer [API document](https://straas.github.io/StraaS-android-sdk-sample/).
 
-### Disconnect
+## Disconnect
 * If you want to leave the chatroom, remember to call `disconnect()` method to notify server your leaving.
 
 ```java
