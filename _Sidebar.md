@@ -1,7 +1,7 @@
 ## Authentication
  * [[SDK Credential]]
-   * [[Overview|SDK Credential#overview]]
-   * [[Getting Started|SDK Credential#getting-started]]
+   * [[Registering your App|SDK Credential#registering-your-application]]
+   * [[Setup Introduction|SDK Credential#set-straas-client-id]]
    * [[Troubleshooting|SDK Credential#troubleshooting]]
  * [[User Identity]]
 
