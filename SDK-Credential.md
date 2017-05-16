@@ -5,7 +5,7 @@ StraaS Credential implements authentication of developer. Only after passing the
 This shows you how to initialize StraaS Credential module.
 
 ## Get client id
-After you apply the official account from [StraaS.io](https://straas.io/), you can generate your client id by providing the [**SHA-1 certificate signature**](#generate-sha-1-certificate-signature) and [**package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)) for [StraaS CMS](https://cms.straas.io/#/applications).
+After you apply the official account from [StraaS.io](https://straas.io/), you could generate your client id by providing the [**SHA-1 certificate signature**](#generate-sha-1-certificate-signature) and [**package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)) for [StraaS CMS](https://cms.straas.io/#/applications).
 
 First, go to the [StraaS CMS](https://cms.straas.io/#/applications) and click **Application** tab.  
 Then, click **Create Application**.  
@@ -23,13 +23,14 @@ Finally, after [set this Client ID in your project](#set-straas-client-id) and [
 ### Generate SHA-1 certificate signature
 Read the [Certificates and keystores](https://developer.android.com/studio/publish/app-signing.html) first.  
 Then, prepare a **keystore** of your own APK. You could generate a **keystore** by yourself or use the default keystore [`debug.keystore`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/debug.keystore) in root project.  
-Next, create **SHA-1 certificate signature** by your signing certificate in the keystore. Please note that the keystore must be the same as the one that your android app is signed with. You can generate **SHA-1 certificate signature** by the following command.
+Next, create **SHA-1 certificate signature** by your signing certificate in the keystore. Please note that the keystore must be the same as the one that your android app is signed with.  
+You could generate **SHA-1 certificate signature** by the following command.
 
 ```bash
 keytool -exportcert -alias <alias_name> -keystore <keystore_file> | openssl sha1 -hex
 ````
 
-And then you will get a string like the following one.
+Then, you will get a string like the following one.
 
 (stdin)= 6d2eb151363ed0a10c53df11b7631e7b2e213b30
 
@@ -37,7 +38,7 @@ The string 6d2eb151363ed0a10c53df11b7631e7b2e213b30 (which does not includes "(s
 
 ## Set StraaS client ID
 ### Version `0.6.0` or later
-Set `straas_client_id` key-value pair with [manifestPlaceholders](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:manifestPlaceholders) property:
+Set [[`straas_client_id`|SDK-Credential#get-client-id]] key-value pair with [manifestPlaceholders](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:manifestPlaceholders) property:
 ```
 manifestPlaceholders = [straas_client_id: "$your_client_id"]
 ```
@@ -78,7 +79,7 @@ E/StraaS Credential: io.straas.android.sdk.base.credential.CredentialFailExcept
 ```
 
 It may be related to providing the wrong client id, package name, or key hashes.
-You can manually modify the sample code to use the right key hash. For example in `StraasDemoActivity` class make a temporary change to the `onCreate()`:
+You could manually modify the sample code to use the right key hash. For example in `StraasDemoActivity` class make a temporary change to the `onCreate()`:
 ```java
 @Override
 public void onCreate(Bundle savedInstanceState) {
