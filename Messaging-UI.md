@@ -6,7 +6,8 @@ StraaS Messaging UI SDK provides a widget to establish a chatroom ui.
 # Getting Started
 This shows you how to establish a chatroom ui step by step.
 
-## Include
+## Project Setting
+### Dependency
 Add dependency on jCenter using Gradle.
 
 X.X.X is your preferred version. For the version information, see 
@@ -14,6 +15,31 @@ X.X.X is your preferred version. For the version information, see
 ```
 compile 'io.straas.android.sdk:straas-messaging-ui:X.X.X'
 ```
+### Vector Drawables Backward Compatibility
+* [Gradle config](https://developer.android.com/guide/topics/graphics/vector-drawable-resources.html#vector-drawables-backward-solution)
+```groovy
+//For Gradle Plugin 2.0+
+ android {
+   defaultConfig {
+     vectorDrawables.useSupportLibrary = true
+    }
+ }
+```
+```groovy
+//For Gradle Plugin 1.5 or below
+android {
+  defaultConfig {
+    // Stops the Gradle plugin’s automatic rasterization of vectors
+    generatedDensities = []
+  }
+  // Flag notifies aapt to keep the attribute IDs around
+  aaptOptions {
+    additionalParameters "--no-version-vectors"
+  }
+}
+```
+* Your `Activity` MUST install [AppCompatDelegate](https://developer.android.com/reference/android/support/v7/app/AppCompatDelegate.html), use [AppCompatActivity](https://developer.android.com/reference/android/support/v7/app/AppCompatActivity.html) is the first choice.
+
 
 ## Credential
 Fill up [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable `straas-messaging-ui` SDK.
