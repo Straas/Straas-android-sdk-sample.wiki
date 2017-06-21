@@ -255,5 +255,12 @@ For example:
 
 `inputMaxLines` will influence the max size of input area. (since 0.5.1)
 
+`pinnedMessageBackground` will influence the background color of pinned message. (since 0.7.12)
+
+`pinnedMessageTextColor` will influence the text color of pinned message. (since 0.7.12)
+
+`pinnedMessagePinIconColor` will influence the pin icon color of pinned message. (since 0.7.12)
+
+
 * For the attributes not listed above, we use mostly the system default value to configure the UI. Here are some examples: 
   * If you want to modify the input text color, you can modify `?attr/editTextColor` or `?android:attr/textColorPrimary` by adding a new theme and with pre-assigned `android:editTextColor`. You can also check [Android official reference](https://plus.google.com/+AndroidDevelopers/posts/JXHKyhsWHAH) and [our example](https://gist.github.com/ItsRay/ac43d65b1b67cdc27320a9d263274350).
