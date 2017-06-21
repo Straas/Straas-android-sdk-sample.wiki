@@ -229,6 +229,9 @@ For example:
         <item name="showAvatar">false</item>
         <item name="relativeTime">true</item>
         <item name="inputMaxLines">4</item>
+        <item name="pinnedMessageBackground">#f4f4f4</item>
+        <item name="pinnedMessageTextColor">#8b000000</item>
+        <item name="pinnedMessagePinIconColor">#FF0000FF</item>
     </style>
 ```
 `backgroundColor` will influence the color of `background`.
