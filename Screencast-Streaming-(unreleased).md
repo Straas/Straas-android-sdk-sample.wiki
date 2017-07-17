@@ -7,48 +7,47 @@ This shows you how to start a screencast streaming step by step. You should read
 ## Include
 Add dependency on jCenter using Gradle.
 
-X.X.X is your preferred version, the screencast feature is bundled with StraaS Streaming SDK starting from version [0.8.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-080) and only support Android Lollipop 5.0 devices above.
+X.X.X is your preferred version, the screencast feature is bundled with StraaS Streaming SDK starting from version [0.8.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-080) and **only support Android Lollipop 5.0 devices above**.
 ```
 compile 'io.straas.android.sdk:straas-streaming:X.X.X'
 ```
 
 ## Permission
-Before using screencast streaming, you have to get the permission of [screen capture](https://developer.android.com/reference/android/media/projection/MediaProjectionManager.html#createScreenCaptureIntent()), [microphone](https://developer.android.com/reference/android/Manifest.permission.html#RECORD_AUDIO) and [system overlay](https://developer.android.com/reference/android/provider/Settings.html#ACTION_MANAGE_OVERLAY_PERMISSION).
+* Before using screencast streaming, you have to get the permission of [camera](https://developer.android.com/reference/android/Manifest.permission.html#CAMERA), [microphone](https://developer.android.com/reference/android/Manifest.permission.html#RECORD_AUDIO), [screen capture](https://developer.android.com/reference/android/media/projection/MediaProjectionManager.html#createScreenCaptureIntent()) and [system overlay]( https://developer.android.com/reference/android/provider/Settings.html#ACTION_MANAGE_OVERLAY_PERMISSION)(only for Android M above).
 
+* Get the permission of screen capture
 ```java
 @TargetApi(Build.VERSION_CODES.LOLLIPOP)
 public void startScreenCapture(View view) {
-    if (checkPermissions()) {
-        startActivityForResult(mMediaProjectionManager.createScreenCaptureIntent(), REQUEST_MEDIA_PROJECTION);
-    }
-}
-
-@TargetApi(Build.VERSION_CODES.M)
-    private void requestOverlayPermission() {
-        Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                Uri.parse("package:" + getPackageName()));
-        startActivityForResult(intent, REQUEST_OVERLAY_PERMISSION);
+    startActivityForResult(mMediaProjectionManager.createScreenCaptureIntent(), REQUEST_MEDIA_PROJECTION);
 }
 
 @Override
 public void onActivityResult(int requestCode, int resultCode, Intent data) {
     if (requestCode == REQUEST_MEDIA_PROJECTION && resultCode == Activity.RESULT_OK) {
+        // resultCode and data are used to generate media projection
         mResultCode = resultCode;
         mResultData = data;
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (Settings.canDrawOverlays(ScreencastSettingsActivity.this)) {
-                startScreenStreaming();
-            } else {
-                requestOverlayPermission();
-            }
-        } else {
-            startScreenStreaming();
-        }
-    } else if (requestCode == REQUEST_OVERLAY_PERMISSION && resultCode == Activity.RESULT_OK) {
+        ...
         startScreenStreaming();
-    } else {
-        super.onActivityResult(requestCode, resultCode, data);
+    }
+}
+```
+
+* Get the permission of system overlay
+```java
+@TargetApi(Build.VERSION_CODES.M)
+private void requestOverlayPermission() {
+    Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+            Uri.parse("package:" + getPackageName()));
+    startActivityForResult(intent, REQUEST_OVERLAY_PERMISSION);
+}
+
+@Override
+public void onActivityResult(int requestCode, int resultCode, Intent data) {    
+    } else if (requestCode == REQUEST_OVERLAY_PERMISSION && resultCode == Activity.RESULT_OK) {
+        // overlay permission granted, can check with Settings.canDrawOverlays
+        ...
     }
 }
 ```
@@ -58,7 +57,7 @@ See [Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Stream
 
 ## Validate
 
-* To get a StreamManager, you should call [StreamManager.initialize(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#initialize-io.straas.android.sdk.base.identity.Identity-android.os.Bundle-). This method will check if developer has passed [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) and then start our `ScreencastService` to connect to your declared class implements `ScreencastSession` interface.
+* To get a StreamManager, you should call [StreamManager.initialize(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#initialize-io.straas.android.sdk.base.identity.Identity-android.os.Bundle-) with identity and screencast config bundle. This method will check if developer has passed [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) and then start our `ScreencastService` to connect to your declared class implements `ScreencastSession` interface.
 
 
 ```java
@@ -67,6 +66,7 @@ private void startScreenStreaming() {
     Bundle bundle = new Bundle();
     ...
     bundle.putString(EXTRA_LIVE_EVENT_TITLE, mEditTitle.getText().toString());
+    bundle.putInt(EXTRA_LIVE_VIDEO_QUALITY, mVideoQuality);
     StreamManager.initialize(MemberIdentity.ME, bundle);
 }
 ```
@@ -91,8 +91,8 @@ public void onStreamManagerInitComplete(@NonNull Task<StreamManager> task) {
 ## ScreencastSession
 StraaS Streaming SDK has a screencast foreground [service](https://developer.android.com/reference/android/app/Service.html), which coordinates all the overlay's interactions.
 Your app must implement the ScreencastSession interface to supply [Notification](https://developer.android.com/reference/android/app/Notification.html) needed to initialize the foreground service and receive [Context](https://developer.android.com/reference/android/content/Context.html) and [StreamManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.htm) from callback later.
-ScreencastSession also need to provides overlay UI from the Context of screencast service.
-The most important of these is the StreamManager from callback, which is used to perform various streaming operations.
+ScreencastSession is responsible for the management of overlay UI and StreamManager, 
+where the StreamManager from callback is used to perform various streaming operations.
 
 ```java
 class MyScreencastSession implements ScreencastSession {
@@ -125,7 +125,7 @@ class MyScreencastSession implements ScreencastSession {
 }
 ```
 
-You must declare the fully qualified name of the implemented ScreencastSession as a metadata field in the `AndroidManifest.xml` file of the streaming app:
+You **MUST declare the fully qualified name of the implemented ScreencastSession as a metadata field** in `AndroidManifest.xml` of your streaming app.
 
 ```java
 <application>
@@ -152,6 +152,7 @@ ScreencastStreamConfig config = new ScreencastStreamConfig.Builder()
 mStreamManager.prepare(config).addOnSuccessListener(new OnSuccessListener<Void>() {
     @Override
     public void onSuccess(Void void) {
+        // Prepare succeeds, ready to use mStreamManager
     }
     }).addOnFailureListener(new OnFailureListener() {
     @Override
