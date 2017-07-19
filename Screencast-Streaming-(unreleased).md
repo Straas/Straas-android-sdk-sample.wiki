@@ -88,8 +88,6 @@ public void onStreamManagerInitComplete(@NonNull Task<StreamManager> task) {
 }
 ```
 
-CastContext is lazily initialized when the CastContext.getSharedInstance() is called.
-
 ## ScreencastSession
 StraaS Streaming SDK has a screencast foreground [service](https://developer.android.com/reference/android/app/Service.html), which coordinates all the overlay's interactions. Your app must implement the ScreencastSession interface to supply [Notification](https://developer.android.com/reference/android/app/Notification.html) needed to initialize the foreground service and receive [Context](https://developer.android.com/reference/android/content/Context.html) and [StreamManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.htm) from callback later.
 ScreencastSession is lazily initialized when the onSessionCreate() is called and then ready to manage overlay UI, also valid StreamManager is available when onStreamManagerInitComplete() is called and is used to perform various streaming operations.
