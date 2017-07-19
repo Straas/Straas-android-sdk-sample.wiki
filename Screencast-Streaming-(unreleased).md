@@ -88,12 +88,16 @@ public void onStreamManagerInitComplete(@NonNull Task<StreamManager> task) {
 }
 ```
 
-## ScreencastSession
-StraaS Streaming SDK has a screencast foreground [service](https://developer.android.com/reference/android/app/Service.html), which coordinates all the overlay's interactions.
-Your app must implement the ScreencastSession interface to supply [Notification](https://developer.android.com/reference/android/app/Notification.html) needed to initialize the foreground service and receive [Context](https://developer.android.com/reference/android/content/Context.html) and [StreamManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.htm) from callback later.
-ScreencastSession is responsible for the management of overlay UI and StreamManager, 
-where the StreamManager from callback is used to perform various streaming operations.
+CastContext is lazily initialized when the CastContext.getSharedInstance() is called.
 
+## ScreencastSession
+StraaS Streaming SDK has a screencast foreground [service](https://developer.android.com/reference/android/app/Service.html), which coordinates all the overlay's interactions. Your app must implement the ScreencastSession interface to supply [Notification](https://developer.android.com/reference/android/app/Notification.html) needed to initialize the foreground service and receive [Context](https://developer.android.com/reference/android/content/Context.html) and [StreamManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.htm) from callback later.
+ScreencastSession is lazily initialized when the onSessionCreate() is called and then ready to manage overlay UI, also valid StreamManager is available when onStreamManagerInitComplete() is called and is used to perform various streaming operations.
+
+The figure below shows the interaction between app and screencast streaming:
+![screencast architecture](https://github.com/jasonchuang/pngs/blob/master/screencast_architecture.png)
+
+And the code below shows the override functions for ScreencastSession interfaces:
 ```java
 class MyScreencastSession implements ScreencastSession {
     @Override
@@ -125,7 +129,7 @@ class MyScreencastSession implements ScreencastSession {
 }
 ```
 
-You **MUST declare the fully qualified name of the implemented ScreencastSession as a metadata field** in `AndroidManifest.xml` of your streaming app.
+You **MUST declare the fully qualified name of the implemented ScreencastSession as a metadata field** in `AndroidManifest.xml` file of your streaming app.
 
 ```java
 <application>
