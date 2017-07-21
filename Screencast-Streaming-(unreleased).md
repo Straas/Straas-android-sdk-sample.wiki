@@ -7,7 +7,7 @@ This shows you how to start a screencast streaming step by step. You should read
 ## Include
 Add dependency on jCenter using Gradle.
 
-X.X.X is your preferred version, the screencast feature is bundled with StraaS Streaming SDK starting from version [0.8.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-080) and **only support Android Lollipop 5.0 devices above**.
+X.X.X is your preferred version, the screencast feature is bundled with StraaS Streaming SDK starting from version [0.8.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-080) and **only support for Android Lollipop 5.0 devices above**.
 ```
 compile 'io.straas.android.sdk:straas-streaming:X.X.X'
 ```
@@ -29,7 +29,6 @@ public void onActivityResult(int requestCode, int resultCode, Intent data) {
         mResultCode = resultCode;
         mResultData = data;
         ...
-        startScreenStreaming();
     }
 }
 ```
@@ -65,6 +64,7 @@ private void startScreenStreaming() {
     ...
     Bundle bundle = new Bundle();
     ...
+    // bundle extras will redirect to your declared class implements ScreencastSession
     bundle.putString(EXTRA_LIVE_EVENT_TITLE, mEditTitle.getText().toString());
     bundle.putInt(EXTRA_LIVE_VIDEO_QUALITY, mVideoQuality);
     StreamManager.initialize(MemberIdentity.ME, bundle);
@@ -89,10 +89,10 @@ public void onStreamManagerInitComplete(@NonNull Task<StreamManager> task) {
 ```
 
 ## ScreencastSession
-StraaS Streaming SDK has a screencast foreground [service](https://developer.android.com/reference/android/app/Service.html), which coordinates all the overlay's interactions. Your app must implement the ScreencastSession interface to supply [Notification](https://developer.android.com/reference/android/app/Notification.html) needed to initialize the foreground service and receive [Context](https://developer.android.com/reference/android/content/Context.html) and [StreamManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.htm) from callback later.
-ScreencastSession is lazily initialized when the onSessionCreate() is called and then ready to manage overlay UI, also valid StreamManager is available when onStreamManagerInitComplete() is called and is used to perform various streaming operations.
+StraaS Streaming SDK has a foreground screencast [service](https://developer.android.com/reference/android/app/Service.html), which coordinates all the overlay's interactions. Your app must implement the `ScreencastSession` interface to supply [Notification](https://developer.android.com/reference/android/app/Notification.html) needed to initialize the foreground service and receive [Context](https://developer.android.com/reference/android/content/Context.html) and [StreamManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.htm) from callback later.
+ScreencastSession is lazily initialized when the onSessionCreate is called and then ready to manage overlay UI. And the valid StreamManager inside ScreencastSession is ready when the onStreamManagerInitComplete callback is invoked and it's used to perform various streaming operations.
 
-The figure below shows the interaction between app and screencast streaming:
+The figure below shows the interaction between your streaming app and screencast streaming:
 ![screencast architecture](https://github.com/jasonchuang/pngs/blob/master/screencast_architecture.png)
 
 And the code below shows the override functions for ScreencastSession interfaces:
@@ -142,7 +142,7 @@ You **MUST declare the fully qualified name of the implemented ScreencastSession
 ## Prepare
 
 * After getting a [StreamManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html), you can use [prepare(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#prepare-io.straas.android.sdk.streaming.ScreencastStreamConfig-) to put `ScreencastStreamConfig`  configuration in StreamManager and initialize.
-
+* The parameters of ScreencastStreamConfig can be derived from the bundle extras in `onSessionCreate` callback.
 
 ```java
 ScreencastStreamConfig config = new ScreencastStreamConfig.Builder()
