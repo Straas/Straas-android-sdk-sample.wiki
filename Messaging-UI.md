@@ -6,6 +6,10 @@ StraaS Messaging UI SDK provides a widget to establish a chatroom ui.
 # Getting Started
 This shows you how to establish a chatroom ui step by step.
 
+## Requirement
+* Your `Activity` MUST install [AppCompatDelegate](https://developer.android.com/reference/android/support/v7/app/AppCompatDelegate.html), use [AppCompatActivity](https://developer.android.com/reference/android/support/v7/app/AppCompatActivity.html) is the first choice.
+* For the best practice, [FragmentActivity](https://developer.android.com/reference/android/support/v4/app/FragmentActivity.html) is required. Some features won't be enabled if you doesn't use [FragmentActivity](https://developer.android.com/reference/android/support/v4/app/FragmentActivity.html). 
+
 ## Project Setting
 ### Dependency
 Add dependency on jCenter using Gradle.
@@ -38,8 +42,6 @@ android {
   }
 }
 ```
-* Your `Activity` MUST install [AppCompatDelegate](https://developer.android.com/reference/android/support/v7/app/AppCompatDelegate.html), use [AppCompatActivity](https://developer.android.com/reference/android/support/v7/app/AppCompatActivity.html) is the first choice.
-
 
 ## Credential
 Fill up [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable `straas-messaging-ui` SDK.
