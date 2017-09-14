@@ -72,7 +72,7 @@ private void startScreenStreaming() {
 ```
 
 
-* You will get a StreamManager from the `onStreamManagerInitComplete` callback inside your class implements the [ScreencastSession](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/ScreencastStreaming#ScreencastSession) interface if validation succeeds.
+* You will get a StreamManager from the `onStreamManagerInitComplete` callback inside your class implements the [ScreencastSession](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Screencast-Streaming#ScreencastSession) interface if validation succeeds.
 
 
 ```java
