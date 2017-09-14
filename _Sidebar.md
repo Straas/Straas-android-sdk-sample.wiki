@@ -17,7 +17,7 @@
 
 ## Streaming
  * [[Streaming]]
- * [[Screencast-Streaming]]
+ * [[Screencast Streaming]]
 
 ## Chatroom
  * [[Messaging]]
