@@ -13,7 +13,7 @@ compile 'io.straas.android.sdk:straas-streaming:X.X.X'
 ```
 
 ## Permission
-* Before using screencast streaming, you have to get the permission of [camera](https://developer.android.com/reference/android/Manifest.permission.html#CAMERA), [microphone](https://developer.android.com/reference/android/Manifest.permission.html#RECORD_AUDIO), [screen capture](https://developer.android.com/reference/android/media/projection/MediaProjectionManager.html#createScreenCaptureIntent()) and [system overlay]( https://developer.android.com/reference/android/provider/Settings.html#ACTION_MANAGE_OVERLAY_PERMISSION)(only for Android M above).
+* Before using screencast streaming, you have to get the permission of [microphone](https://developer.android.com/reference/android/Manifest.permission.html#RECORD_AUDIO), [screen capture](https://developer.android.com/reference/android/media/projection/MediaProjectionManager.html#createScreenCaptureIntent()) and [system overlay]( https://developer.android.com/reference/android/provider/Settings.html#ACTION_MANAGE_OVERLAY_PERMISSION)(only for Android M above).
 
 * Get the permission of screen capture
 ```java
@@ -56,7 +56,7 @@ See [Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Stream
 
 ## Validate
 
-* To get a StreamManager, you should call [StreamManager.initialize(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#initialize-io.straas.android.sdk.base.identity.Identity-android.os.Bundle-) with identity and screencast config bundle. This method will check if developer has passed [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) and then start our `ScreencastService` to connect to your declared class implements `ScreencastSession` interface.
+* To get a [StreamManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html), you should call [StreamManager.initialize(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#initialize-io.straas.android.sdk.base.identity.Identity-android.os.Bundle-) with identity and screencast config bundle. This method will check if developer has passed [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) and then start our `ScreencastService` to connect to your declared class implements [`ScreencastSession`](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/screencast/ScreencastSession.html) interface.
 
 
 ```java
@@ -72,7 +72,7 @@ private void startScreenStreaming() {
 ```
 
 
-* You will get a StreamManager from the `onStreamManagerInitComplete` callback inside your class implements the [ScreencastSession](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Screencast-Streaming#screencastsession) interface if validation succeeds.
+* You will get a StreamManager from the [`onStreamManagerInitComplete`](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/screencast/ScreencastSession.html#onStreamManagerInitComplete-com.google.android.gms.tasks.Task-) callback inside your class implements the [`ScreencastSession`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Screencast-Streaming#screencastsession) interface if validation succeeds.
 
 
 ```java
@@ -89,8 +89,8 @@ public void onStreamManagerInitComplete(@NonNull Task<StreamManager> task) {
 ```
 
 ## ScreencastSession
-StraaS Streaming SDK has a foreground screencast [service](https://developer.android.com/reference/android/app/Service.html), which coordinates all the overlay's interactions. Your app must implement the `ScreencastSession` interface to supply [Notification](https://developer.android.com/reference/android/app/Notification.html) needed to initialize the foreground service and receive [Context](https://developer.android.com/reference/android/content/Context.html) and [StreamManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.htm) from callback later.
-ScreencastSession is lazily initialized when the onSessionCreate is called and then ready to manage overlay UI. And the valid StreamManager inside ScreencastSession is ready when the onStreamManagerInitComplete callback is invoked and it's used to perform various streaming operations.
+StraaS Streaming SDK has a foreground screencast [service](https://developer.android.com/reference/android/app/Service.html), which coordinates all the overlay's interactions. Your app must implement the [`ScreencastSession`](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Screencast-Streaming#screencastsession) interface to supply [Notification](https://developer.android.com/reference/android/app/Notification.html) needed to initialize the foreground service and receive [Context](https://developer.android.com/reference/android/content/Context.html) and [StreamManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.htm) from callback later.
+[`ScreencastSession`]((https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Screencast-Streaming#screencastsession)) is lazily initialized when the onSessionCreate is called and then ready to manage overlay UI. And the valid StreamManager inside ScreencastSession is ready when the onStreamManagerInitComplete callback is invoked and it's used to perform various streaming operations.
 
 The figure below shows the interaction between your streaming app and screencast streaming:
 ![screencast architecture](https://github.com/jasonchuang/pngs/blob/master/screencast_architecture.png)
@@ -172,7 +172,7 @@ mStreamManager.prepare(config).addOnSuccessListener(new OnSuccessListener<Void>(
 * See [Stop streaming / destroy](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Streaming#stop-streaming--destroy)
 
 ## Overlay UI
-[`ControlOverlayLayout`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/screencast2/Streaming/src/main/java/io/straas/android/sdk/streaming/demo/screencast/ControlOverlayLayout.java) and [`CameraOverlayLayout`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/screencast2/Streaming/src/main/java/io/straas/android/sdk/streaming/demo/screencast/CameraOverlayLayout.java) provides a sample overlay UI for screencast session to interact with user and display camera preview. You can customize your overlay view inside [`ScreencastSession`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/screencast2/Streaming/src/main/java/io/straas/android/sdk/streaming/demo/screencast/MyScreencastSession.java) with the [addView](https://developer.android.com/reference/android/view/ViewManager.html#addView(android.view.View,%20android.view.ViewGroup.LayoutParams)) and [removeView](https://developer.android.com/reference/android/view/ViewManager.html#removeView(android.view.View)) by WindowManager.
+[`ControlOverlayLayout`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/Streaming/src/main/java/io/straas/android/sdk/streaming/demo/screencast/ControlOverlayLayout.java) and [`CameraOverlayLayout`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/Streaming/src/main/java/io/straas/android/sdk/streaming/demo/screencast/CameraOverlayLayout.java) provides a sample overlay UI for screencast session to interact with user and display camera preview. You can customize your overlay view inside [`ScreencastSession`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/screencast2/Streaming/src/main/java/io/straas/android/sdk/streaming/demo/screencast/MyScreencastSession.java) with the [addView](https://developer.android.com/reference/android/view/ViewManager.html#addView(android.view.View,%20android.view.ViewGroup.LayoutParams)) and [removeView](https://developer.android.com/reference/android/view/ViewManager.html#removeView(android.view.View)) by WindowManager.
 
 
 ```java
