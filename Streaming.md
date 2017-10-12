@@ -146,41 +146,4 @@ We will introduce how to set a filter below.
 
 * Use [StreamingManager.setFilter(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#setFilter-io.straas.android.sdk.streaming.BaseImageFilter-) and put the BaseImageFilter in.
 
-## Get StreamStatsReport
-
-* To get StreamStatsReport, you can call [getStreamStatsReport()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#getStreamStatsReport--) to retrieve the current stream statistics. You could use update periodically set the previous live event to ENDED by [cleanLiveEvent](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#cleanLiveEvent-java.lang.String-) if you want.
-
-```java
-+    private static final int EVENT_UPDATE_STREAMING_TIME = 101;
-private final Handler mMainThreadHandler = new Handler(Looper.getMainLooper()) {
-    public void handleMessage(Message msg) {
-        switch(msg.what) {
-+                case EVENT_UPDATE_STREAMING_TIME:
-+                    // if (mState == STATE_IDLE) {
-+
-+                    StreamStatsReport statsReport = mStreamManager.getResult().getStatsReport();
-+                   // new StreamStatsReport.Builder()
-+                      //
-+                      //      .videoActualBitrate(mStreamCore.getVideoSpeed())
-+                       //     .build();
-+                    Log.d("jason", "EVENT_UPDATE_STREAMING_TIME video actual speed: " + statsReport.getCurrentBitrate());
-+                    Log.d("jason", "EVENT_UPDATE_STREAMING_TIME video send fps: " + statsReport.getCurrentFps());
-+
-+                 //   Log.d("jason", "EVENT_UPDATE_STREAMING_TIME getVideoBitrate: " + mStreamManager.getResult().getVideoBitrate());
-+                //    Log.d("jason", "EVENT_UPDATE_STREAMING_TIME getDrawFrameRate: " + mStreamManager.getResult().getDrawFrameRate());
-+                 //   Log.d("jason", "EVENT_UPDATE_STREAMING_TIME getSendFrameRate: " + mStreamManager.getResult().getSendFrameRate());
-+
-+                  //  int[] videoSize = mStreamManager.getResult().getVideoSize();
-+                   // Log.d("jason", "EVENT_UPDATE_STREAMING_TIME getVideoSize: " + videoSize[0] + " * " + videoSize[1]);
-+
-+                    if (mStreamManager.getResult().getStreamState() != StreamManager.STATE_IDLE) {
-+                        mMainThreadHandler.removeMessages(EVENT_UPDATE_STREAMING_TIME);
-+                        mMainThreadHandler.sendEmptyMessageDelayed(EVENT_UPDATE_STREAMING_TIME, 1000);
-+                    }
-+                    break;
-+            }
-+        }
-+    };
-```
-
 You can see [API document](https://straas.github.io/StraaS-android-sdk-sample/) for more details.
