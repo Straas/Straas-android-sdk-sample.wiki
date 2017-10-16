@@ -44,6 +44,23 @@ mStraasMediaCore.getMediaBrowser().subscribe("your playlist ID", new Subscriptio
 If the `parentId` is a playlist. It will auto play the next media when current media is end.
 
 
+## Interact with live details from MediaItem (unreleased)
+After you got a live id, you could use it to query more live details such as [COVER_URL](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#COVER_URL) from the description extras of MediaItem. 
+COVER_URL could be uploaded from the **live info page** in [StraaS CMS](https://cms.straas.io).
+
+```java
+mStraasMediaCore.getMediaBrowser().getItem(StraasMediaCore.LIVE_ID_PREFIX + "your live id", new MediaBrowserCompat.ItemCallback() {
+    @Override
+    public void onItemLoaded(MediaBrowserCompat.MediaItem item) {
+        if (item == null) {
+            return;
+        }
+
+        String coverUrl = item.getDescription().getExtras().getString(VideoCustomMetadata.COVER_URL);
+    }
+});
+```
+
 [mediabrowserservice]: <https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html>
    [mediabrowser]: <https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.html>
 [medium]: <https://medium.com/google-developers/mediabrowserservicecompat-and-the-modern-media-playback-app-7959a5196d90>
