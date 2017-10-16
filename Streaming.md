@@ -146,4 +146,29 @@ We will introduce how to set a filter below.
 
 * Use [StreamingManager.setFilter(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#setFilter-io.straas.android.sdk.streaming.BaseImageFilter-) and put the BaseImageFilter in.
 
+## Get StreamStatsReport (unreleased)
+
+* To get StreamStatsReport, you can call [getStreamStatsReport()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#StreamStatsReport--) to retrieve the current *stream statistics* from [StreamStatsReport](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamStatsReport.html). You could use [Handler](https://developer.android.com/reference/android/os/Handler.html) to update streaming statistics periodically if you want.
+
+```java
+private static final int EVENT_UPDATE_STREAMING_STATS = 101;
+
+private final Handler mMainThreadHandler = new Handler(Looper.getMainLooper()) {
+    public void handleMessage(Message msg) {
+        switch(msg.what) {
+            case EVENT_UPDATE_STREAMING_STATS:
+                StreamStatsReport stats = mStreamManager.getResult().StreamStatsReport();
+                Log.d(TAG, "EVENT_UPDATE_STREAMING_STATS current bitrate: " + stats.getCurrentBitrate());
+                Log.d(TAG, "EVENT_UPDATE_STREAMING_STATS current fps: " + stats.getCurrentFps());
+
+                if (mStreamManager.getResult().getStreamState() != StreamManager.STATE_IDLE) {
+                    mMainThreadHandler.removeMessages(EVENT_UPDATE_STREAMING_STATS);
+                    mMainThreadHandler.sendEmptyMessageDelayed(EVENT_UPDATE_STREAMING_STATS, 1000);
+                }
+                break;
+        }
+    }
+};
+```
+
 You can see [API document](https://straas.github.io/StraaS-android-sdk-sample/) for more details.
