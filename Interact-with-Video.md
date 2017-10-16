@@ -45,7 +45,7 @@ You could get latest data by polling vales or register callback to keep UI synce
 * Poll values
   * get the current metadata with [_getMetadata()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#getMetadata())
   * get the current playback state with [_getPlaybackState()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#getPlaybackState())
-  * get the customized metadata through the [_Bundle_](https://developer.android.com/reference/android/os/Bundle.html) key from [_getPlaybackState().getExtras()_](https://developer.android.com/reference/android/support/v4/media/session/PlaybackStateCompat.html#getExtras()) , such as [_LIVE_EXTRA_CURRENT_DATE_TIME_](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#LIVE_EXTRA_CURRENT_DATE_TIME) to fetch the current live date time from HLS EXT-X-PROGRAM-DATE-TIME tag.
+  * get the customized metadata through the [_Bundle_](https://developer.android.com/reference/android/os/Bundle.html) key from [_getPlaybackState().getExtras()_](https://developer.android.com/reference/android/support/v4/media/session/PlaybackStateCompat.html#getExtras()) , such as [_LIVE_EXTRA_CURRENT_DATE_TIME_](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#LIVE_EXTRA_CURRENT_DATE_TIME) to fetch the current live date time from HLS [_EXT-X-PROGRAM-DATE-TIME_](https://tools.ietf.org/html/draft-pantos-http-live-streaming-13#section-3.4.5) tag.
 
 * Register callbacks
 
