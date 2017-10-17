@@ -148,7 +148,7 @@ We will introduce how to set a filter below.
 
 ## Get StreamStatsReport (unreleased)
 
-* To get StreamStatsReport, you can call [getStreamStatsReport()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#StreamStatsReport--) to retrieve the current *stream statistics* from [StreamStatsReport](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamStatsReport.html). You could use [Handler](https://developer.android.com/reference/android/os/Handler.html) to update streaming statistics periodically if you want.
+* To get [StreamStatsReport](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamStatsReport.html), you can call [getStreamStatsReport()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#StreamStatsReport--) to retrieve the current *stream statistics* such as **current bitrate and fps** from StreamStatsReport. You could use [Handler](https://developer.android.com/reference/android/os/Handler.html) to update streaming statistics periodically if you want.
 
 ```java
 private static final int EVENT_UPDATE_STREAMING_STATS = 101;
