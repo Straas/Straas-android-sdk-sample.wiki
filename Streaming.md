@@ -157,11 +157,11 @@ private final Handler mMainThreadHandler = new Handler(Looper.getMainLooper()) {
     public void handleMessage(Message msg) {
         switch(msg.what) {
             case EVENT_UPDATE_STREAMING_STATS:
-                StreamStatsReport stats = mStreamManager.getResult().StreamStatsReport();
+                StreamStatsReport stats = mStreamManager.getStreamStatsReport();
                 Log.d(TAG, "EVENT_UPDATE_STREAMING_STATS current bitrate: " + stats.getCurrentBitrate());
                 Log.d(TAG, "EVENT_UPDATE_STREAMING_STATS current fps: " + stats.getCurrentFps());
 
-                if (mStreamManager.getResult().getStreamState() != StreamManager.STATE_IDLE) {
+                if (mStreamManager.getStreamState() != StreamManager.STATE_IDLE) {
                     mMainThreadHandler.removeMessages(EVENT_UPDATE_STREAMING_STATS);
                     mMainThreadHandler.sendEmptyMessageDelayed(EVENT_UPDATE_STREAMING_STATS, 1000);
                 }
