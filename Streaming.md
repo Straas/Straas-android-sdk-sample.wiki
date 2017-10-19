@@ -149,7 +149,7 @@ We will introduce how to set a filter below.
 ## Get StreamStatsReport (unreleased)
 
 * To get [StreamStatsReport](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamStatsReport.html), you can call [getStreamStatsReport()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#StreamStatsReport--) to retrieve the current *stream statistics* such as **bitrate and fps** from StreamStatsReport. You could use [Handler](https://developer.android.com/reference/android/os/Handler.html) to update streaming statistics periodically if you want.
-* Alternatively you could use [addEventListener()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#addEventListener-io.straas.android.sdk.streaming.interfaces.EventListener-) to subscribe _onStreamStatsReportUpdate_ event and listen to the update of stream statistics report automatically, see [Set listener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Streaming#set-listener) for more details.
+* Alternatively, you could use [addEventListener()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#addEventListener-io.straas.android.sdk.streaming.interfaces.EventListener-) to subscribe _onStreamStatsReportUpdate_ event and listen to the update of stream statistics report automatically, see [Set listener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Streaming#set-listener) for more details.
 
 ```java
 private static final int EVENT_UPDATE_STREAMING_STATS = 101;
