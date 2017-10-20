@@ -44,7 +44,7 @@ mStraasMediaCore.getMediaBrowser().subscribe("your playlist ID", new Subscriptio
 If the `parentId` is a playlist. It will auto play the next media when current media is end.
 
 
-## Interact with live details from MediaItem (unreleased)
+## Interact with live details from MediaItem
 After you got a live id, you could use it to query more live details such as [COVER_URL](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#COVER_URL) from the description extras of MediaItem to get the image url shown in the StraaS web player when the live streaming is off air. COVER_URL could be uploaded from the **live info page** in [StraaS CMS](https://cms.straas.io).
 
 ```java
