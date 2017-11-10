@@ -63,7 +63,7 @@ mStreamManager.prepare(config, mTextureView).addOnSuccessListener(new OnSuccessL
 * mTextureView is a TextureView where you want to preview on. After `prepare(...)` succeeds, you will get a CameraController to get/set camera and flash state.
 
 ## Set listener
-You can use [addEventListener(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#addEventListener-io.straas.android.sdk.streaming.interfaces.EventListener-) to add listener about error.
+You can use [addEventListener(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/StreamManager.html#addEventListener-io.straas.android.sdk.streaming.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/interfaces/EventListener.html#onError-java.lang.Exception-java.lang.String-) and [stream statistics update](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/streaming/interfaces/EventListener.html#onStreamStatsReportUpdate-io.straas.android.sdk.streaming.StreamStatsReport-), see [EventListener implementation](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/Streaming/src/main/java/io/straas/android/sdk/streaming/demo/camera/MainActivity.java#L321) for more details.
 
 ## Start streaming
 After [prepare](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Stream#prepare) succeeds, you will be able to start streaming by the two steps below
