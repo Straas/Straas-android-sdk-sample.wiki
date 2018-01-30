@@ -110,7 +110,7 @@ chatroomManager.removeMessage(message).addOnCompleteListener(new OnCompleteListe
 ```
 
 ## Listen events
-Create a [EventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/interfaces/EventListener.html) and use it in [addEventListener(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#addEventListener-io.straas.android.sdk.messaging.interfaces.EventListener-) to listen events. For example, when onNewMessage(...) callback is invoked, you would get the real-time messages.
+Create a [EventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/interfaces/EventListener.html) and use it in [addEventListener(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#addEventListener-io.straas.android.sdk.messaging.interfaces.EventListener-) to listen events. For example, when [onMessageAdded(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/interfaces/EventListener.html#onMessageAdded-io.straas.android.sdk.messaging.Message-) callback is invoked, you would get the real-time messages.
 
 ## Disconnect
 * If you want to leave the chatroom, remember to call disconnect(...) method to notify server your leaving. You could get the result in [Listen events](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging#listen-events).
