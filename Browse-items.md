@@ -2,6 +2,26 @@ After [[connect|https://github.com/StraaS/android-sdk-sample/wiki/Core#connect-t
 
 For the browsing basic you could read [this article][medium] by Ian Lake.
 
+## Filter
+
+There are many filters you could use to get the customized list you want. Just put the key value pair to the options of [subscribe(...)](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.html#subscribe(java.lang.String%2C%20android.os.Bundle%2C%20android.support.v4.media.MediaBrowserCompat.SubscriptionCallback)) like example below.
+```java
+Bundle bundle = new Bundle();
+bundle.putString(StraasMediaCore.SUBSCRIBE_CHILDREN_OPTIONS_CATEGORY_IDS, "17,18");
+mStraasMediaCore.getMediaBrowser().subscribe(PARENT_ID_LIVES, bundle,
+    new MediaBrowserCompat.SubscriptionCallback() {
+        @Override
+        public void onChildrenLoaded(@NonNull String parentId, @NonNull List<MediaItem> children, Bundle options) {
+            mStraasMediaCore.getMediaBrowser().unsubscribe(PARENT_ID_LIVES);
+            for (MediaItem mediaItem : children) {
+                Log.d(TAG, "ID: " + mediaItem.getMediaId() +
+                        ", title:" + mediaItem.getDescription().getTitle());
+            }
+        }
+    });
+```
+
+
 ## Pagination 
 
 StraaS management system support [pagination mechanism](https://developer.github.com/guides/traversing-with-pagination/). It means that you could navigate through the pages continuously without counting the current page number and total page number. Easy infinitely scrolling!
