@@ -2,9 +2,10 @@ After [[connect|https://github.com/StraaS/android-sdk-sample/wiki/Core#connect-t
 
 For the browsing basic you could read [this article][medium] by Ian Lake.
 
-## Filter
+## Options
 
-There are many filters you could use to get the customized list you want. Just put the key value pair to the options of [subscribe(...)](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.html#subscribe(java.lang.String%2C%20android.os.Bundle%2C%20android.support.v4.media.MediaBrowserCompat.SubscriptionCallback)) like example below.
+There are many options you could use to get the customized list. Just put the key value pair to the options of [subscribe(...)](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.html#subscribe(java.lang.String%2C%20android.os.Bundle%2C%20android.support.v4.media.MediaBrowserCompat.SubscriptionCallback)).  
+The following code is the example to get the list of live events belonging to category id **17** and **18**.(coming soon)
 ```java
 Bundle bundle = new Bundle();
 bundle.putString(StraasMediaCore.SUBSCRIBE_CHILDREN_OPTIONS_CATEGORY_IDS, "17,18");
@@ -18,7 +19,7 @@ mStraasMediaCore.getMediaBrowser().subscribe(PARENT_ID_LIVES, bundle,
                         ", title:" + mediaItem.getDescription().getTitle());
             }
         }
-    });
+});
 ```
 
 
