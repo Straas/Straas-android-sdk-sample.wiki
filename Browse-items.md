@@ -5,6 +5,10 @@ For the browsing basic you could read [this article][medium] by Ian Lake.
 ## Options
 
 There are many options you could use to get the customized list. Just put the key value pair to the options of [subscribe(...)](https://developer.android.com/reference/android/support/v4/media/MediaBrowserCompat.html#subscribe(java.lang.String%2C%20android.os.Bundle%2C%20android.support.v4.media.MediaBrowserCompat.SubscriptionCallback)).  
+These are the available options.
+* [SUBSCRIBE_CHILDREN_OPTIONS_OWNER_MEMBER_ID](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#SUBSCRIBE_CHILDREN_OPTIONS_OWNER_MEMBER_ID)
+* [SUBSCRIBE_CHILDREN_OPTIONS_SORT](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#SUBSCRIBE_CHILDREN_OPTIONS_SORT)
+
 The following code is the example to get the list of live events belonging to category id **17** and **18**.(coming soon)
 ```java
 Bundle bundle = new Bundle();
