@@ -11,7 +11,7 @@
    * [[Interact with video]]
    * [[Ad integration]]
    * [[Browse items]]
-     * [[Filter|Browse-items#filter]]
+     * [[Options|Browse-items#options]]
      * [[Pagination|Browse-items#pagination]]
      * [[Playlist|Browse-items#interact-with-mediaitem]]
    * [[Player UI]]
