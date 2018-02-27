@@ -24,5 +24,8 @@
  * [[Messaging]]
  * [[Messaging UI]]
 
+## Streaming
+ * [[Streaming]]
+ * [[Screencast Streaming]]
 ## API document
  * [Java document](https://straas.github.io/StraaS-android-sdk-sample/)
