@@ -1,5 +1,6 @@
 # Overview
-StraaS CirCall SDK provides a easy way to establish a Real-Time CirCall to StraaS!
+StraaS CirCall SDK provides a easy way to establish a video conferencing to StraaS!
+
 
 # Getting Started
 This shows you how to start a CirCall step by step.
@@ -16,21 +17,21 @@ compile 'io.straas.android.sdk:straas-CirCall:X.X.X'
 
 ## Permission
 
-Before using StreamManager, you have to get permission of [camera](https://developer.android.com/reference/android/Manifest.permission.html#CAMERA) and [microphone](https://developer.android.com/reference/android/Manifest.permission.html#RECORD_AUDIO) for StreamManager.
+Before using CircallManager, you have to get permission of [camera](https://developer.android.com/reference/android/Manifest.permission.html#CAMERA) and [microphone](https://developer.android.com/reference/android/Manifest.permission.html#RECORD_AUDIO) for CircallManager.
 
 ## Credential
 Fulfill [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable StraaS CirCall SDK.
 
 ## Validate
 
-* To get a StreamManager, you should call [StreamManager.initialize(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamManager.html#initialize-io.straas.android.sdk.base.identity.Identity-). This method will check if developer has passed [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential). You will get a StreamManager if validation succeeds.
-* You have to put the [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) in. Then, any methods you call from the StreamManager you get will be done by this [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity). 
+* To get a CircallManager, you should call [CircallManager.initialize(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#initialize-io.straas.android.sdk.base.identity.Identity-). This method will check if developer has passed [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential). You will get a CircallManager if validation succeeds.
+* You have to put the [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) in. Then, any methods you call from the CircallManager you get will be done by this [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity). 
 
 ```java
-StreamManager.initialize(MemberIdentity.ME).addOnSuccessListener(new OnSuccessListener<StreamManager>() {
+CircallManager.initialize(MemberIdentity.ME).addOnSuccessListener(new OnSuccessListener<CircallManager>() {
     @Override
-    public void onSuccess(StreamManager streamManager) {
-        //Keep your StreamManager
+    public void onSuccess(CircallManager CircallManager) {
+        //Keep your CircallManager
     }
 }).addOnFailureListener(new OnFailureListener() {
     @Override
@@ -42,13 +43,13 @@ StreamManager.initialize(MemberIdentity.ME).addOnSuccessListener(new OnSuccessLi
 
 ## Prepare
 
-* After getting a [StreamManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamManager.html), you can use [prepare(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamManager.html#prepare-io.straas.android.sdk.CirCall.StreamConfig-android.view.TextureView-) to put configuration in StreamManager and initialize.
+* After getting a [CircallManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html), you can use [prepare(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#prepare-io.straas.android.sdk.CirCall.StreamConfig-android.view.TextureView-) to put configuration in CircallManager and initialize.
 
 ```java
 StreamConfig config = new StreamConfig()
                 .setCamera(StreamConfig.CAMERA_FRONT)
                 .setFitAllCamera(true);
-mStreamManager.prepare(config, mTextureView).addOnSuccessListener(new OnSuccessListener<CameraController>() {
+mCircallManager.prepare(config, mTextureView).addOnSuccessListener(new OnSuccessListener<CameraController>() {
     @Override
     public void onSuccess(CameraController cameraController) {
         //Keep your CameraController
@@ -63,11 +64,11 @@ mStreamManager.prepare(config, mTextureView).addOnSuccessListener(new OnSuccessL
 * mTextureView is a TextureView where you want to preview on. After `prepare(...)` succeeds, you will get a CameraController to get/set camera and flash state.
 
 ## Set listener
-You can use [addEventListener(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamManager.html#addEventListener-io.straas.android.sdk.CirCall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/interfaces/EventListener.html#onError-java.lang.Exception-java.lang.String-) and [stream statistics update](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/interfaces/EventListener.html#onStreamStatsReportUpdate-io.straas.android.sdk.CirCall.StreamStatsReport-), see [EventListener implementation](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CirCall/src/main/java/io/straas/android/sdk/CirCall/demo/camera/MainActivity.java#L321) for more details.
+You can use [addEventListener(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#addEventListener-io.straas.android.sdk.CirCall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/interfaces/EventListener.html#onError-java.lang.Exception-java.lang.String-) and [stream statistics update](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/interfaces/EventListener.html#onStreamStatsReportUpdate-io.straas.android.sdk.CirCall.StreamStatsReport-), see [EventListener implementation](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CirCall/src/main/java/io/straas/android/sdk/CirCall/demo/camera/MainActivity.java#L321) for more details.
 
 ## Start CirCall
 After [prepare](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Stream#prepare) succeeds, you will be able to start CirCall by the two steps below
-* Use [createLiveEvent](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamManager.html#createLiveEvent-io.straas.android.sdk.CirCall.LiveEventConfig-) to create a live event.
+* Use [createLiveEvent](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#createLiveEvent-io.straas.android.sdk.CirCall.LiveEventConfig-) to create a live event.
 
 ```java
 String title = "live event title";
@@ -76,7 +77,7 @@ LiveEventConfig config = new LiveEventConfig.Builder()
         .title(title)
         .synopsis(synopsis)
         .build();
-mStreamManager.createLiveEvent(config)
+mCircallManager.createLiveEvent(config)
         .addOnSuccessListener(new OnSuccessListener<String>() {
         @Override
         public void onSuccess(String liveId) {
@@ -84,11 +85,11 @@ mStreamManager.createLiveEvent(config)
         }})
 ```
 
-* Then use [startCirCall](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamManager.html#startCirCall-java.lang.String-) to start CirCall by live event id.
+* Then use [startCirCall](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#startCirCall-java.lang.String-) to start CirCall by live event id.
 ```
 //Live event id you got in last step
 String liveId;
-mStreamManager.startCirCall(liveId)
+mCircallManager.startCirCall(liveId)
         .addOnSuccessListener(new OnSuccessListener<String>() {
     @Override
     public void onSuccess(String liveId) {
@@ -105,14 +106,14 @@ After the operation succeeds, it means you are CirCall to StraaS as the identity
 
 ## Stop CirCall / destroy
 
-* To stop CirCall, you can call [stopCirCall()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamManager.html#stopCirCall--) to stop CirCall and continue to preview. After this, you could set the previous live event to ENDED by [cleanLiveEvent](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamManager.html#cleanLiveEvent-java.lang.String-) if you want.
+* To stop CirCall, you can call [stopCirCall()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#stopCirCall--) to stop CirCall and continue to preview. After this, you could set the previous live event to ENDED by [cleanLiveEvent](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#cleanLiveEvent-java.lang.String-) if you want.
 
 ```java
-mStreamManager.stopCirCall().addOnCompleteListener(new OnCompleteListener<Void>() {
+mCircallManager.stopCirCall().addOnCompleteListener(new OnCompleteListener<Void>() {
     @Override
     public void onComplete(@NonNull Task<Void> task) {
         if (task.isSuccessful()) {
-            mStreamManager.cleanLiveEvent(mLiveId).addOnSuccessListener(new OnSuccessListener<Void>() {
+            mCircallManager.cleanLiveEvent(mLiveId).addOnSuccessListener(new OnSuccessListener<Void>() {
                 @Override
                 public void onSuccess(Void aVoid) {
                     mLiveId = null;
@@ -124,10 +125,10 @@ mStreamManager.stopCirCall().addOnCompleteListener(new OnCompleteListener<Void>(
     }
 });
 ```
-* To destroy StreamManager, you can call [destroy()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamManager.html#destroy--) to stop CirCall and previewing. 
+* To destroy CircallManager, you can call [destroy()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#destroy--) to stop CirCall and previewing. 
 
 ```java
-mStreamManager.destroy().addOnCompleteListener(new OnCompleteListener<Void>() {
+mCircallManager.destroy().addOnCompleteListener(new OnCompleteListener<Void>() {
     @Override
     public void onComplete(@NonNull Task<Void> task) {
         //Handle result
@@ -144,12 +145,12 @@ We will introduce how to set a filter below.
 
 * You can implement [BaseImageFilter](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/BaseImageFilter.html) and override methods in it to create a filter you want. Here is an [example](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CirCall/src/main/java/io/straas/android/sdk/CirCall/demo/filter/GrayImageFilter.java).
 
-* Use [CirCallManager.setFilter(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamManager.html#setFilter-io.straas.android.sdk.CirCall.BaseImageFilter-) and put the BaseImageFilter in.
+* Use [CirCallManager.setFilter(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#setFilter-io.straas.android.sdk.CirCall.BaseImageFilter-) and put the BaseImageFilter in.
 
 ## Get StreamStatsReport
 
-* To get [StreamStatsReport](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamStatsReport.html), you can call [getStreamStatsReport()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamManager.html#getStreamStatsReport--) to retrieve the current *stream statistics* such as **bitrate and fps** from StreamStatsReport. You could use [Handler](https://developer.android.com/reference/android/os/Handler.html) to update CirCall statistics periodically if you want.
-* Alternatively, you could use [addEventListener()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamManager.html#addEventListener-io.straas.android.sdk.CirCall.interfaces.EventListener-) to subscribe _onStreamStatsReportUpdate_ event and listen to the update of stream statistics report automatically, see [Set listener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/CirCall#set-listener) for more details.
+* To get [StreamStatsReport](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamStatsReport.html), you can call [getStreamStatsReport()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#getStreamStatsReport--) to retrieve the current *stream statistics* such as **bitrate and fps** from StreamStatsReport. You could use [Handler](https://developer.android.com/reference/android/os/Handler.html) to update CirCall statistics periodically if you want.
+* Alternatively, you could use [addEventListener()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#addEventListener-io.straas.android.sdk.CirCall.interfaces.EventListener-) to subscribe _onStreamStatsReportUpdate_ event and listen to the update of stream statistics report automatically, see [Set listener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/CirCall#set-listener) for more details.
 
 ```java
 private static final int EVENT_UPDATE_CirCall_STATS = 101;
@@ -158,11 +159,11 @@ private final Handler mMainThreadHandler = new Handler(Looper.getMainLooper()) {
     public void handleMessage(Message msg) {
         switch(msg.what) {
             case EVENT_UPDATE_CirCall_STATS:
-                StreamStatsReport stats = mStreamManager.getStreamStatsReport();
+                StreamStatsReport stats = mCircallManager.getStreamStatsReport();
                 Log.d(TAG, "EVENT_UPDATE_CirCall_STATS bitrate: " + stats.getBitrate());
                 Log.d(TAG, "EVENT_UPDATE_CirCall_STATS fps: " + stats.getFps());
 
-                if (mStreamManager.getStreamState() != StreamManager.STATE_IDLE) {
+                if (mCircallManager.getStreamState() != CircallManager.STATE_IDLE) {
                     mMainThreadHandler.removeMessages(EVENT_UPDATE_CirCall_STATS);
                     mMainThreadHandler.sendEmptyMessageDelayed(EVENT_UPDATE_CirCall_STATS, 1000);
                 }
@@ -172,4 +173,4 @@ private final Handler mMainThreadHandler = new Handler(Looper.getMainLooper()) {
 };
 ```
 
-You can see [API document](https://straas.github.io/StraaS-android-sdk-sample/) for more details.
+You can see [API document](https://straas.github.io/StraaS-android-sdk-sample/) for more details.￿
