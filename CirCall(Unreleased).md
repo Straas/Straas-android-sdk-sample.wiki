@@ -70,20 +70,7 @@ You can use [addEventListener(...)](https://straas.github.io/StraaS-android-sdk-
 After [prepare](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Stream#prepare) succeeds, you will be able to start CirCall by the two steps below
 * Use [createLiveEvent](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#createLiveEvent-io.straas.android.sdk.CirCall.LiveEventConfig-) to create a live event.
 
-```java
-String title = "live event title";
-String synopsis = "live event synopsis";
-LiveEventConfig config = new LiveEventConfig.Builder()
-        .title(title)
-        .synopsis(synopsis)
-        .build();
-mCircallManager.createLiveEvent(config)
-        .addOnSuccessListener(new OnSuccessListener<String>() {
-        @Override
-        public void onSuccess(String liveId) {
-            // Keep live event id
-        }})
-```
+
 
 * Then use [startCirCall](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#startCirCall-java.lang.String-) to start CirCall by live event id.
 ```
@@ -136,41 +123,9 @@ mCircallManager.destroy().addOnCompleteListener(new OnCompleteListener<Void>() {
 });
 ```
 
-## Filter
 
-StraaS CirCall SDK provides a method for setting filter for video CirCall.  
-We will introduce how to set a filter below. 
 
-* Before starting, you should study [OpenGLES](https://www.khronos.org/opengles/) first.
 
-* You can implement [BaseImageFilter](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/BaseImageFilter.html) and override methods in it to create a filter you want. Here is an [example](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CirCall/src/main/java/io/straas/android/sdk/CirCall/demo/filter/GrayImageFilter.java).
-
-* Use [CirCallManager.setFilter(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#setFilter-io.straas.android.sdk.CirCall.BaseImageFilter-) and put the BaseImageFilter in.
-
-## Get StreamStatsReport
-
-* To get [StreamStatsReport](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/StreamStatsReport.html), you can call [getStreamStatsReport()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#getStreamStatsReport--) to retrieve the current *stream statistics* such as **bitrate and fps** from StreamStatsReport. You could use [Handler](https://developer.android.com/reference/android/os/Handler.html) to update CirCall statistics periodically if you want.
-* Alternatively, you could use [addEventListener()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#addEventListener-io.straas.android.sdk.CirCall.interfaces.EventListener-) to subscribe _onStreamStatsReportUpdate_ event and listen to the update of stream statistics report automatically, see [Set listener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/CirCall#set-listener) for more details.
-
-```java
-private static final int EVENT_UPDATE_CirCall_STATS = 101;
-
-private final Handler mMainThreadHandler = new Handler(Looper.getMainLooper()) {
-    public void handleMessage(Message msg) {
-        switch(msg.what) {
-            case EVENT_UPDATE_CirCall_STATS:
-                StreamStatsReport stats = mCircallManager.getStreamStatsReport();
-                Log.d(TAG, "EVENT_UPDATE_CirCall_STATS bitrate: " + stats.getBitrate());
-                Log.d(TAG, "EVENT_UPDATE_CirCall_STATS fps: " + stats.getFps());
-
-                if (mCircallManager.getStreamState() != CircallManager.STATE_IDLE) {
-                    mMainThreadHandler.removeMessages(EVENT_UPDATE_CirCall_STATS);
-                    mMainThreadHandler.sendEmptyMessageDelayed(EVENT_UPDATE_CirCall_STATS, 1000);
-                }
-                break;
-        }
-    }
-};
 ```
 
 You can see [API document](https://straas.github.io/StraaS-android-sdk-sample/) for more details.￿
