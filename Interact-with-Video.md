@@ -89,7 +89,7 @@ controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_STOP_
 ```
 
 ### Live DVR
-DVR feature allows you to pause, rewind, and play from any point in the live event. Once you resume playing, the event will start from where you hit pause, so you won't miss a thing, 
+DVR feature allows you to pause, rewind, and play from any point in the `live streaming event`. Once you resume playing, the event will start from where you hit pause, so you won't miss a thing, 
 * How does it work?
   * Seeking: Miss something? Seek back and forth in the event by dragging the scrubber backwards and forwards. You'll see the timestamp change as you move the scrubber around, so you'll know where you are.
   * Live: Ready to get back to the real-time coverage of the event? Just click the Live button, and we'll take you there.
