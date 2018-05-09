@@ -113,7 +113,7 @@ private void switchMode(boolean isLive, boolean isLiveSeekable) {
     }
 ```
 
-For `seeking event`, player will seek back and forth for the live event and also user can click the live icon button to trigger `live event` by sending the custom command [COMMAND_PLAY_AT_LIVE_EDGE](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_PLAY_AT_LIVE_EDGE) to seek the current playback position back to the real-time coverage of live (live edge) and play automatically. Example from `MediaControllerCompatHelper`: 
+For `seeking event`, player will seek back and forth for the live event and also user can click the live icon button to trigger `live event` by sending the custom command [COMMAND_PLAY_AT_LIVE_EDGE](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_PLAY_AT_LIVE_EDGE) to seek the current playback position back to the real-time coverage of live (live edge) and play automatically. Example from `MediaControllerCompatHelper` and `StraasPlayerView`: 
 ```
 public static void playAtLiveEdge(@NonNull MediaControllerCompat controller) {
     controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_PLAY_AT_LIVE_EDGE, null);
