@@ -89,6 +89,25 @@ controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_STOP_
 ```
 
 ### Live DVR
+DVR feature allows you to pause, rewind, and play from any point in the live event. Once you resume playing, the event will start from where you hit pause, so you won't miss a thing, 
+
+Pause: Click the pause button when you need to take a break.
+			Play: Once you're ready to begin watching again, click the play button and the event will begin streaming again from where you left off.
+			Seeking: Miss something? Seek back and forth in the event by dragging the scrubber backwards and forwards. You'll see the timestamp change as you move the scrubber around, so you'll know where you are.
+			Live: Ready to get back to the real-time coverage of the event? Just click the Live button, and we'll take you there.
+* How does it work?
+  * DVR playback will only
+  * 
+ 
+
+			Pause: Click the pause button when you need to take a break.
+			Play: Once you're ready to begin watching again, click the play button and the event will begin streaming again from where you left off.
+			Seeking: Miss something? Seek back and forth in the event by dragging the scrubber backwards and forwards. You'll see the timestamp change as you move the scrubber around, so you'll know where you are.
+			Live: Ready to get back to the real-time coverage of the event? Just click the Live button, and we'll take you there.
+			
+ 
+
+
 If you want your player to support DVR feature on live streaming, please check [LIVE_DVR_ENABLED](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_DVR_ENABLED) first and enable your seek bar and live icon UI only if this field is true, here is an example from `StraasPlayerView`:
 
 Watching so intently that you forgot the hot dogs have been boiling for 20 minutes? Then this feature is for you! YouTube's DVR feature allows you to pause, rewind, and play from any point in the event. Once you resume playing, the event will start from where you hit pause, so you won't miss a thing.
@@ -125,3 +144,6 @@ If you want to disable this feature, you could use [COMMAND_STOP_FOREGROUND](htt
 MediaControllerCompat controller = MediaControllerCompat.getMediaController(this);
 controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_STOP_FOREGROUND, null);
 ```
+
+* Important things to note:
+  * DVR playback will only be available for a limited amount of time after the live event ends. Currently, the recording will remain available for `10 minutes`.
