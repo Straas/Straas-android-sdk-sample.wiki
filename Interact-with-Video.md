@@ -90,27 +90,12 @@ controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_STOP_
 
 ### Live DVR
 DVR feature allows you to pause, rewind, and play from any point in the live event. Once you resume playing, the event will start from where you hit pause, so you won't miss a thing, 
-
-Pause: Click the pause button when you need to take a break.
-			Play: Once you're ready to begin watching again, click the play button and the event will begin streaming again from where you left off.
-			Seeking: Miss something? Seek back and forth in the event by dragging the scrubber backwards and forwards. You'll see the timestamp change as you move the scrubber around, so you'll know where you are.
-			Live: Ready to get back to the real-time coverage of the event? Just click the Live button, and we'll take you there.
 * How does it work?
-  * DVR playback will only
-  * 
+  * Seeking: Miss something? Seek back and forth in the event by dragging the scrubber backwards and forwards. You'll see the timestamp change as you move the scrubber around, so you'll know where you are.
+  * Live: Ready to get back to the real-time coverage of the event? Just click the Live button, and we'll take you there.
  
+First, if you want your player to support DVR feature on live streaming, please check [LIVE_DVR_ENABLED](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_DVR_ENABLED) first and enable your seek bar and live icon UI only if this field is true, here is an example from `StraasPlayerView`:
 
-			Pause: Click the pause button when you need to take a break.
-			Play: Once you're ready to begin watching again, click the play button and the event will begin streaming again from where you left off.
-			Seeking: Miss something? Seek back and forth in the event by dragging the scrubber backwards and forwards. You'll see the timestamp change as you move the scrubber around, so you'll know where you are.
-			Live: Ready to get back to the real-time coverage of the event? Just click the Live button, and we'll take you there.
-			
- 
-
-
-If you want your player to support DVR feature on live streaming, please check [LIVE_DVR_ENABLED](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_DVR_ENABLED) first and enable your seek bar and live icon UI only if this field is true, here is an example from `StraasPlayerView`:
-
-Watching so intently that you forgot the hot dogs have been boiling for 20 minutes? Then this feature is for you! YouTube's DVR feature allows you to pause, rewind, and play from any point in the event. Once you resume playing, the event will start from where you hit pause, so you won't miss a thing.
 ```
 boolean isLiveSeekable = metadata.getBundle().getBoolean(VideoCustomMetadata.LIVE_DVR_ENABLED);
 switchMode(true, isLiveSeekable);
@@ -128,21 +113,12 @@ private void switchMode(boolean isLive, boolean isLiveSeekable) {
     }
 ```
 
-You could use custom command [COMMAND_PLAY_AT_LIVE_EDGE](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_PLAY_AT_LIVE_EDGE) to seek the current playback position to the real-time coverage of live (live edge) and play automatically when the user clicks the live icon.
+For `seeking event`, player will seek back and forth for the live event and also user can click the live icon button to trigger `live event` by sending the custom command [COMMAND_PLAY_AT_LIVE_EDGE](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_PLAY_AT_LIVE_EDGE) to seek the current playback position back to the real-time coverage of live (live edge) and play automatically when the user clicks the live icon.
 Example from `MediaControllerCompatHelper`: 
 ```
 public static void playAtLiveEdge(@NonNull MediaControllerCompat controller) {
     controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_PLAY_AT_LIVE_EDGE, null);
 }
-```
-
-
-You could use [NotificationOptions](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/notification/NotificationOptions.html) to adjust your [Notification](https://developer.android.com/reference/android/app/Notification.html).  
-After sending [COMMAND_FOREGROUND](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND), your [MediaBrowserServiceCompat](https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html) will run in foreground and shows a notification when playing.  
-If you want to disable this feature, you could use [COMMAND_STOP_FOREGROUND](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_STOP_FOREGROUND) like the following code:
-```
-MediaControllerCompat controller = MediaControllerCompat.getMediaController(this);
-controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_STOP_FOREGROUND, null);
 ```
 
 * Important things to note:
