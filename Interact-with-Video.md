@@ -89,14 +89,39 @@ controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_STOP_
 ```
 
 ### Live DVR
-If you want your [MediaBrowserServiceCompat](https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html) [run in foreground](https://developer.android.com/guide/components/services.html#Foreground), you can use custom command [COMMAND_FOREGROUND](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND) to achieve this.  
-Here is an example: 
+If you want your player to support DVR feature on live streaming, please check [LIVE_DVR_ENABLED](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_DVR_ENABLED) first and enable your seek bar and live icon UI only if this field is true, here is an example from `StraasPlayerView`:
+
 ```
-MediaControllerCompat controller = MediaControllerCompat.getMediaController(this);
-Bundle bundle = new Bundle();
-bundle.putParcelable(StraasMediaCore.KEY_NOTIFICATION_OPTIONS, new NotificationOptions.Builder().build());
-controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_FOREGROUND, bundle);
+boolean isLiveSeekable = metadata.getBundle().getBoolean(VideoCustomMetadata.LIVE_DVR_ENABLED);
+switchMode(true, isLiveSeekable);
+...
+
+private void switchMode(boolean isLive, boolean isLiveSeekable) {
+        ...
+        if (isLive) {
+            setContentSeekBarVisibility(mIsLiveSeekable ? VISIBLE : GONE);
+            setSummaryViewerVisibility(INVISIBLE);
+            setBottomLeftColumnToLiveIcon(true);
+        } else {
+            ...
+        }
+    }
 ```
+
+ /**
+     * Command to seek the current playback position to the real-time coverage of live (live edge)
+     * and play automatically.
+     * <p>
+     * This command won't work under the following conditions:
+     * <ul>
+     * <li> If the current playing media is not a live </li>
+     * <li> If {@link VideoCustomMetadata#LIVE_DVR_ENABLED} is false </li>
+     * <li> If {@link VideoCustomMetadata#CUSTOM_METADATA_IS_LIVE_LOW_LATENCY_FIRST} is true </li>
+     * </ul>
+     *
+     * @see TransportControls#sendCustomAction(String, Bundle)
+     */
+    public static final String COMMAND_PLAY_AT_LIVE_EDGE = "PLAY_AT_LIVE_EDGE";
 You could use [NotificationOptions](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/notification/NotificationOptions.html) to adjust your [Notification](https://developer.android.com/reference/android/app/Notification.html).  
 After sending [COMMAND_FOREGROUND](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND), your [MediaBrowserServiceCompat](https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html) will run in foreground and shows a notification when playing.  
 If you want to disable this feature, you could use [COMMAND_STOP_FOREGROUND](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_STOP_FOREGROUND) like the following code:
