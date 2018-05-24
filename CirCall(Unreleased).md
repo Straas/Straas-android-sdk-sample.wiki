@@ -92,7 +92,7 @@ if (mCircallManager != null && mCircallManager.getCircallState() == CircallManag
 
 After the operation succeeds, it means you are connected with StraaS CirCall room and publishing your local stream to everyone in the same room.
 
-## Stop CirCall / destroy
+## Stop / destroy CirCall
 
 * To stop CircallManager, you can call [disconnect()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#disconnect) to disconnect from CirCall room and continue to preview. 
 
