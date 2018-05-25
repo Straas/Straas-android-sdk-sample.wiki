@@ -113,6 +113,6 @@ mCircallManager.destroy().addOnCompleteListener(task -> {
 });
 ```
 
-
+## Multiple video conferencing
 
 You can see [API document](https://straas.github.io/StraaS-android-sdk-sample/) for more details.
