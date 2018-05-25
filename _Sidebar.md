@@ -26,7 +26,6 @@
 
 ## CirCall(Unreleased)
  * [[CirCall(Unreleased)]]
- * [[Multiple video conferencing(Unreleased)]]
 
 ## API document
  * [Java document](https://straas.github.io/StraaS-android-sdk-sample/)
