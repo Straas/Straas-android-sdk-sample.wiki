@@ -93,6 +93,19 @@ if (mCircallManager != null && mCircallManager.getCircallState() == CircallManag
 
 After the operation succeeds, it means you are connected with StraaS CirCall room and publishing your local stream to everyone in the same room.
 
+* Optionally use [subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#subscribe) to start subscribing your local stream to room and update UI(we use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples):
+
+```
+if (mCircallManager != null && mCircallManager.getCircallState() == CircallManager.STATE_CONNECTED) {
+    mCircallManager.publish(getPublishConfig()).addOnCompleteListener(task -> {
+        // update UI accordingly
+        mBinding.setState(STATE_CONNECTED);
+        mBinding.setShowActionButtons(true);
+    });
+}
+```
+
+
 ## Disconnect / destroy CirCall
 
 * To disconnect CircallManager, you can call [disconnect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#disconnect) to disconnect from CirCall room and still got  previewing.
