@@ -166,6 +166,8 @@ We provide three configs for different purposes:
 
 * As for the `onError` events you listening from addEventListener, you could visit [CircallException](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/CircallException.html) for more details.
 
+## Overall flow
+
 
 ## Multiple video conferencing(Unreleased)
 
