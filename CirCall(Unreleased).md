@@ -169,4 +169,9 @@ We provide three configs for different purposes:
 
 ## Multiple video conferencing(Unreleased)
 
+* The major difference between single and multiple video conferencing is that you have to handle multiple remote stream on different CircallPlayerView:
+  * onStreamSubscribed: Use map data structure to keep stream ID to CircallStream mapping, and use it to find the corresponding CircallStream from CircallPlayerView.
+  * onStreamRemoved: Remove the corresponding CircallStream from map and the associated CircallPlayerView.
+
+
 You can see [API document](https://straas.github.io/StraaS-android-sdk-sample/) for more details.
