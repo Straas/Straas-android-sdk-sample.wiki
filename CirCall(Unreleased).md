@@ -116,11 +116,16 @@ mCircallManager.destroy().addOnCompleteListener(task -> {
 
 ## CircallStream
 
+Local [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) can be obtained by CircallManager.prepare, while remote streams can be obtained by onStreamAdded or onStreamSubscribed for subscribe and setRenderer operation respectively. You should keep CircallStream from onStreamSubscribed for the following operation, such as getVideoFrame, etc.
+
+
 ## Configs
 
-* CircallConfig allows you to specify audio and video bitrate your publish streaming.
-* PlayConfig allows you to specify audio and video bitrate your publish streaming.
-* PublishConfig allows you to specify audio and video bitrate your publish streaming.
+We provide three configs for different purposes. 
+
+* [CircallConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallConfig.html) allows you to specify configs for preparing local streams , it determines including front/back camera and targeting camera video size, etc.
+* [PlayConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/PlayConfig.html) allows you to specify configs for rendering(playing) local or remote streams, it determines [how video stream scaled](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/PlayConfig.html#SCALING_MODE) on your renderer view, etc.
+* [PublishConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/PublishConfig.html) allows you to specify configs for publishing the local streams, it determines max video and audio bitrate, etc.
 
 
 ## Multiple video conferencing
