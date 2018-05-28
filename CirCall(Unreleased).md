@@ -24,7 +24,7 @@ Fulfill [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sam
 
 ## Initialize  CircallManager
 
-* CircallManager is the main class to use CirCall service. It can be used to connect to a room, publish and subscribe streams, start and stop recording for a specific stream with a specified CirCall token. To get a CircallManager, you should call [CircallManager.initialize(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize). You will get a CircallManager if task succeeds.
+* CircallManager is the main class to use CirCall service. It can be used to connect to a room, publish and subscribe streams, start and stop recording for a specific stream with a specified [CirCall token](https://github.com/StraaS/StraaS-circall/wiki/CirCall-Token). To get a CircallManager, you should call [CircallManager.initialize](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize). You will get a CircallManager if task succeeds.
 
 ```java
 CircallManager.initialize().addOnSuccessListener(task -> {
