@@ -114,15 +114,32 @@ class MyScreencastSession implements ScreencastSession {
         prepare();
     }
     @Override
+    public NotificationChannel getNotificationChannel() {
+        if (!Utils.isAndroidOreoOrAbove()) {
+            return null;
+        }
+
+        NotificationChannel channel = new NotificationChannel(
+                mContext.getString(R.string.screencast_notification_channel_id),
+                mContext.getString(R.string.screencast_notification_channel_name),
+                IMPORTANCE_LOW);
+        channel.setDescription(mContext.getString(R.string.screencast_notification_channel_description));
+        return channel;
+    }
+    @Override
     public Notification getNotification() {
         String title = mContext.getString(R.string.screencast_service_title);
         String subtitle = mContext.getString(R.string.screencast_service_subtitle);
-        return new Notification.Builder(mContext)
+
+        Notification.Builder builder = new Notification.Builder(mContext)
                 .setSmallIcon(R.drawable.straas_icon_white_24px)
                 .setContentTitle(title)
                 .setContentText(subtitle)
-                .setAutoCancel(true)
-                .build();
+                .setAutoCancel(true);
+        if (Utils.isAndroidOreoOrAbove()) {
+            builder.setChannelId(mContext.getString(R.string.screencast_notification_channel_id));
+        }
+        return builder.build();
     }
 }
 ```
