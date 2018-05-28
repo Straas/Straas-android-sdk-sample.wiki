@@ -120,10 +120,24 @@ Local [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/stra
 
 
 ```java
-mCircallManager.destroy().addOnCompleteListener(task -> {
-    // Handle result
-});
+@Override
+public void onStreamAdded(CircallStream stream) {
+    Log.d(TAG, "onStreamAdded: " + stream);
+    if (mCircallManager != null && stream != null) {
+        mCircallManager.subscribe(stream);
+    }
+}
+
+@Override
+public void onStreamSubscribed(CircallStream stream) {
+    Log.d(TAG, "onStreamSubscribed setRenderer to fullscreenVideoView: ");
+    mBinding.fullscreenVideoView.setVisibility(View.VISIBLE);
+    stream.setRenderer(mBinding.fullscreenVideoView, CircallPlayConfig.ASPECT_FILL);
+    mRemoteCircallStream = stream;
+}
 ```
+
+
 ## Configs
 
 We provide three configs for different purposes. 
