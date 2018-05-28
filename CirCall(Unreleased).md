@@ -117,16 +117,14 @@ mCircallManager.destroy().addOnCompleteListener(task -> {
 
 ## Events
 
-* The following list shows what events you could care about.
-Common events
-Register event handlers to control your remote streams logics.
- - stream-subscribed for subscribed remote streams
- - stream-removed for remote streams unpublished from the room
- - stream-failed for streams which are in failed state
- - onError connect() specific
-stream-added for remote streams published to the room, you can ref 
-[EventListener docs](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/EventListener.html) for more details.
-* As for the `onError` events you listening from addEventListener, you could visit [CircallException](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/CircallException.html) for more details.
+* The following list shows what events you'll receive during ongoing video calling, you could register event handlers from [Set listener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Streaming#set-listener) section:
+
+ * stream-added: for remote stream published to the room recently, you could use the passed CircallStream to subscribe that new remote stream
+ * stream-subscribed: for subscribed remote stream, you could use the CircallStream to setRenderer to your customized view
+ * stream-removed: for remote stream unpublished from the room, you should remove or hide that corresponding view 
+ * onError: * could be one of NetworkException, PublishStreamException or SubscribeStreamException you could visit [CircallException](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/CircallException.html) for more details.
+
+you can ref [EventListener docs](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/EventListener.html) for more details.
 
 
 ## CircallStream
