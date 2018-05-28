@@ -60,7 +60,7 @@ mCircallManager.prepare(config, playerView, playConfig).addOnSuccessListener(tas
 
 
 ## Set listener
-You can use [addEventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#addEventListener-io.straas.android.sdk.circall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) and room events, see [EventListener implementation](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/circall/src/main/java/io/straas/android/sdk/circall/SingleVideoCallActivity.java#L321) for more details.
+You can use [addEventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#addEventListener-io.straas.android.sdk.circall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) and room events, see the [Events](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Circall#Events) section for more details.
 
 
 ## Start CirCall
@@ -113,6 +113,19 @@ mCircallManager.destroy().addOnCompleteListener(task -> {
     // Handle result
 });
 ```
+
+## Events
+
+Register event handlers to control your remote streams logics. The following list shows what events you could care about.
+
+Common events
+stream-subscribed for subscribed remote streams
+stream-removed for remote streams unpublished from the room
+stream-failed for streams which are in failed state
+connect() specific
+stream-added for remote streams published to the room, you can ref 
+[EventListener docs](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/EventListener.html) for more details.
+
 
 ## CircallStream
 
