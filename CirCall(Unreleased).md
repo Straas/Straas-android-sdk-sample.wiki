@@ -173,6 +173,15 @@ We provide three configs for different purposes:
 
 ## Overall flow
 
+The figure below shows the overall CirCall sample app usage flow: ![CirCall SDK flow](https://github.com/jasonchuang/pngs/blob/master/circall_sdk_flow.png)
+
+1. CircallManager#initialize
+1. CircallManager#prepare
+1. CircallManager#connect
+1. CircallStream#publish
+1. CircallStream#subscribe & CircallStream#setRenderer
+
+
 
 ## Multiple video conferencing(Unreleased)
 
