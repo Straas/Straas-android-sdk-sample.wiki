@@ -114,17 +114,19 @@ mCircallManager.destroy().addOnCompleteListener(task -> {
 });
 ```
 
+
 ## Events
 
-Register event handlers to control your remote streams logics. The following list shows what events you could care about.
-
+* The following list shows what events you could care about.
 Common events
-stream-subscribed for subscribed remote streams
-stream-removed for remote streams unpublished from the room
-stream-failed for streams which are in failed state
-connect() specific
+Register event handlers to control your remote streams logics.
+ - stream-subscribed for subscribed remote streams
+ - stream-removed for remote streams unpublished from the room
+ - stream-failed for streams which are in failed state
+ - onError connect() specific
 stream-added for remote streams published to the room, you can ref 
 [EventListener docs](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/EventListener.html) for more details.
+* As for the `onError` events you listening from addEventListener, you could visit [CircallException](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/CircallException.html) for more details.
 
 
 ## CircallStream
@@ -154,7 +156,7 @@ public void onStreamSubscribed(CircallStream stream) {
 
 ## Configs
 
-We provide three configs for different purposes. 
+We provide three configs for different purposes:
 
 * [CircallConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallConfig.html) allows you to specify configs for preparing local streams , it determines including front/back camera and targeting camera video size, etc.
 * [PlayConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/PlayConfig.html) allows you to specify configs for rendering(playing) local or remote streams, it determines [how video stream scaled](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/PlayConfig.html#SCALING_MODE) on your renderer view, etc.
