@@ -9,7 +9,7 @@ You could read [javadoc](https://straas.github.io/StraaS-android-sdk-sample/) fo
 ## Include
 Add dependency on jCenter using Gradle.
 
-X.X.X is your preferred version. For the version information, see 
+X.X.X is your preferred version, CirCall Android SDK starting from StraaS android SDK version 0.10.0 and only support for Android Lollipop 5.0 devices above. For the version information, see 
 [CHANGELOG](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md)
 ```
 compile 'io.straas.android.sdk:straas-circall:X.X.X'
