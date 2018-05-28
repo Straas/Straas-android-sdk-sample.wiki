@@ -60,7 +60,7 @@ mCircallManager.prepare(config, playerView, playConfig).addOnSuccessListener(tas
 
 
 ## Set listener
-You can use [addEventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#addEventListener-io.straas.android.sdk.circall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) and room events, see [EventListener implementation](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/circall/src/main/java/io/straas/android/sdk/circall/demo/SingleVideoCallActivity.java#L321) for more details.
+You can use [addEventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#addEventListener-io.straas.android.sdk.circall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) and room events, see [EventListener implementation](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/circall/src/main/java/io/straas/android/sdk/circall/SingleVideoCallActivity.java#L321) for more details.
 
 
 ## Start CirCall
@@ -106,7 +106,7 @@ mCircallManager.disconnect().addOnCompleteListener(task -> {
     }
 });
 ```
-* To destroy CircallManager, you can call [destroy](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#destroy) to stop CirCall and previewing. 
+* To destroy CircallManager, you can call [destroy](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#destroy) to stop CirCall and previewing. 
 
 ```java
 mCircallManager.destroy().addOnCompleteListener(task -> {
@@ -115,6 +115,13 @@ mCircallManager.destroy().addOnCompleteListener(task -> {
 ```
 
 ## CircallStream
+
+## Configs
+
+* CircallConfig allows you to specify audio and video bitrate your publish streaming.
+* PlayConfig allows you to specify audio and video bitrate your publish streaming.
+* PublishConfig allows you to specify audio and video bitrate your publish streaming.
+
 
 ## Multiple video conferencing
 
