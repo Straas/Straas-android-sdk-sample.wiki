@@ -116,8 +116,9 @@ mCircallManager.destroy().addOnCompleteListener(task -> {
 
 ## CircallStream
 
-Local [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) can be obtained by CircallManager.prepare, while remote streams can be obtained by onStreamAdded or onStreamSubscribed for subscribe and setRenderer operation respectively. You should keep CircallStream from onStreamSubscribed for the following operation, such as getVideoFrame, etc.
+* Local [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) can be obtained by CircallManager.prepare, while remote streams can be obtained by onStreamAdded or onStreamSubscribed for subscribe and setRenderer operation respectively. You should keep CircallStream from onStreamSubscribed for the following operation, such as getVideoFrame, etc.
 
+* CircallStream related callbacks from EventListener during ongoing video calling: onStreamAdded, onStreamSubscribed and onStreamRemoved, see [doc](https://straas.github.io/StraaS-android-sdk-sample/) for more detail
 
 ```java
 @Override
@@ -145,6 +146,12 @@ We provide three configs for different purposes.
 * [CircallConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallConfig.html) allows you to specify configs for preparing local streams , it determines including front/back camera and targeting camera video size, etc.
 * [PlayConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/PlayConfig.html) allows you to specify configs for rendering(playing) local or remote streams, it determines [how video stream scaled](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/PlayConfig.html#SCALING_MODE) on your renderer view, etc.
 * [PublishConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/PublishConfig.html) allows you to specify configs for publishing the local streams, it determines max video and audio bitrate, etc.
+
+## Error Codes
+
+* All async operations of StraaS Android CirCall SDK will return [google gms task](https://developers.google.com/android/reference/com/google/android/gms/tasks/Task). When an error occurs, task  will be returned with [Exception](https://developers.google.com/android/reference/com/google/android/gms/tasks/Task.html#getException()). Please check [exception](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/package-summary.html) to do error handling.
+
+* As for the `onError` events you listening from addEventListener, you could visit [CircallException]((https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/CircallException.html) for more details.
 
 
 ## Multiple video conferencing
