@@ -95,13 +95,22 @@ After the operation succeeds, it means you are connected with StraaS CirCall roo
 
 * Optionally use [subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#subscribe) to start subscribing your local stream to room and update UI(we use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples):
 
-```
-if (mCircallManager != null && mCircallManager.getCircallState() == CircallManager.STATE_CONNECTED) {
-    mCircallManager.publish(getPublishConfig()).addOnCompleteListener(task -> {
-        // update UI accordingly
-        mBinding.setState(STATE_CONNECTED);
-        mBinding.setShowActionButtons(true);
-    });
+
+```java
+@Override
+public void onStreamAdded(CircallStream stream) {
+    Log.d(TAG, "onStreamAdded: " + stream);
+    if (mCircallManager != null && stream != null) {
+        mCircallManager.subscribe(stream);
+    }
+}
+
+@Override
+public void onStreamSubscribed(CircallStream stream) {
+    Log.d(TAG, "onStreamSubscribed setRenderer to fullscreenVideoView: ");
+    mBinding.fullscreenVideoView.setVisibility(View.VISIBLE);
+    stream.setRenderer(mBinding.fullscreenVideoView, CircallPlayConfig.ASPECT_FILL);
+    mRemoteCircallStream = stream;
 }
 ```
 
@@ -146,23 +155,6 @@ you can ref [EventListener docs](https://straas.github.io/StraaS-android-sdk-sam
 
 * CircallStream related callbacks from EventListener during ongoing video calling: onStreamAdded, onStreamSubscribed and onStreamRemoved, see [doc](https://straas.github.io/StraaS-android-sdk-sample/) for more detail
 
-```java
-@Override
-public void onStreamAdded(CircallStream stream) {
-    Log.d(TAG, "onStreamAdded: " + stream);
-    if (mCircallManager != null && stream != null) {
-        mCircallManager.subscribe(stream);
-    }
-}
-
-@Override
-public void onStreamSubscribed(CircallStream stream) {
-    Log.d(TAG, "onStreamSubscribed setRenderer to fullscreenVideoView: ");
-    mBinding.fullscreenVideoView.setVisibility(View.VISIBLE);
-    stream.setRenderer(mBinding.fullscreenVideoView, CircallPlayConfig.ASPECT_FILL);
-    mRemoteCircallStream = stream;
-}
-```
 
 
 ## Configs
