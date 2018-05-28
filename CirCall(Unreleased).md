@@ -119,6 +119,11 @@ mCircallManager.destroy().addOnCompleteListener(task -> {
 Local [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) can be obtained by CircallManager.prepare, while remote streams can be obtained by onStreamAdded or onStreamSubscribed for subscribe and setRenderer operation respectively. You should keep CircallStream from onStreamSubscribed for the following operation, such as getVideoFrame, etc.
 
 
+```java
+mCircallManager.destroy().addOnCompleteListener(task -> {
+    // Handle result
+});
+```
 ## Configs
 
 We provide three configs for different purposes. 
