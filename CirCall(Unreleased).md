@@ -89,13 +89,13 @@ if (mCircallManager != null && mCircallManager.getCircallState() == CircallManag
 }
 ```
 
-* circallConfig allows you to specify configuration for your local media.
+* publishConfig allows you to specify audio and video bitrate your publish streaming.
 
 After the operation succeeds, it means you are connected with StraaS CirCall room and publishing your local stream to everyone in the same room.
 
-## Stop / destroy CirCall
+## Disconnect / destroy CirCall
 
-* To stop CircallManager, you can call [disconnect()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#disconnect) to disconnect from CirCall room and continue to preview. 
+* To disconnect CircallManager, you can call [disconnect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#disconnect) to disconnect from CirCall room and still got  previewing.
 
 ```java
 mCircallManager.disconnect().addOnCompleteListener(task -> {
@@ -106,7 +106,7 @@ mCircallManager.disconnect().addOnCompleteListener(task -> {
     }
 });
 ```
-* To destroy CircallManager, you can call [destroy()](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#destroy) to stop CirCall and previewing. 
+* To destroy CircallManager, you can call [destroy](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#destroy) to stop CirCall and previewing. 
 
 ```java
 mCircallManager.destroy().addOnCompleteListener(task -> {
