@@ -175,11 +175,11 @@ We provide three configs for different purposes:
 
 The figure below shows the overall CirCall sample app usage flow: ![CirCall SDK flow](https://github.com/jasonchuang/pngs/blob/master/circall_sdk_flow.png)
 
-1. [CircallManager.initialize](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize)
-1. [CircallManager.prepare](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepare)
-1. [CircallManager.connect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#connect)
-1. [CircallManager.publish](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publish)
-1. [CircallManager.subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe) & [CircallManager.setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#setRenderer)
+1. [CircallManager.initialize](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize): call this to get a CircallManager instance.
+1. [CircallManager.prepare](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepare): prepare you local media if you have permission granted.
+1. [CircallManager.connect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#connect): connect to CirCall room.
+1. [CircallManager.publish](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publish): publish your local media streaming to CirCall room.
+1. [CircallManager.subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe) & [CircallManager.setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#setRenderer): subscribe and setRenderer upon onStreamAdded and onStreamSubscribed respectively to view remote subscribed stream.
 
 
 You can see [API document](https://straas.github.io/StraaS-android-sdk-sample/) for more details.
