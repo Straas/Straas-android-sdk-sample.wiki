@@ -161,8 +161,8 @@ you can ref [EventListener docs](https://straas.github.io/StraaS-android-sdk-sam
 We provide three configs for different purposes:
 
 * [CircallConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallConfig.html) allows you to specify configs for preparing local streams , it determines including front/back camera and targeting camera video size, etc.
-* [PlayConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/PlayConfig.html) allows you to specify configs for rendering(playing) local or remote streams, it determines [how video stream scaled](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/PlayConfig.html#SCALING_MODE) on your renderer view, etc.
-* [PublishConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/PublishConfig.html) allows you to specify configs for publishing the local streams, it determines max video and audio bitrate, etc.
+* [CircallPlayConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayConfig.html) allows you to specify configs for rendering(playing) local or remote streams, it determines [how video stream scaled](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayConfig.SCALING_MODE.html) on your renderer view, etc.
+* [CircallPublishConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPublishConfig.html) allows you to specify configs for publishing the local streams, it determines max video and audio bitrate, etc.
 
 ## Error Codes
 
