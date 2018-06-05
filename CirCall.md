@@ -55,7 +55,7 @@ mCircallManager.prepare(config, playerView, playConfig).addOnSuccessListener(tas
 ```
 
 * circallConfig allows you to specify configuration for your local media.
-* playerView is a TextureView wrapper class where you want to preview on. After `prepare` succeeds, you will get a CircallStream to get stream ID, setRenderer, get current video frame, etc, please refer the [CircallStream](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Circall#CircallStream) section for more details.
+* playerView is a TextureView wrapper class where you want to preview on. After `prepare` succeeds, you will get a CircallStream to get stream ID, setRenderer, get current video frame, etc, please refer the [CircallStream](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/CirCall#circallstream) section for more details.
 * playConfig allows you to specify scaling mode for your playerview.
 
 
