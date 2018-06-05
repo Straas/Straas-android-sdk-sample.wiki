@@ -77,7 +77,7 @@ mCircallManager.connect(token).continueWithTask(task -> {
 }
 ```
 
-* Then use [publish](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#publish) to start publishing your local stream to room and update UI(we use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples):
+* Then use [publish](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publish-io.straas.android.sdk.circall.CircallPublishConfig-) to start publishing your local stream to room and update UI(we use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples):
 
 ```
 if (mCircallManager != null && mCircallManager.getCircallState() == CircallManager.STATE_CONNECTED) {
