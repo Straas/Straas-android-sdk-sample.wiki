@@ -60,7 +60,7 @@ mCircallManager.prepare(config, playerView, playConfig).addOnSuccessListener(tas
 
 
 ## Set listener
-You can use [addEventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#addEventListener-io.straas.android.sdk.circall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) and room events, see the [Events](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Circall#Events) section for more details.
+You can use [addEventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#addEventListener-io.straas.android.sdk.circall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) and room events, see the [Events](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/CirCall#events) section for more details.
 
 
 ## Start CirCall
