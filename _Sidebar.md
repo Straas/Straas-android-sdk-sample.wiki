@@ -24,8 +24,8 @@
  * [[Messaging]]
  * [[Messaging UI]]
 
-## CirCall(Unreleased)
- * [[CirCall(Unreleased)]]
+## CirCall
+ * [[CirCall]]
 
 ## API document
  * [Java document](https://straas.github.io/StraaS-android-sdk-sample/)
