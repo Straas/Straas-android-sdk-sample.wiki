@@ -139,14 +139,14 @@ mCircallManager.destroy().addOnCompleteListener(task -> {
 
 ## Events
 
-* The following list shows what events you'll receive during ongoing video calling, you could register event handlers from [Set listener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Streaming#set-listener) section:
+* The following list shows what events you'll receive during ongoing video calling, you could register event handlers from [Set listener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/CirCall#set-listener) section:
 
   * onStreamAdded: for remote stream published to the room recently, you could use the passed CircallStream to subscribe that new remote stream
   * onStreamSubscribed: for subscribed remote stream, you could use the CircallStream to setRenderer to your customized view
   * onStreamRemoved: for remote stream unpublished from the room, you should remove or hide that corresponding view 
   * onError: could be one of NetworkException, PublishStreamException or SubscribeStreamException you could visit [CircallException](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/CircallException.html) for more details.
 
-you can ref [EventListener docs](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/EventListener.html) for more details.
+you can ref [EventListener docs](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html) for more details.
 
 
 ## CircallStream
@@ -154,7 +154,6 @@ you can ref [EventListener docs](https://straas.github.io/StraaS-android-sdk-sam
 * Local [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) can be obtained by CircallManager.prepare, while remote streams can be obtained by onStreamAdded or onStreamSubscribed for subscribe and setRenderer operation respectively. You should keep CircallStream from onStreamSubscribed for the following operation, such as getVideoFrame, etc.
 
 * CircallStream related callbacks from EventListener during ongoing video calling: onStreamAdded, onStreamSubscribed and onStreamRemoved, see [doc](https://straas.github.io/StraaS-android-sdk-sample/) for more detail
-
 
 
 ## Configs
@@ -175,11 +174,11 @@ We provide three configs for different purposes:
 
 The figure below shows the overall CirCall sample app usage flow: ![CirCall SDK flow](https://github.com/jasonchuang/pngs/blob/master/circall_sdk_flow.png)
 
-1. [CircallManager.initialize](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize): call this to get a CircallManager instance.
-1. [CircallManager.prepare](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepare): prepare you local media if you have permission granted.
-1. [CircallManager.connect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#connect): connect to CirCall room.
-1. [CircallManager.publish](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publish): publish your local media streaming to CirCall room.
-1. [CircallManager.subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe) & [CircallManager.setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#setRenderer): subscribe and setRenderer upon onStreamAdded and onStreamSubscribed respectively to view remote subscribed stream.
+1. [CircallManager.initialize](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize--): call this to get a CircallManager instance.
+1. [CircallManager.prepare](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepare-io.straas.android.sdk.circall.CircallConfig-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-): prepare you local media if you have permission granted.
+1. [CircallManager.connect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#connect-io.straas.android.sdk.circall.CircallToken-): connect to CirCall room.
+1. [CircallManager.publish](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publish-io.straas.android.sdk.circall.CircallPublishConfig-): publish your local media streaming to CirCall room.
+1. [CircallManager.subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) & [CircallManager.setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#setRenderer): subscribe and setRenderer upon onStreamAdded and onStreamSubscribed respectively to view remote subscribed stream.
 
 
 ## Build CirCall demo app
