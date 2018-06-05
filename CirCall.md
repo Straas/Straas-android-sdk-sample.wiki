@@ -37,7 +37,7 @@ CircallManager.initialize().addOnSuccessListener(task -> {
 
 ## Prepare
 
-* After getting a [CircallManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html), you can use [prepare](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/CirCall/CircallManager.html#prepare-io.straas.android.sdk.circall.CircallConfig-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.PlayConfig-) to put local media configuration in CircallManager and then initialize them.
+* After getting a [CircallManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html), you can use [prepare](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepare-io.straas.android.sdk.circall.CircallConfig-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-) to put local media configuration in CircallManager and then initialize them.
 
 ```java
 CircallConfig config = new CircallConfig()
