@@ -48,8 +48,9 @@ mCircallManager.prepare(context).addOnSuccessListener(task -> {
 You can use [addEventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#addEventListener-io.straas.android.sdk.circall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) and room events, see the [Events](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Circall-Publish-with-URL#events) section for more details.
 
 
-## Start CirCall
-After [prepare](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Circall#prepare) succeeds, you will be able to start CirCall video calling by the two steps below:
+## Connect to a room
+After [prepareForUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForUrl-android.content.Context-) succeeds, you will be able to connect to a room.
+Then, you can interactive with other people in the same room:
 
 * Use [connect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#connect-io.straas.android.sdk.circall.CircallToken-) to connect to room with your specified CirCall token.
 
@@ -61,6 +62,8 @@ mCircallManager.connect(token).continueWithTask(task -> {
     }
 }
 ```
+
+## Host
 
 * Then use [publish](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publish-io.straas.android.sdk.circall.CircallPublishConfig-) to start publishing your local stream to room and update UI(we use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples):
 
