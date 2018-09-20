@@ -65,12 +65,14 @@ mCircallManager.connect(token).continueWithTask(task -> {
 
 ## Publish
 
-* If you are in a room already, you can use [publishWithUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publishWithUrl-io.straas.android.sdk.circall.CircallPublishWithUrlConfig-) to publish the remote source(Should be RTSP, e.g. RTSP stream from IPCam).
+* If you are in a room already, you can use [publishWithUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publishWithUrl-io.straas.android.sdk.circall.CircallPublishWithUrlConfig-) to publish the remote source(Should be RTSP, e.g. RTSP stream from a IPCam).
 We use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples:
 
 ```
+CircallPublishWithUrlConfig config = new CircallPublishWithUrlConfig.Builder().url("<RTSP url>").build()
+
 if (mCircallManager != null && mCircallManager.getCircallState() == CircallManager.STATE_CONNECTED) {
-    mCircallManager.publish(getPublishConfig()).addOnCompleteListener(task -> {
+    mCircallManager.publishWithUrl(config).addOnCompleteListener(task -> {
         // update UI accordingly
         mBinding.setState(STATE_CONNECTED);
         mBinding.setShowActionButtons(true);
