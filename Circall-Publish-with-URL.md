@@ -63,9 +63,10 @@ mCircallManager.connect(token).continueWithTask(task -> {
 }
 ```
 
-## Host
+## Publish
 
-* Then use [publish](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publish-io.straas.android.sdk.circall.CircallPublishConfig-) to start publishing your local stream to room and update UI(we use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples):
+* If you are in a room already, you can use [publishWithUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publishWithUrl-io.straas.android.sdk.circall.CircallPublishWithUrlConfig-) to publish the remote source(Should be RTSP, e.g. RTSP stream from IPCam).
+We use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples:
 
 ```
 if (mCircallManager != null && mCircallManager.getCircallState() == CircallManager.STATE_CONNECTED) {
