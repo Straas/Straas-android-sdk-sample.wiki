@@ -7,7 +7,7 @@ There are two types of person in this scenario.
 
 # Getting Started
 This shows you how to start step by step.  
-You could read [javadoc](https://straas.github.io/StraaS-android-sdk-sample/) for more detail about the code this page mentions below.  
+You could read [javadoc](https://straas.github.io/StraaS-android-sdk-sample/) for more detail about the codes this page mentions below.  
 
 ## Include
 Add dependency on jCenter using Gradle.
@@ -23,14 +23,14 @@ Fulfill [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sam
 
 ## Initialize  CircallManager
 
-* CircallManager is the main class to use CirCall service. It can be used to connect to a room, publish and subscribe streams, start and stop recording for a specific stream with a specified [CirCall token](https://github.com/StraaS/StraaS-circall/wiki/CirCall-Token). To get a CircallManager, you should call [CircallManager.initialize](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize--). You will get a CircallManager if task succeeds.
+* CircallManager is the main class to use CirCall service. You can use it to connect to a room, publish and subscribe streams, and start and stop recording for a specific stream with a specified [CirCall token](https://github.com/StraaS/StraaS-circall/wiki/CirCall-Token). To get a CircallManager, you should call [CircallManager.initialize](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize--). You will get a CircallManager if task succeeds.
 
 ```java
 CircallManager.initialize().addOnSuccessListener(task -> {
     // Keep your CircallManager
     mCircallManager = task.getResult();
 }).addOnFailureListener(task -> {
-    // handle error
+    // Error handle
 });
 ```
 
@@ -39,10 +39,10 @@ CircallManager.initialize().addOnSuccessListener(task -> {
 * After getting a [CircallManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html), you can use [prepareForUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForUrl-android.content.Context-) to prepare and change the [Circall state](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#getCircallState--) to [STATE_PREPARED](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#STATE_PREPARED).
 
 ```java
-mCircallManager.prepare(context).addOnSuccessListener(task -> {
+mCircallManager.prepareForUrl(context).addOnSuccessListener(task -> {
     ...
 }).addOnFailureListener(task -> {
-    // Handle error
+    // Error handle 
 });
 ```
 
@@ -61,9 +61,9 @@ Then, you can interactive with other people in the same room:
 CircallToken token = new CircallToken("<token>");
 mCircallManager.connect(token).addOnCompleteListener(task -> {
     if (task.isSuccessful()) {
-        //success
+        // Success
     } else {
-        //error handle
+        // Error handle
     }
 });
 ```
