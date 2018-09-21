@@ -17,15 +17,15 @@ The figure below shows the overall CirCall sample app usage flow: ![CirCall SDK 
 1. [CircallManager.subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) & [CircallStream.setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html#setRenderer-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-): subscribe and setRenderer upon [onStreamAdded](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamAdded-io.straas.android.sdk.circall.CircallStream-)/[onStreamPublished](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamPublished-io.straas.android.sdk.circall.CircallStream-) and [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-) respectively to view remote subscribed stream.
 
 
-# Getting Started
-This shows you how to start step by step.  
-You could read [javadoc](https://straas.github.io/StraaS-android-sdk-sample/) for more detail about the codes this page mentions below.  
-
-## Build CirCall demo app
-You can use this command to build a demo app.
+# Build CirCall demo app
+You can use this command to build a demo app of our sample.
 ```shell
 # ./gradlew :circallDemo:assembleDebug
 ```
+
+# Getting Started
+This shows you how to start step by step.  
+You could read [javadoc](https://straas.github.io/StraaS-android-sdk-sample/) for more detail about the codes this page mentions below.  
 
 ## Include
 Add dependency on jCenter using Gradle.
