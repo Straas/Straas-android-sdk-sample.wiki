@@ -102,9 +102,7 @@ If you are in a room already, you can use [publishWithCameraCapture](https://str
 * We use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples:
 
 ```
-CircallPublishWithUrlConfig config = new CircallPublishWithUrlConfig.Builder().url("<RTSP URL>").build()
-
-mCircallManager.publishWithUrl(config).addOnCompleteListener(task -> {
+mCircallManager.publishWithCameraCapture(getPublishConfig()).addOnCompleteListener(task -> {
     // Update UI accordingly
     mBinding.setState(STATE_CONNECTED);
     mBinding.setShowActionButtons(true);
@@ -114,19 +112,8 @@ mCircallManager.publishWithUrl(config).addOnCompleteListener(task -> {
 ## Subscribe
 
 After [publish](#publish) succeeds, it means you are publishing the RTSP source as a stream to the room.  
-Then, everyone in the same room, including you, can [subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) the stream:
+Then, everyone in the same room can [subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) the stream:
 
-* _If you are the one who publishes the stream._
-```java
-@Override
-public void onStreamPublished(CircallStream stream) {
-    if (mCircallManager != null && stream != null) {
-        mCircallManager.subscribe(stream);
-    }
-}
-```
-
-* _If you are `not` the one who publishes the stream._
 ```java
 @Override
 public void onStreamAdded(CircallStream stream) {
