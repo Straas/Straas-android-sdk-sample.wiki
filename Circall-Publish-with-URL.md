@@ -160,14 +160,6 @@ You could read [Set listener](#set-listener) to know how to register events.
 You can refer to [EventListener docs](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html) for more details.
 
 
-## Configs
-
-We provide three configs for different purposes:
-
-* [CircallConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallConfig.html) allows you to specify configs for preparing local streams , it determines including front/back camera and targeting camera video size, etc.
-* [CircallPlayConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayConfig.html) allows you to specify configs for rendering(playing) local or remote streams, it determines [how video stream scaled](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayConfig.SCALING_MODE.html) on your renderer view, etc.
-* [CircallPublishConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPublishConfig.html) allows you to specify configs for publishing the local streams, it determines max video and audio bitrate, etc.
-
 ## Error Codes
 
 * All async operations of StraaS Android CirCall SDK will return [google gms task](https://developers.google.com/android/reference/com/google/android/gms/tasks/Task). When an error occurs, task  will be returned with [Exception](https://developers.google.com/android/reference/com/google/android/gms/tasks/Task.html#getException()). Please check [exception](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/package-summary.html) to do error handling.
