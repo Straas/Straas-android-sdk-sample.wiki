@@ -26,7 +26,7 @@ You could read [javadoc](https://straas.github.io/StraaS-android-sdk-sample/) fo
 ## Include
 Add dependency on jCenter using Gradle.
 
-X.X.X is your preferred version, CirCall Android SDK starting from StraaS SDK version [0.10.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-0100). For the version information, see 
+X.X.X is your preferred version, CirCall Android SDK starting from StraaS SDK version [0.10.6](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-0100). For the version information, see 
 [CHANGELOG](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md)
 ```
 compile 'io.straas.android.sdk:straas-circall:X.X.X'
@@ -37,7 +37,7 @@ Fulfill [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sam
 
 ## Initialize  CircallManager
 
-* CircallManager is the main class to use CirCall service. You can use it to connect to a room, publish and subscribe streams, and start and stop recording for a specific stream with a specified [CirCall token](https://github.com/StraaS/StraaS-circall/wiki/CirCall-Token). To get a CircallManager, you should call [CircallManager#initialize](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize--). You will get a CircallManager if task succeeds.
+CircallManager is the main class to use CirCall service. You can use it to connect to a room, publish and subscribe streams, and start and stop recording for a specific stream with a specified [CirCall token](https://github.com/StraaS/StraaS-circall/wiki/CirCall-Token). To get a CircallManager, you should call [CircallManager#initialize](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize--). You will get a CircallManager if task succeeds.
 
 ```java
 CircallManager.initialize().addOnSuccessListener(task -> {
@@ -48,17 +48,31 @@ CircallManager.initialize().addOnSuccessListener(task -> {
 });
 ```
 
+
 ## Prepare
 
-* After getting a [CircallManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html), you can use [prepareForUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForUrl-android.content.Context-) to prepare and change the [Circall state](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#getCircallState--) to [STATE_PREPARED](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#STATE_PREPARED).
+Before invoking [prepareForCameraCapture](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForCameraCapture-io.straas.android.sdk.circall.CircallConfig-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-), you have to get permission of [camera](https://developer.android.com/reference/android/Manifest.permission.html#CAMERA) and [microphone](https://developer.android.com/reference/android/Manifest.permission.html#RECORD_AUDIO) for CircallManager prepare.  
+
+Then, you can use [prepareForCameraCapture](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForCameraCapture-io.straas.android.sdk.circall.CircallConfig-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-) to initialize local device media by the given configuration.
+
 
 ```java
-mCircallManager.prepareForUrl(context).addOnSuccessListener(task -> {
+CircallConfig config = new CircallConfig()
+                .camera(CircallConfig.CAMERA_FRONT)
+                .videoResolution(1280, 720)
+                .build();
+
+mCircallManager.prepareForCameraCapture(config, playerView, playConfig).addOnSuccessListener(task -> {
+    // Keep your local CircallStream
+    mLocalCircallStream = task.getResult();
     ...
 }).addOnFailureListener(task -> {
-    // Error handle 
+    // Error handling
 });
 ```
+* circallConfig allows you to specify configuration for your local media.
+* playerView is a TextureView wrapper class where you want to preview on. After `prepare` succeeds, you will get a CircallStream to get stream ID, setRenderer, get current video frame, etc, please refer the [CircallStream](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/CirCall#circallstream) section for more details.
+* playConfig allows you to specify scaling mode for your playerview.
 
 
 ## Set listener
@@ -66,7 +80,7 @@ You can use [addEventListener](https://straas.github.io/StraaS-android-sdk-sampl
 
 
 ## Connect to a room
-After [prepareForUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForUrl-android.content.Context-) succeeds, you will be able to connect to a room.
+After [prepare](#prepare) succeeds, you will be able to connect to a room.
 Then, you can interactive with other people in the same room.
 
 * Use [connect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#connect-io.straas.android.sdk.circall.CircallToken-) to connect to room with your [CirCall token](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallToken.html).
@@ -84,7 +98,7 @@ mCircallManager.connect(token).addOnCompleteListener(task -> {
 
 ## Publish
 
-If you are in a room already, you can use [publishWithUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publishWithUrl-io.straas.android.sdk.circall.CircallPublishWithUrlConfig-) to publish the remote source(Should be RTSP, e.g. RTSP stream from an IPCam).  
+If you are in a room already, you can use [publishWithCameraCapture](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publishWithCameraCapture-io.straas.android.sdk.circall.CircallPublishConfig-) to publish the remote source(Should be RTSP, e.g. RTSP stream from an IPCam).  
 * We use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples:
 
 ```
