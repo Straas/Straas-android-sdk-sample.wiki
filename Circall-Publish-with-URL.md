@@ -41,7 +41,7 @@ Fulfill [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sam
 
 ## Initialize  CircallManager
 
-* CircallManager is the main class to use CirCall service. You can use it to connect to a room, publish and subscribe streams, and start and stop recording for a specific stream with a specified [CirCall token](https://github.com/StraaS/StraaS-circall/wiki/CirCall-Token). To get a CircallManager, you should call [CircallManager.initialize](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize--). You will get a CircallManager if task succeeds.
+* CircallManager is the main class to use CirCall service. You can use it to connect to a room, publish and subscribe streams, and start and stop recording for a specific stream with a specified [CirCall token](https://github.com/StraaS/StraaS-circall/wiki/CirCall-Token). To get a CircallManager, you should call [CircallManager#initialize](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize--). You will get a CircallManager if task succeeds.
 
 ```java
 CircallManager.initialize().addOnSuccessListener(task -> {
@@ -126,7 +126,7 @@ public void onStreamAdded(CircallStream stream) {
 }
 ```
 
-Moreover, remember to add this video streaming into your UI after subscription succeeds.  
+Moreover, remember to add this video stream into your UI after the subscription succeeds.  
 
 * Use [CircallStream#setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html#setRenderer-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-) to do this:
 ```java
@@ -142,7 +142,7 @@ public void onStreamSubscribed(CircallStream stream) {
 ## Disconnect / destroy CirCallManager
 
 Call [disconnect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#disconnect--) when you want to leave the room.  
-But before you disconnect, remember to call [unpublish](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#unpublish--) if you are publishing or [unsubscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#unsubscribe-io.straas.android.sdk.circall.CircallStream-) for all [CircallStreams](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) you are subscribing.
+But before you disconnect, remember to call [unsubscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#unsubscribe-io.straas.android.sdk.circall.CircallStream-) for all [CircallStreams](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) you are subscribing and [unpublish](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#unpublish--) if you are publishing.
 
 * Unsubscribe
 ```java
