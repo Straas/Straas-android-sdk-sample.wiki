@@ -3,7 +3,7 @@ StraaS CirCall SDK provides a easy way for host to share the scene from his/her 
 
 
 # Getting Started
-This shows you how to start step by step.
+This shows you how to start step by step.  
 You could read [javadoc](https://straas.github.io/StraaS-android-sdk-sample/) for more detail about the code this page mentions below.  
 
 ## Include
@@ -65,8 +65,8 @@ mCircallManager.connect(token).continueWithTask(task -> {
 
 ## Publish
 
-* If you are in a room already, you can use [publishWithUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publishWithUrl-io.straas.android.sdk.circall.CircallPublishWithUrlConfig-) to publish the remote source(Should be RTSP, e.g. RTSP stream from a IPCam).
-We use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples:
+If you are in a room already, you can use [publishWithUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publishWithUrl-io.straas.android.sdk.circall.CircallPublishWithUrlConfig-) to publish the remote source(Should be RTSP, e.g. RTSP stream from a IPCam).  
+* We use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples:
 
 ```
 CircallPublishWithUrlConfig config = new CircallPublishWithUrlConfig.Builder().url("<RTSP url>").build()
@@ -80,25 +80,36 @@ if (mCircallManager != null && mCircallManager.getCircallState() == CircallManag
 }
 ```
 
-* publishConfig allows you to specify audio and video bitrate for your publish streaming.
+## Subscribe
 
-After the operation succeeds, it means you are connected with StraaS CirCall room and publishing your local stream to everyone in the same room.
+After [publish](#publish) succeeds, it means you are publishing the RTSP source as a stream to the room.  
+Then, everyone in the same room, including you, can [subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) the stream:
 
-* Optionally use [subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) to start subscribing remote stream and add its video streaming into your UI:
-
-
+* _If you are the one who publishes the stream._
 ```java
 @Override
-public void onStreamAdded(CircallStream stream) {
-    Log.d(TAG, "onStreamAdded: " + stream);
+public void onStreamPublished(CircallStream stream) {
     if (mCircallManager != null && stream != null) {
         mCircallManager.subscribe(stream);
     }
 }
+```
 
+* _If you are `not` the one who publishes the stream._
+```java
+@Override
+public void onStreamAdded(CircallStream stream) {
+    if (mCircallManager != null && stream != null) {
+        mCircallManager.subscribe(stream);
+    }
+}
+```
+
+* Moreover, remember to add this video streaming into your UI after subscription succeeds:
+
+```java
 @Override
 public void onStreamSubscribed(CircallStream stream) {
-    Log.d(TAG, "onStreamSubscribed setRenderer to fullscreenVideoView: ");
     mBinding.fullscreenVideoView.setVisibility(View.VISIBLE);
     stream.setRenderer(mBinding.fullscreenVideoView, CircallPlayConfig.ASPECT_FILL);
     mRemoteCircallStream = stream;
