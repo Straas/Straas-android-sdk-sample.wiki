@@ -94,13 +94,11 @@ If you are in a room already, you can use [publishWithUrl](https://straas.github
 ```
 CircallPublishWithUrlConfig config = new CircallPublishWithUrlConfig.Builder().url("<RTSP URL>").build()
 
-if (mCircallManager != null && mCircallManager.getCircallState() == CircallManager.STATE_CONNECTED) {
-    mCircallManager.publishWithUrl(config).addOnCompleteListener(task -> {
-        // Update UI accordingly
-        mBinding.setState(STATE_CONNECTED);
-        mBinding.setShowActionButtons(true);
-    });
-}
+mCircallManager.publishWithUrl(config).addOnCompleteListener(task -> {
+    // Update UI accordingly
+    mBinding.setState(STATE_CONNECTED);
+    mBinding.setShowActionButtons(true);
+});
 ```
 
 ## Subscribe
