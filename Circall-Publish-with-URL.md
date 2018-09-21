@@ -48,14 +48,14 @@ mCircallManager.prepareForUrl(context).addOnSuccessListener(task -> {
 
 
 ## Set listener
-You can use [addEventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#addEventListener-io.straas.android.sdk.circall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) and room events, see the [Events](#events) section for more details.
+You can use [addEventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#addEventListener-io.straas.android.sdk.circall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) and other room related events, see the [Events](#events) section for more details.
 
 
 ## Connect to a room
 After [prepareForUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForUrl-android.content.Context-) succeeds, you will be able to connect to a room.
-Then, you can interactive with other people in the same room:
+Then, you can interactive with other people in the same room.
 
-* Use [connect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#connect-io.straas.android.sdk.circall.CircallToken-) to connect to room with your specified [CirCall token](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallToken.html).
+* Use [connect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#connect-io.straas.android.sdk.circall.CircallToken-) to connect to room with your [CirCall token](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallToken.html).
 
 ```
 CircallToken token = new CircallToken("<token>");
