@@ -2,7 +2,7 @@
 StraaS CirCall SDK provides a easy way for host to share the scene from his/her IPCam to people.
 There are two types of person in this scenario.
 * `Host`: Host can publish the RTSP URL of his/her IPCam stream to the room.(The IPCam could be far from the host, we just need the stream url)
-* `Viewer`: Viewer can subscribe the stream from IPCam, then he/she will be able to see scene from the IPCam. 
+* `Viewer`: Viewer can subscribe the stream from IPCam, then he/she will be able to see scene from it. 
 ![](https://user-images.githubusercontent.com/4215441/45870846-81910180-bdbe-11e8-9cd5-780a2441814c.png)
 
 # Getting Started
