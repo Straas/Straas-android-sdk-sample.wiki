@@ -1,6 +1,5 @@
 # Overview
 StraaS CirCall SDK provides a easy way for host to share the scene from his/her IPCam to people.
-![hi](https://files.slack.com/files-pri/T091QASP3-FCYD6USTF/ipcam_broadcasting.png)
 
 # Getting Started
 This shows you how to start step by step.  
