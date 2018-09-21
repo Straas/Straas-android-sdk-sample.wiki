@@ -45,22 +45,24 @@ mCircallManager.prepare(context).addOnSuccessListener(task -> {
 
 
 ## Set listener
-You can use [addEventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#addEventListener-io.straas.android.sdk.circall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) and room events, see the [Events](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Circall-Publish-with-URL#events) section for more details.
+You can use [addEventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#addEventListener-io.straas.android.sdk.circall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) and room events, see the [Events](events) section for more details.
 
 
 ## Connect to a room
 After [prepareForUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForUrl-android.content.Context-) succeeds, you will be able to connect to a room.
 Then, you can interactive with other people in the same room:
 
-* Use [connect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#connect-io.straas.android.sdk.circall.CircallToken-) to connect to room with your specified CirCall token.
+* Use [connect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#connect-io.straas.android.sdk.circall.CircallToken-) to connect to room with your specified [CirCall token](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallToken.html).
 
 ```
-mCircallManager.connect(token).continueWithTask(task -> {
-    if (!task.isSuccessful()) {
-        Log.e(TAG, "join fails: " + task.getException());
-        return Tasks.forException(task.getException());
+CircallToken token = new CircallToken("<token>");
+mCircallManager.connect(token).addOnCompleteListener(task -> {
+    if (task.isSuccessful()) {
+        //success
+    } else {
+        //error handle
     }
-}
+});
 ```
 
 ## Publish
@@ -69,7 +71,7 @@ If you are in a room already, you can use [publishWithUrl](https://straas.github
 * We use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples:
 
 ```
-CircallPublishWithUrlConfig config = new CircallPublishWithUrlConfig.Builder().url("<RTSP url>").build()
+CircallPublishWithUrlConfig config = new CircallPublishWithUrlConfig.Builder().url("<RTSP URL>").build()
 
 if (mCircallManager != null && mCircallManager.getCircallState() == CircallManager.STATE_CONNECTED) {
     mCircallManager.publishWithUrl(config).addOnCompleteListener(task -> {
@@ -105,8 +107,9 @@ public void onStreamAdded(CircallStream stream) {
 }
 ```
 
-* Moreover, remember to add this video streaming into your UI after subscription succeeds:
+Moreover, remember to add this video streaming into your UI after subscription succeeds.  
 
+* Use [CircallStream#setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html#setRenderer-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-) to do this:
 ```java
 @Override
 public void onStreamSubscribed(CircallStream stream) {
@@ -117,38 +120,43 @@ public void onStreamSubscribed(CircallStream stream) {
 ```
 
 
-## Disconnect / destroy CirCall
+## Disconnect / destroy CirCallManager
 
-* To disconnect CircallManager, you can call [disconnect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#disconnect--) to disconnect from CirCall room and still got  previewing.
+Call [disconnect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#disconnect--) when you want to leave the room.  
+But before you disconnect, remember to call [unpublish](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#unpublish--) if you are publishing or [unsubscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#unsubscribe-io.straas.android.sdk.circall.CircallStream-) for all [CircallStreams](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) you are subscribing.
 
+* Unsubscribe
 ```java
-mCircallManager.disconnect().addOnCompleteListener(task -> {
-    if (task.isSuccessful()) {
-        // success handling
-    } else {  
-       // error handling
-    }
-});
-```
-* To destroy CircallManager, you can call [destroy](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#destroy--) to stop CirCall and previewing. 
-
-```java
-mCircallManager.destroy().addOnCompleteListener(task -> {
-    // Handle result
-});
+mCircallManager.unsubscribe(mSubscribedCircallStream);
 ```
 
+* Unpublish
+```java
+mCircallManager.unpublish();
+```
+
+* Disconnect
+```java
+mCircallManager.disconnect();
+```
+
+* If you don't use [CircallManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html) any more, call [CircallManager#destroy](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#destroy--);
+```java
+mCircallManager.destroy();
+```
 
 ## Events
 
-* The following list shows what events you'll receive during ongoing video calling, you could register event handlers from [Set listener](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/CirCall#set-listener) section:
+The following list shows what events you are able to receive in a room.  
+You could read [Set listener](#set-listener) to know how to register events.
 
-  * onStreamAdded: for remote stream published to the room recently, you could use the passed CircallStream to subscribe that new remote stream
-  * onStreamSubscribed: for subscribed remote stream, you could use the CircallStream to setRenderer to your customized view
-  * onStreamRemoved: for remote stream unpublished from the room, you should remove or hide that corresponding view 
-  * onError: could be one of NetworkException, PublishStreamException or SubscribeStreamException you could visit [CircallException](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/CircallException.html) for more details.
+ * onStreamPublished: for remote stream published to the room recently, you could use the passed CircallStream to subscribe that new remote stream
+ * onStreamAdded: for remote stream published to the room recently, you could use the passed CircallStream to subscribe that new remote stream
+ * onStreamSubscribed: for subscribed remote stream, you could use the CircallStream to setRenderer to your customized view
+ * onStreamRemoved: for remote stream unpublished from the room, you should remove or hide that corresponding view 
+ * onError: could be one of NetworkException, PublishStreamException or SubscribeStreamException you could visit [CircallException](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/CircallException.html) for more details.
 
-you can ref [EventListener docs](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html) for more details.
+you can refer to [EventListener docs](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html) for more details.
 
 
 ## CircallStream
