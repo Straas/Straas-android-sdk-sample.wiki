@@ -48,7 +48,7 @@ CircallManager.initialize().addOnSuccessListener(task -> {
     // Keep your CircallManager
     mCircallManager = task.getResult();
 }).addOnFailureListener(task -> {
-    // Error handle
+    // Error handling
 });
 ```
 
@@ -60,7 +60,7 @@ CircallManager.initialize().addOnSuccessListener(task -> {
 mCircallManager.prepareForUrl(context).addOnSuccessListener(task -> {
     ...
 }).addOnFailureListener(task -> {
-    // Error handle 
+    // Error handling 
 });
 ```
 
@@ -81,7 +81,7 @@ mCircallManager.connect(token).addOnCompleteListener(task -> {
     if (task.isSuccessful()) {
         // Success
     } else {
-        // Error handle
+        // Error handling
     }
 });
 ```
