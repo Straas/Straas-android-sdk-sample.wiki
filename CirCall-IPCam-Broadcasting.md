@@ -103,8 +103,8 @@ mCircallManager.publishWithUrl(config).addOnCompleteListener(task -> {
 
 ## Subscribe
 
-After [publish](#publish) succeeds, it means you are publishing the RTSP source as a stream to the room.  
-Then, everyone in the same room, including you, can [subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) the stream:
+After [publish](#publish) succeeds, it means you are publishing the local stream to the room.  
+Then, everyone in the same room can [subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) the stream in [onStreamAdded](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamAdded-io.straas.android.sdk.circall.CircallStream-):
 
 * _If you are the one who publishes the stream._
 ```java
