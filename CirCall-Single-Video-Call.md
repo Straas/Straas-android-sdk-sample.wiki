@@ -7,7 +7,7 @@ StraaS CirCall SDK provides a easy way to establish a video conferencing to Stra
 The figure below shows the overall CirCall sample app usage flow: ![CirCall SDK flow](https://github.com/jasonchuang/pngs/blob/master/circall_sdk_flow.png)
 
 1. [CircallManager.initialize](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize--): call this to get a CircallManager instance.
-1. [CircallManager.prepareForUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForCameraCapture-io.straas.android.sdk.circall.CircallConfig-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-): prepare  local media if you have permission granted.
+1. [CircallManager.prepareForCameraCapture](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForCameraCapture-io.straas.android.sdk.circall.CircallConfig-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-): prepare  local media if you have permission granted.
 1. [CircallManager.connect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#connect-io.straas.android.sdk.circall.CircallToken-): connect to a CirCall room.
 1. [CircallManager.publishWithCameraCapture](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publishWithCameraCapture-io.straas.android.sdk.circall.CircallPublishConfig-): publish your local media stream to the CirCall room.
 1. [CircallManager.subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) & [CircallStream.setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html#setRenderer-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-): subscribe and setRenderer upon [onStreamAdded](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamAdded-io.straas.android.sdk.circall.CircallStream-) and [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-) respectively to view remote subscribed stream.
@@ -71,7 +71,7 @@ mCircallManager.prepareForCameraCapture(config, playerView, playConfig).addOnSuc
 });
 ```
 * circallConfig allows you to specify configuration for your local media.
-* playerView is a TextureView wrapper class where you want to preview on. After `prepare` succeeds, you will get a CircallStream to get stream ID, setRenderer, get current video frame, etc, please refer the [CircallStream](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/CirCall#circallstream) section for more details.
+* playerView is a TextureView wrapper class where you want to preview on. After `prepare` succeeds, you will get a CircallStream for getting stream ID, setRenderer, getting current video frame, etc, please refer the [CircallStream](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/CirCall#circallstream) section for more details.
 * playConfig allows you to specify scaling mode for your playerview.
 
 
@@ -98,7 +98,7 @@ mCircallManager.connect(token).addOnCompleteListener(task -> {
 
 ## Publish
 
-If you are in a room already, you can use [publishWithCameraCapture](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publishWithCameraCapture-io.straas.android.sdk.circall.CircallPublishConfig-) to publish the remote source(Should be RTSP, e.g. RTSP stream from an IPCam).  
+If you are in a room already, you can use [publishWithCameraCapture](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publishWithCameraCapture-io.straas.android.sdk.circall.CircallPublishConfig-) to publish the local stream.  
 * We use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples:
 
 ```
@@ -111,8 +111,8 @@ mCircallManager.publishWithCameraCapture(getPublishConfig()).addOnCompleteListen
 
 ## Subscribe
 
-After [publish](#publish) succeeds, it means you are publishing the RTSP source as a stream to the room.  
-Then, everyone in the same room can [subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) the stream:
+After [publish](#publish) succeeds, it means you are publishing the local stream to the room.  
+Then, everyone in the same room can [subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) the stream in [onStreamAdded](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamAdded-io.straas.android.sdk.circall.CircallStream-):
 
 ```java
 @Override
@@ -123,9 +123,9 @@ public void onStreamAdded(CircallStream stream) {
 }
 ```
 
-Moreover, remember to add this video stream into your UI after the subscription succeeds.  
+Moreover, remember to add this video stream into your UI after the [subscribe](#subscribe) succeeds.  
 
-* Use [CircallStream#setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html#setRenderer-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-) to do this:
+* After you receive [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) in [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-),  use [CircallStream#setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html#setRenderer-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-):
 ```java
 @Override
 public void onStreamSubscribed(CircallStream stream) {
