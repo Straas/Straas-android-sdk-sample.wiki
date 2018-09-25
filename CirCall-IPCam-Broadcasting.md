@@ -104,7 +104,7 @@ mCircallManager.publishWithUrl(config).addOnCompleteListener(task -> {
 ## Subscribe
 
 After [publish](#publish) succeeds, it means you are publishing the local stream to the room.  
-Then, everyone in the same room can [subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) the stream in [onStreamAdded](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamAdded-io.straas.android.sdk.circall.CircallStream-) or [onStreamPublished](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamPublished-io.straas.android.sdk.circall.CircallStream-):
+Then, everyone in the same room can [subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) the stream in [onStreamPublished](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamPublished-io.straas.android.sdk.circall.CircallStream-) or [onStreamAdded](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamAdded-io.straas.android.sdk.circall.CircallStream-):
 
 * _If you are the one who publishes the stream._
 ```java
