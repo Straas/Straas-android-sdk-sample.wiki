@@ -2,7 +2,7 @@
 StraaS CirCall SDK provides an easy way for streaming video from the IPCam to audiences. There are two types of characters in this scenario.
 
 * `Host`: The host can pass the RTSP URL to the room for triggering the room to receive the video stream from the IPCam.
-* `Viewer`: Viewers can subscribe the stream from the room, then they can watch the video from the IPCam in real time.
+* `Viewer`: Viewers can subscribe the stream from the room, then they can watch the video from the IPCam in ultra-low latency.
 ![](https://user-images.githubusercontent.com/4215441/45870846-81910180-bdbe-11e8-9cd5-780a2441814c.png)
 
 
@@ -126,9 +126,9 @@ public void onStreamAdded(CircallStream stream) {
 }
 ```
 
-Moreover, remember to add this video stream into your UI after the [subscribe](#subscribe) succeeds. 
+Moreover, you can add this video stream into your UI after you subscribe a stream successfully. 
 
-* After you receive [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) in [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-),  use [CircallStream#setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html#setRenderer-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-):
+* Use [CircallStream#setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html#setRenderer-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-) after you receive [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) in [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-):
 ```java
 @Override
 public void onStreamSubscribed(CircallStream stream) {
