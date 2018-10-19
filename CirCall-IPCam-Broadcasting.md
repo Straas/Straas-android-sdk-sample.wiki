@@ -138,7 +138,7 @@ public void onStreamSubscribed(CircallStream stream) {
     circallPlayerView.setCircallStream(stream);
 }
 ```
-* Besides, you can set some configurations to [CircallPlayerView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayerView) such as how the it render video:
+* Besides, you can set some configurations to [CircallPlayerView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayerView) such as how it renders video:
 ```java
 circallPlayerView.setScalingMode(CircallPlayerView.ASPECT_FIT);
 ```
