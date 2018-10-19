@@ -135,9 +135,7 @@ Moreover, you can add this video stream into your UI after you subscribe a strea
 ```java
 @Override
 public void onStreamSubscribed(CircallStream stream) {
-    mBinding.fullscreenVideoView.setVisibility(View.VISIBLE);
     circallPlayerView.setCircallStream(stream);
-    mRemoteCircallStream = stream;
 }
 ```
 * Besides, you can configure how the [CircallPlayerView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayerView) render video:
@@ -150,9 +148,7 @@ circallPlayerView.setScalingMode(CircallPlayerView.ASPECT_FIT);
 ```java
 @Override
 public void onStreamSubscribed(CircallStream stream) {
-    mBinding.fullscreenVideoView.setVisibility(View.VISIBLE);
     stream.setRenderer(mBinding.fullscreenVideoView, new CircallPlayConfig.Builder().build());
-    mRemoteCircallStream = stream;
 }
 ```
 
