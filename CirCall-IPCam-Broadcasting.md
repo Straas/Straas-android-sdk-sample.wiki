@@ -126,14 +126,32 @@ public void onStreamAdded(CircallStream stream) {
 }
 ```
 
+## Render video
+
 Moreover, you can add this video stream into your UI after you subscribe a stream successfully. 
 
+### Versions after `0.10.7`
+* Use `CircallPlayerView#setCircallStream(...)` for render this video of stream on a [CircallPlayerView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayerView) after you receive [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) in [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-):
+```java
+@Override
+public void onStreamSubscribed(CircallStream stream) {
+    mBinding.fullscreenVideoView.setVisibility(View.VISIBLE);
+    circallPlayerView.setCircallStream(stream);
+    mRemoteCircallStream = stream;
+}
+```
+* Besides, you can configure how the [CircallPlayerView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayerView) render video:
+```java
+circallPlayerView.setScalingMode(CircallPlayerView.ASPECT_FIT);
+```
+
+### Versions before `0.10.7`
 * Use [CircallStream#setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html#setRenderer-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-) after you receive [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) in [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-):
 ```java
 @Override
 public void onStreamSubscribed(CircallStream stream) {
     mBinding.fullscreenVideoView.setVisibility(View.VISIBLE);
-    stream.setRenderer(mBinding.fullscreenVideoView, new CircallPlayConfig.Builder().build(););
+    stream.setRenderer(mBinding.fullscreenVideoView, new CircallPlayConfig.Builder().build());
     mRemoteCircallStream = stream;
 }
 ```
