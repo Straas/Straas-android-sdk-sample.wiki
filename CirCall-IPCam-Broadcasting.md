@@ -133,7 +133,7 @@ Moreover, you can add this video stream into your UI after you subscribe a strea
 @Override
 public void onStreamSubscribed(CircallStream stream) {
     mBinding.fullscreenVideoView.setVisibility(View.VISIBLE);
-    stream.setRenderer(mBinding.fullscreenVideoView, CircallPlayConfig.ASPECT_FILL);
+    stream.setRenderer(mBinding.fullscreenVideoView, new CircallPlayConfig.Builder().build(););
     mRemoteCircallStream = stream;
 }
 ```
