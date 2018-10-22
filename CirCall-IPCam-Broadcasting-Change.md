@@ -1,0 +1,157 @@
+# Refactor
+
+## Prepare
+
+* After getting a [CircallManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html), you can use [prepareForUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForUrl-android.content.Context-) to prepare and change the [Circall state](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#getCircallState--) to [STATE_PREPARED](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#STATE_PREPARED).
+
+```java
+mCircallManager.prepareForUrl(context).addOnSuccessListener(task -> {
+    ...
+}).addOnFailureListener(task -> {
+    // Error handling 
+});
+```
+
+
+## Set listener
+You can use [addEventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#addEventListener-io.straas.android.sdk.circall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) and other room related events, see the [Events](#events) section for more details.
+
+
+## Connect to a room
+After [prepareForUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForUrl-android.content.Context-) succeeds, you will be able to connect to a room.
+Then, you can interactive with other people in the same room.
+
+* Use [connect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#connect-io.straas.android.sdk.circall.CircallToken-) to connect to room with your [CirCall token](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallToken.html).
+
+```
+CircallToken token = new CircallToken("<token>");
+mCircallManager.connect(token).addOnCompleteListener(task -> {
+    if (task.isSuccessful()) {
+        // Success
+    } else {
+        // Error handling
+    }
+});
+```
+
+## Publish
+
+If you are in a room already, you can use [publishWithUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publishWithUrl-io.straas.android.sdk.circall.CircallPublishWithUrlConfig-) to publish the remote source(Should be RTSP, e.g. RTSP stream from an IPCam).  
+* We use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples:
+
+```
+CircallPublishWithUrlConfig config = new CircallPublishWithUrlConfig.Builder().url("<RTSP URL>").build()
+
+mCircallManager.publishWithUrl(config).addOnCompleteListener(task -> {
+    // Update UI accordingly
+    mBinding.setState(STATE_CONNECTED);
+    mBinding.setShowActionButtons(true);
+});
+```
+
+## Subscribe
+
+After [publish](#publish) succeeds, it means you are publishing the local stream to the room.  
+Then, everyone in the same room can [subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) the stream in [onStreamPublished](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamPublished-io.straas.android.sdk.circall.CircallStream-) or [onStreamAdded](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamAdded-io.straas.android.sdk.circall.CircallStream-):
+
+* _If you are the one who publishes the stream._
+```java
+@Override
+public void onStreamPublished(CircallStream stream) {
+    if (mCircallManager != null && stream != null) {
+        mCircallManager.subscribe(stream);
+    }
+}
+```
+
+* _If you are `not` the one who publishes the stream._
+```java
+@Override
+public void onStreamAdded(CircallStream stream) {
+    if (mCircallManager != null && stream != null) {
+        mCircallManager.subscribe(stream);
+    }
+}
+```
+
+## Render video
+
+Moreover, you can add this video stream into your UI after you subscribe a stream successfully. 
+
+### Versions `0.10.8` or later
+* Use `CircallPlayerView#setCircallStream(...)` for render this video of stream on a [CircallPlayerView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayerView) after you receive [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) in [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-):
+```java
+@Override
+public void onStreamSubscribed(CircallStream stream) {
+    circallPlayerView.setCircallStream(stream);
+}
+```
+* Besides, you can set some configuration to [CircallPlayerView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayerView) such as how it renders video:
+```java
+circallPlayerView.setScalingMode(CircallPlayerView.ASPECT_FIT);
+```
+
+### Before version `0.10.8`
+* Use [CircallStream#setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html#setRenderer-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-) after you receive [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) in [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-):
+```java
+@Override
+public void onStreamSubscribed(CircallStream stream) {
+    stream.setRenderer(mBinding.fullscreenVideoView, new CircallPlayConfig.Builder().build());
+}
+```
+
+
+## Disconnect / destroy CirCallManager
+
+Call [disconnect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#disconnect--) when you want to leave the room.  
+But before you disconnect, remember to call [unsubscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#unsubscribe-io.straas.android.sdk.circall.CircallStream-) for all [CircallStreams](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) you are subscribing and [unpublish](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#unpublish--) if you are publishing.
+
+* Unsubscribe
+```java
+mCircallManager.unsubscribe(mSubscribedCircallStream);
+```
+
+* Unpublish
+```java
+mCircallManager.unpublish();
+```
+
+* Disconnect
+```java
+mCircallManager.disconnect();
+```
+
+* If you don't use [CircallManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html) any more, call [CircallManager#destroy](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#destroy--);
+```java
+mCircallManager.destroy();
+```
+
+## Events
+
+The following list shows what events you are able to receive in a room.  
+You could read [Set listener](#set-listener) to know how to register events.
+
+ * [onStreamAdded](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamAdded-io.straas.android.sdk.circall.CircallStream-): Received when other people publish a stream to the room. You could subscribe the CircallStream if you want.
+ * [onStreamPublished](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamPublished-io.straas.android.sdk.circall.CircallStream-): Received when your [publishing](#publish) succeeds and and the CircallStream is ready for subscribing.
+ * [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-): Received when your [subscription](#subscribe) succeeds. It means you can add this video streaming into your UI.
+ * [onStreamUpdated](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamUpdated-io.straas.android.sdk.circall.CircallStream-): Received when the information of a remote stream is updated.
+ * [onStreamRemoved](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamRemoved-io.straas.android.sdk.circall.CircallStream-): Received when someone unpublishes a remote stream from the room. It means you can't receive this remote stream anymore.
+ * [onError](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-): Received when an error happens. The error could be one of NetworkException, PublishStreamException or SubscribeStreamException. Visit [CircallException](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/CircallException.html) for more details.
+
+You can refer to [EventListener docs](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html) for more details.
+
+
+## CircallStream
+
+* Remote [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) can be obtained from [EventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html), you can keep it for operations like [setRender](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html#setRenderer-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-) or do other handling depends on the invoked callback.
+
+
+## Error handling
+
+* All async operations of StraaS Android CirCall SDK return [google gms task](https://developers.google.com/android/reference/com/google/android/gms/tasks/Task). When an error occurs, task  will be returned with an [Exception](https://developers.google.com/android/reference/com/google/android/gms/tasks/Task.html#getException()). Please check [Circall.exception](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/package-summary.html) to do error handling.
+
+* As for the [onError](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) events you receive from EventListener, you could visit [CircallException](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/CircallException.html) for error handling.
+
+## API document
+
+You can refer to [API document](https://straas.github.io/StraaS-android-sdk-sample/) for more details.
