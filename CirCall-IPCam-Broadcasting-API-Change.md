@@ -1,6 +1,9 @@
 # 目標
 因為目前架構上, 一種 publish 方法會多出一組 prepare/publish method，對於 code 來說會較凌亂, 所以 refactor 以減少此負擔。
 
+# 更動版本
+預計版本 0.10.0 會上此更新，一次新增新的 API 且同時 depricate 掉舊的 API。
+
 # API 更動概述
 - 不需要再呼叫 `CircallManager#prepare(...)` 、處理 `PREPARING` 和 `PREPARED` 兩種狀態，CircallManager 會更單純地負責 connection 狀態。
 - 呼叫 `CircallManager#createStream(...)` 之後即可拿到各種 `CircallStream` (例如： `CircallRtspUrlStream`)以供 publish
