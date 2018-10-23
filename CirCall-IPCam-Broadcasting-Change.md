@@ -1,2 +1,77 @@
-- 不需要再呼叫 `CircallManager#prepare(...)` 、處理 `PREPARING` 和 `PREPARED` 兩種狀態
-- 呼叫 `CircallManager#createStream(...)` 之後即可拿到各種 `CircallStream` (例如： CircallRtspUrlStream)以供 publish， 再呼叫 `CircallManager#publish(CircallStream circallStream)` 即可 publish
+# 目標
+因為目前架構上, 一種 publish 方法會多出一組 prepare/publish method，對於 code 來說會較凌亂, 所以 refactor 以減少此負擔。
+
+# API 更動概述
+- 不需要再呼叫 `CircallManager#prepare(...)` 、處理 `PREPARING` 和 `PREPARED` 兩種狀態，CircallManager 會更單純地負責 connection 狀態。
+- 呼叫 `CircallManager#createStream(...)` 之後即可拿到各種 `CircallStream` (例如： CircallRtspUrlStream)以供 publish
+- publish 時帶入上一部拿到的 `CircallStream` 即可辨別 Stream 種類，詳見下面
+
+# API 更動細節
+
+## Prepare
+**移除此 method, 改以 `createStream` 產生 `CircallStream` 代表狀態完成**  
+
+- old API
+
+`Task<Void> prepareForUrl(Context context)`
+
+- new API
+
+`Task<CircallStream> createStream(CircallStreamConfig config)`
+
+<br/>
+    
+- old sample
+
+`mCircallManager.prepareForUrl(context)`
+
+- new sample
+
+`mCircallManager.createStream(new CircallStreamConfig.Builder(context).build())`
+
+## Publish
+**新增傳入從 `createStream` 產生之 `CircallStream`**
+
+- old API
+
+`CircallManager#publishWithUrl(CircallPublishWithUrlConfig config)`
+
+- new API
+
+`CircallManager#publish(CircallStream stream, CircallPublishConfig config)`
+
+</br>
+
+- old sample
+
+``` java
+CircallPublishWithUrlConfig config = new CircallPublishWithUrlConfig.Builder().url("<RTSP URL>").build()
+mCircallManager.publishWithUrl(config);
+```
+- new sample
+
+``` java
+CircallPublishRtspUrlConfig config = new CircallPublishRtspUrlConfig.Builder().build()
+mCircallManager.publish(stream, config);
+```
+
+## Unpublish
+**新增傳入`CircallStream`**
+
+- old API
+
+`CircallManager#unpublish()`
+
+- new API
+
+`CircallManager#unpublish(CircallStream stream)`
+
+</br>
+
+- old sample
+
+`mCircallManager.unpublish();`
+
+- new sample
+
+`mCircallManager.unpublish(stream);`
