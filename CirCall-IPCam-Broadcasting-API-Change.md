@@ -40,7 +40,7 @@
 
 `CircallManager#publish(CircallStream stream, CircallPublishConfig config)`
 
-</br>
+<br/>
 
 - old sample
 
@@ -66,7 +66,7 @@ mCircallManager.publish(stream, config);
 
 `CircallManager#unpublish(CircallStream stream)`
 
-</br>
+<br/>
 
 - old sample
 
