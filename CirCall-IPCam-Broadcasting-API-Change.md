@@ -75,3 +75,13 @@ mCircallManager.publish(stream, config);
 - new sample
 
 `mCircallManager.unpublish(stream);`
+
+## CircallState
+**移除 PREPARING、PREPARED**
+
+- STATE_IDLE
+- ~STATE_PREPARING~
+- ~STATE_PREPARED~
+- STATE_CONNECTING
+- STATE_CONNECTED
+- STATE_DISCONNECTING
