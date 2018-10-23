@@ -1,2 +1,2 @@
 - 不需要再呼叫 `CircallManager#prepare(...)` 、處理 `PREPARING` 和 `PREPARED` 兩種狀態
-- 呼叫 `CircallManager#createStream(...)` 之後即可拿到各種 `CircallStream` (例如： CircallRtspUrlStream)以供 publish， 再呼叫 `CircallManager#publish(CircallStream circallStream)` 即可
+- 呼叫 `CircallManager#createStream(...)` 之後即可拿到各種 `CircallStream` (例如： CircallRtspUrlStream)以供 publish， 再呼叫 `CircallManager#publish(CircallStream circallStream)` 即可 publish
