@@ -3,7 +3,7 @@
 
 # API 更動概述
 - 不需要再呼叫 `CircallManager#prepare(...)` 、處理 `PREPARING` 和 `PREPARED` 兩種狀態，CircallManager 會更單純地負責 connection 狀態。
-- 呼叫 `CircallManager#createStream(...)` 之後即可拿到各種 `CircallStream` (例如： CircallRtspUrlStream)以供 publish
+- 呼叫 `CircallManager#createStream(...)` 之後即可拿到各種 `CircallStream` (例如： `CircallRtspUrlStream`)以供 publish
 - publish 時帶入上一部拿到的 `CircallStream` 即可辨別 Stream 種類，詳見[API 更動細節](#api-更動細節)
 
 # API 更動細節
