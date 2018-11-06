@@ -51,9 +51,9 @@ CircallManager.initialize().addOnSuccessListener(task -> {
 
 ## Prepare
 
-Before invoking [prepareForCameraCapture](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForCameraCapture-io.straas.android.sdk.circall.CircallConfig-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-), you have to get permission of [camera](https://developer.android.com/reference/android/Manifest.permission.html#CAMERA) and [microphone](https://developer.android.com/reference/android/Manifest.permission.html#RECORD_AUDIO) for CircallManager prepare.  
+Before invoking [prepareForCameraCapture](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForCameraCapture-android.content.Context-io.straas.android.sdk.circall.CircallConfig-), you have to get permission of [camera](https://developer.android.com/reference/android/Manifest.permission.html#CAMERA) and [microphone](https://developer.android.com/reference/android/Manifest.permission.html#RECORD_AUDIO) for CircallManager prepare.  
 
-Then, you can use [prepareForCameraCapture](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForCameraCapture-io.straas.android.sdk.circall.CircallConfig-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-) to initialize local device media by the given configuration.
+Then, you can use [prepareForCameraCapture](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForCameraCapture-android.content.Context-io.straas.android.sdk.circall.CircallConfig-) to initialize local device media by the given configuration.
 
 
 ```java
