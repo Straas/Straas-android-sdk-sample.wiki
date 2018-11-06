@@ -26,7 +26,7 @@ You could read [javadoc](https://straas.github.io/StraaS-android-sdk-sample/) fo
 ## Include
 Add dependency on jCenter using Gradle.
 
-X.X.X is your preferred version, CirCall Android SDK starting from StraaS SDK version [0.10.6](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-0100). For the version information, see 
+X.X.X is your preferred version, CirCall Android SDK starting from StraaS SDK version [0.10.8](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-0100). For the version information, see 
 [CHANGELOG](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md)
 ```
 compile 'io.straas.android.sdk:straas-circall:X.X.X'
@@ -62,17 +62,16 @@ CircallConfig config = new CircallConfig()
                 .videoResolution(1280, 720)
                 .build();
 
-mCircallManager.prepareForCameraCapture(config, playerView, playConfig).addOnSuccessListener(task -> {
-    // Keep your local CircallStream
-    mLocalCircallStream = task.getResult();
+mCircallManager.prepareForCameraCapture(getContext(), config).addOnSuccessListener(circallStream -> {
+    // Preview video before you publish the camera stream
+    circallPlayerView.setCircallStream(circallStream);
     ...
 }).addOnFailureListener(task -> {
     // Error handling
 });
 ```
 * [circallConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallConfig.html) allows you to specify configuration for your local media.
-* [playerView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayerView.html) is a TextureView wrapper class where you want to preview on. After `prepare` succeeds, you will get a CircallStream for getting stream ID, setRenderer, getting current video frame, etc, please refer the [CircallStream](#Circallstream) section for more details.
-* [playConfig](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayConfig.html) allows you to specify scaling mode for your playerview.
+* You can preview the video after the task succeeds, see [Render Video](#render-video) for more information.
 
 
 ## Set listener
@@ -126,26 +125,13 @@ public void onStreamAdded(CircallStream stream) {
 
 Moreover, you can add this video stream into your UI after you subscribe a stream successfully. 
 
-### Versions `0.10.8` or later
-* Use `CircallPlayerView#setCircallStream(...)` for render this video of stream on a [CircallPlayerView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayerView) after you receive [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) in [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-):
+* Use `CircallPlayerView#setCircallStream(...)` for render this video of stream on a [CircallPlayerView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayerView) after you receive [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) after [prepare](#prepare) succeeds or in [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-):
 ```java
-@Override
-public void onStreamSubscribed(CircallStream stream) {
-    circallPlayerView.setCircallStream(stream);
-}
+circallPlayerView.setCircallStream(stream);
 ```
 * Besides, you can set some configuration to [CircallPlayerView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallPlayerView) such as how it renders video:
 ```java
 circallPlayerView.setScalingMode(CircallPlayerView.ASPECT_FIT);
-```
-
-### Before version `0.10.8`
-* Use [CircallStream#setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html#setRenderer-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-) after you receive [CircallStream](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) in [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-):
-```java
-@Override
-public void onStreamSubscribed(CircallStream stream) {
-    stream.setRenderer(mBinding.fullscreenVideoView, new CircallPlayConfig.Builder().build());
-}
 ```
 
 
