@@ -85,7 +85,7 @@ If you don't want to set this value by [`gradle.properties`](https://github.com/
 # Troubleshooting 
 If you meet [CredentialFailException.WrongInformationException](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/base/credential/CredentialFailException.WrongInformationException.html) after starting your app like this:
 ```bash
-E/StraaS Credential: io.straas.android.sdk.base.credential.CredentialFailException$WrongInformationException: Please check your client ID, keystore hashes and applicationId.
+E/StraaS Credential: io.straas.android.sdk.authentication.credential.CredentialFailException$WrongInformationException: Please check your client ID, keystore hashes and applicationId.
                      https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential
 ```
 
