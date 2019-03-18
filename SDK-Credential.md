@@ -20,7 +20,7 @@ After you apply the official account from [StraaS.io](https://straas.io/), you c
 ### Generate SHA-1 certificate signature
 
 1. Read the [Certificates and keystores](https://developer.android.com/studio/publish/app-signing.html#certificates-keystores).  
-2. Prepare a **keystore** of your own APK. You could generate a **keystore** by yourself or use the default keystore [`debug.keystore`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/debug.keystore) in root project.  
+2. Prepare a **keystore** of your own APK. You could generate a **keystore** according to the introduction in last step.
 3. Create **SHA-1 certificate signature** by your signing certificate in the keystore. Please note that the keystore must be the same as the one that your android app is signed with.  
 You could generate **SHA-1 certificate signature** by the following command:
 
