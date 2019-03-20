@@ -92,7 +92,7 @@ E/StraaS Credential: io.straas.android.sdk.authentication.credential.Credential
                      https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential
 ```
 
-It may be related to providing the wrong client id, package name, or key hashes.
+It may be related to provide the wrong client id, package name, or key hashes.
 You could manually modify the sample code to use the right key hash. For example in `StraasDemoActivity` class make a temporary change to the `onCreate()`:
 ```java
 @Override
