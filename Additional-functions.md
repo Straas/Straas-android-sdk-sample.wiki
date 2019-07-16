@@ -17,3 +17,4 @@ bundle.putParcelable(StraasMediaCore.KEY_LOCATION, location);
 // Set the location
 mediaController.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_SET_LOCATION, bundle);
 ```
+Check [LocationCollector](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/SampleMediaCore/src/main/java/io/straas/android/media/demo/LocationCollector.java) for more example.
