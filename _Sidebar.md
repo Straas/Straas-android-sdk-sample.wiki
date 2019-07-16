@@ -16,7 +16,7 @@
      * [[Playlist|Browse-items#interact-with-mediaitem]]
    * [[Player UI]]
  * [[Additional functions]]
-   * [[Log Location]]
+   * [[Log Location|Additional functions#Log Location]]
 
 ## Streaming
  * [[Streaming]]
