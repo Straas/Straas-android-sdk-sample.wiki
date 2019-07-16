@@ -1,4 +1,4 @@
-## Log location
+## Log Location
 
 **(Coming soon)**
 
