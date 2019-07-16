@@ -15,6 +15,7 @@
      * [[Pagination|Browse-items#pagination]]
      * [[Playlist|Browse-items#interact-with-mediaitem]]
    * [[Player UI]]
+ * [[More functions]]
 
 ## Streaming
  * [[Streaming]]
