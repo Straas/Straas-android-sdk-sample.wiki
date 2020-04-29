@@ -31,4 +31,4 @@
  * [[IPCam Broadcasting | CirCall-IPCam-Broadcasting]]
 
 ## API document
- * [Java document](https://straas.github.io/StraaS-android-sdk-sample/)
+ * [Java document](https://straas.github.io/Straas-android-sdk-sample/)
