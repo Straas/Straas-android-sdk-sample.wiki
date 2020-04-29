@@ -1,26 +1,26 @@
 # Registering your application
-You need to register your application, including your digitally signed `.apk` file's public certificate in the [StraaS CMS](https://cms.straas.io/#/applications), to be able to use all the StraaS Android SDK modules. The following steps explain how to register your application and certificate as well as how to set up your application's authorization credentials.
+You need to register your application, including your digitally signed `.apk` file's public certificate in the [Straas CMS](https://cms.straas.io/#/applications), to be able to use all the Straas Android SDK modules. The following steps explain how to register your application and certificate as well as how to set up your application's authorization credentials.
 
 ## Get Client ID
-After you apply the official account from [StraaS.io](https://straas.io/), you could generate your Client ID by providing the [**SHA-1 certificate signature**](#generate-sha-1-certificate-signature) and [**package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070)) for [StraaS CMS](https://cms.straas.io/#/applications).
+After you apply the official account from [Straas.io](https://straas.io/), you could generate your Client ID by providing the [**SHA-1 certificate signature**](#generate-sha-1-certificate-signature) and [**package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/Straas/Straas-android-sdk-sample/blob/master/CHANGELOG.md#version-070)) for [Straas CMS](https://cms.straas.io/#/applications).
 
-1. Go to the [StraaS CMS](https://cms.straas.io/#/applications) and click **Application** tab.  
+1. Go to the [Straas CMS](https://cms.straas.io/#/applications) and click **Application** tab.  
 2. Click **Create Application**.  
 3. Fill the form as below:
 * **application name**: for yourself to recognize
 * **application type**: **Mobile**
 * **system type**: **Android**
 * [**SHA-1 certificate signature**](#generate-sha-1-certificate-signature)
-* [**Package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-070))
+* [**Package name**](https://developer.android.com/studio/build/application-id.html) (starting from [v0.7.0](https://github.com/Straas/Straas-android-sdk-sample/blob/master/CHANGELOG.md#version-070))
 
 4. Click **Save** and you will get a **Client ID** in this form.  
-5. [Set this Client ID in your project](#set-straas-client-id) and [sign this certificate to your app](https://developer.android.com/studio/publish/app-signing.html#debug-mode), you will be able to use StraaS Android SDK.
+5. [Set this Client ID in your project](#set-straas-client-id) and [sign this certificate to your app](https://developer.android.com/studio/publish/app-signing.html#debug-mode), you will be able to use Straas Android SDK.
 
 
 ### Generate SHA-1 certificate signature
 
 1. Read the [Certificates and keystores](https://developer.android.com/studio/publish/app-signing.html#certificates-keystores).  
-2. Prepare a **keystore** of your own APK. You could generate a keystore by yourself or use the provided keystore [debug.keystore](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/debug.keystore).
+2. Prepare a **keystore** of your own APK. You could generate a keystore by yourself or use the provided keystore [debug.keystore](https://github.com/Straas/Straas-android-sdk-sample/blob/master/debug.keystore).
   - Store password: `android`
   - Key alias: `androiddebugkey`
   - Key password: `android`
@@ -37,7 +37,7 @@ keytool -exportcert -alias <alias_name> -keystore <keystore_file> | openssl sha1
 
 The string `6d2eb151363ed0a10c53df11b7631e7b2e213b30` (which does not includes "(stdin)= ") is your **SHA-1 certificate signature**.
 
-## Set StraaS Client ID
+## Set Straas Client ID
 Open your `build.gradle` of your application Module (which apply the plugin with `com.android.application`).
 
 ### Version `0.6.0` or later
@@ -64,18 +64,18 @@ manifestPlaceholders = [straas_client_id: "$your_client_id", keyA:"valueA", keyB
 ```
 
 ### Version `0.3.0 ~ 0.5.x` 
-Copy [[client_id|SDK-Credential#get-client-id]] into [`gradle.properties`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/gradle.properties#L11) at project root:
+Copy [[client_id|SDK-Credential#get-client-id]] into [`gradle.properties`](https://github.com/Straas/Straas-android-sdk-sample/blob/master/gradle.properties#L11) at project root:
 ```
 your_debug_client_id=xxxxx
 your_release_client_id=xxxxx
 ```
-These value will finally be read in [resValue](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:resValue(java.lang.String%2C%20java.lang.String%2C%20java.lang.String)) by [`build.gralde`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/build.gradle#L36) in sample.
+These value will finally be read in [resValue](http://google.github.io/android-gradle-dsl/current/com.android.build.gradle.internal.dsl.ProductFlavor.html#com.android.build.gradle.internal.dsl.ProductFlavor:resValue(java.lang.String%2C%20java.lang.String%2C%20java.lang.String)) by [`build.gralde`](https://github.com/Straas/Straas-android-sdk-sample/blob/master/build.gradle#L36) in sample.
 
-If you don't want to set this value by [`gradle.properties`](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/gradle.properties#L11), you could set resValue `client_id` immediately as well.
+If you don't want to set this value by [`gradle.properties`](https://github.com/Straas/Straas-android-sdk-sample/blob/master/gradle.properties#L11), you could set resValue `client_id` immediately as well.
 
 ### Before Version `0.3.0`
 1. Open your `strings.xml` file. Example path: /app/src/main/res/values/strings.xml.
-2. Add a new string with the name _**client_id**_ and value as your StraaS _<**client_id**>_.
+2. Add a new string with the name _**client_id**_ and value as your Straas _<**client_id**>_.
 3. Add a meta-data element to the application element:
 ```xml
 <application android:label="@string/app_name" ...>
@@ -86,10 +86,10 @@ If you don't want to set this value by [`gradle.properties`](https://github.com/
 ```
 
 # Troubleshooting 
-If you meet [CredentialFailException.WrongInformationException](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/authentication/credential/CredentialFailException.WrongInformationException.html) after starting your app like this:
+If you meet [CredentialFailException.WrongInformationException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/authentication/credential/CredentialFailException.WrongInformationException.html) after starting your app like this:
 ```bash
-E/StraaS Credential: io.straas.android.sdk.authentication.credential.CredentialFailException$WrongInformationException: Please check your client ID, keystore hashes and applicationId.
-                     https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential
+E/Straas Credential: io.straas.android.sdk.authentication.credential.CredentialFailException$WrongInformationException: Please check your client ID, keystore hashes and applicationId.
+                     https://github.com/Straas/Straas-android-sdk-sample/wiki/SDK-Credential
 ```
 
 It may be related to provide the wrong client id, package name, or key hashes.
