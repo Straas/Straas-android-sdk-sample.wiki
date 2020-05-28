@@ -45,7 +45,7 @@ You could get latest data by polling vales or register callback to keep UI synce
 * Poll values
   * get the current metadata with [_getMetadata()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#getMetadata())
   * get the current playback state with [_getPlaybackState()_](https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html#getPlaybackState())
-  * get the customized metadata through the [_Bundle_](https://developer.android.com/reference/android/os/Bundle.html) key from [_getPlaybackState().getExtras()_](https://developer.android.com/reference/android/support/v4/media/session/PlaybackStateCompat.html#getExtras()) , such as [_LIVE_EXTRA_CURRENT_DATE_TIME_](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#LIVE_EXTRA_CURRENT_DATE_TIME) to fetch the current live date time from HLS [_EXT-X-PROGRAM-DATE-TIME_](https://tools.ietf.org/html/draft-pantos-http-live-streaming-13#section-3.4.5) tag.
+  * get the customized metadata through the [_Bundle_](https://developer.android.com/reference/android/os/Bundle.html) key from [_getPlaybackState().getExtras()_](https://developer.android.com/reference/android/support/v4/media/session/PlaybackStateCompat.html#getExtras()) , such as [_LIVE_EXTRA_CURRENT_DATE_TIME_](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#LIVE_EXTRA_CURRENT_DATE_TIME) to fetch the current live date time from HLS [_EXT-X-PROGRAM-DATE-TIME_](https://tools.ietf.org/html/draft-pantos-http-live-streaming-13#section-3.4.5) tag.
 
 * Register callbacks
 
@@ -72,7 +72,7 @@ We wrap a `MediaControllerCompatHelper` in our sample code to help you execute t
    [mediacontroller]: <https://developer.android.com/reference/android/support/v4/media/session/MediaControllerCompat.html>
 
 ### Foreground Service
-If you want your [MediaBrowserServiceCompat](https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html) [run in foreground](https://developer.android.com/guide/components/services.html#Foreground), you can use custom command [COMMAND_FOREGROUND](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND) to achieve this.  
+If you want your [MediaBrowserServiceCompat](https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html) [run in foreground](https://developer.android.com/guide/components/services.html#Foreground), you can use custom command [COMMAND_FOREGROUND](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND) to achieve this.  
 Here is an example: 
 ```
 MediaControllerCompat controller = MediaControllerCompat.getMediaController(this);
@@ -80,9 +80,9 @@ Bundle bundle = new Bundle();
 bundle.putParcelable(StraasMediaCore.KEY_NOTIFICATION_OPTIONS, new NotificationOptions.Builder().build());
 controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_FOREGROUND, bundle);
 ```
-You could use [NotificationOptions](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/notification/NotificationOptions.html) to adjust your [Notification](https://developer.android.com/reference/android/app/Notification.html).  
-After sending [COMMAND_FOREGROUND](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND), your [MediaBrowserServiceCompat](https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html) will run in foreground and shows a notification when playing.  
-If you want to disable this feature, you could use [COMMAND_STOP_FOREGROUND](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_STOP_FOREGROUND) like the following code:
+You could use [NotificationOptions](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/notification/NotificationOptions.html) to adjust your [Notification](https://developer.android.com/reference/android/app/Notification.html).  
+After sending [COMMAND_FOREGROUND](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND), your [MediaBrowserServiceCompat](https://developer.android.com/reference/android/support/v4/media/MediaBrowserServiceCompat.html) will run in foreground and shows a notification when playing.  
+If you want to disable this feature, you could use [COMMAND_STOP_FOREGROUND](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_STOP_FOREGROUND) like the following code:
 ```
 MediaControllerCompat controller = MediaControllerCompat.getMediaController(this);
 controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_STOP_FOREGROUND, null);
@@ -94,7 +94,7 @@ DVR feature allows you to pause, rewind, and play from any point in the `live st
   * Seeking: Miss something? Seek back and forth in the event by dragging the scrubber backwards and forwards. You'll see the timestamp change as you move the scrubber around, so you'll know where you are.
   * Live: Ready to get back to the real-time coverage of the event? Just click the Live button, and we'll take you there.
  
-First, if you want your player to support DVR feature on live streaming, please check [LIVE_DVR_ENABLED](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_DVR_ENABLED) first and enable your seek bar and live icon UI only if this field is true, here is an example from `StraasPlayerView`:
+First, if you want your player to support DVR feature on live streaming, please check [LIVE_DVR_ENABLED](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_DVR_ENABLED) first and enable your seek bar and live icon UI only if this field is true, here is an example from `StraasPlayerView`:
 
 ```
 boolean isLiveSeekable = metadata.getBundle().getBoolean(VideoCustomMetadata.LIVE_DVR_ENABLED);
@@ -113,7 +113,7 @@ private void switchMode(boolean isLive, boolean isLiveSeekable) {
     }
 ```
 
-Next, for `seeking event`, player will seek back and forth for the live event and also user can click the live icon button to trigger `live event` by sending the custom command [COMMAND_PLAY_AT_LIVE_EDGE](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_PLAY_AT_LIVE_EDGE) to seek the current playback position back to the real-time coverage of live (live edge) and play automatically. Example from `MediaControllerCompatHelper` and `StraasPlayerView`: 
+Next, for `seeking event`, player will seek back and forth for the live event and also user can click the live icon button to trigger `live event` by sending the custom command [COMMAND_PLAY_AT_LIVE_EDGE](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_PLAY_AT_LIVE_EDGE) to seek the current playback position back to the real-time coverage of live (live edge) and play automatically. Example from `MediaControllerCompatHelper` and `StraasPlayerView`: 
 ```
 private ContentSeekBar.TrackingListener mTrackingListener = new ContentSeekBar.TrackingListener() {
         @Override
