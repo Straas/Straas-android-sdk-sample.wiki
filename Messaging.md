@@ -36,7 +36,7 @@ ChatroomManager.initialize().addOnSuccessListener(new OnSuccessListener<Chatroom
 });
 ```
 
-* To get in a chatroom, you can invoke [connect(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#connect-java.lang.String-io.straas.android.sdk.base.identity.Identity-int-). You could decide the target chatroom name, who connect to this chatroom, and whether it is a personal chatroom or not.
+* To get in a chatroom, you can invoke [connect(...)](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#connect-java.lang.String-io.straas.android.sdk.base.identity.Identity-int-). You could decide the target chatroom name, who connect to this chatroom, and whether it is a personal chatroom or not.
 
 ```java
 chatroomManager.connect(CHATROOM_NAME, MemberIdentity.ME, false)
@@ -55,7 +55,7 @@ chatroomManager.connect(CHATROOM_NAME, MemberIdentity.ME, false)
 
 ## Get users/messages
 
-* After getting in a chatroom, you can use [getUsers(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#getUsers-int-int-), [getMessages(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#getMessages-io.straas.android.sdk.messaging.message.MessageRequest-) or other methods to get the information required for setting up your UI.
+* After getting in a chatroom, you can use [getUsers(...)](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#getUsers-int-int-), [getMessages(...)](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#getMessages-io.straas.android.sdk.messaging.message.MessageRequest-) or other methods to get the information required for setting up your UI.
 
 ```java
 MessageRequest request = new MessageRequest.Builder()
@@ -77,7 +77,7 @@ chatroomManager.getMessages(request).addOnCompleteListener(new OnCompleteListene
 
 ## Block/revive users
 
-* After getting in a chatroom, you could use [blockUsers(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#blockUsers-java.util.List-), [reviveUsers(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#reviveUsers-java.util.List-) to change users [role](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/Role.html)
+* After getting in a chatroom, you could use [blockUsers(...)](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#blockUsers-java.util.List-), [reviveUsers(...)](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#reviveUsers-java.util.List-) to change users [role](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/Role.html)
 
 ```java
 chatroomManager.blockUsers(users).addOnCompleteListener(new OnCompleteListener<Void>() {
@@ -110,7 +110,7 @@ chatroomManager.removeMessage(message).addOnCompleteListener(new OnCompleteListe
 ```
 
 ## Listen events
-Create a [EventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/interfaces/EventListener.html) and use it in [addEventListener(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#addEventListener-io.straas.android.sdk.messaging.interfaces.EventListener-) to listen events. For example, when [onMessageAdded(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/interfaces/EventListener.html#onMessageAdded-io.straas.android.sdk.messaging.Message-) callback is invoked, you would get the real-time messages.
+Create a [EventListener](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/interfaces/EventListener.html) and use it in [addEventListener(...)](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#addEventListener-io.straas.android.sdk.messaging.interfaces.EventListener-) to listen events. For example, when [onMessageAdded(...)](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/interfaces/EventListener.html#onMessageAdded-io.straas.android.sdk.messaging.Message-) callback is invoked, you would get the real-time messages.
 
 ## Disconnect
 * If you want to leave the chatroom, remember to call disconnect(...) method to notify server your leaving. You could get the result in [Listen events](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging#listen-events).
