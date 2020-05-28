@@ -95,7 +95,7 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
 }
 ```
 
-### Since 0.4.0, we divide chatroom UI into [ChatroomOutputView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html) & [ChatroomInputView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomInputView.html)
+### Since 0.4.0, we divide chatroom UI into [ChatroomOutputView](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html) & [ChatroomInputView](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomInputView.html)
 
 ChatroomOutputView provides messages list presenting, while ChatroomInputView provides user interface related to inputing, e.g. type & send message.
 
@@ -134,10 +134,10 @@ chatroom.connect(targetChannel, identity);
 
 ### v0.4.0 and later 
 
-* To activate `ChatroomInputView` from `ChatroomOutputView`, after getting `ChatroomOutputView` in activity, you can invoke [connect(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html#connect-java.lang.String-io.straas.android.sdk.base.identity.Identity-int-) to connect to a chatroom, and `ChatroomOutputView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging).
+* To activate `ChatroomInputView` from `ChatroomOutputView`, after getting `ChatroomOutputView` in activity, you can invoke [connect(...)](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html#connect-java.lang.String-io.straas.android.sdk.base.identity.Identity-int-) to connect to a chatroom, and `ChatroomOutputView` also provides `getChatRoomManager()` to return [ChatRoomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging).
 After getting the `chatroomManager`, you can call `chatroomInputView.setChatroomManager(chatroomManager)` to activate the `ChatroomInputView`.
 
-* Besides previous [connect(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html#connect-java.lang.String-io.straas.android.sdk.base.identity.Identity-int-) function to connect to a chatroom (we keep this interface for backward compatibility). **Since 0.4.0**, you can also init a `chatroomManager` (the [detail of chatroomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging)) then call [chatroomOutputView.setChatroomManager(chatroomManager)]() & [chatroomInputView.setChatroomManager(chatroomManager)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomInputView.html#setChatroomManager-io.straas.android.sdk.messaging.ChatroomManager-)` for connecting to a chatroom.
+* Besides previous [connect(...)](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html#connect-java.lang.String-io.straas.android.sdk.base.identity.Identity-int-) function to connect to a chatroom (we keep this interface for backward compatibility). **Since 0.4.0**, you can also init a `chatroomManager` (the [detail of chatroomManager](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/Messaging)) then call [chatroomOutputView.setChatroomManager(chatroomManager)]() & [chatroomInputView.setChatroomManager(chatroomManager)](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomInputView.html#setChatroomManager-io.straas.android.sdk.messaging.ChatroomManager-)` for connecting to a chatroom.
 
 * To enable default `Sticker Panel`, FragmentActivity is required.
 
@@ -146,7 +146,7 @@ After getting the `chatroomManager`, you can call `chatroomInputView.setChatroom
 maven { url "https://raw.github.com/laenger/maven-releases/master/releases" }
 ```
 
-You should inject target chatroom name, [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) in [connect(...)](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html#connect-java.lang.String-io.straas.android.sdk.base.identity.Identity-int-), and flag in.
+You should inject target chatroom name, [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity) in [connect(...)](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html#connect-java.lang.String-io.straas.android.sdk.base.identity.Identity-int-), and flag in.
 
 * target chatroom name：What chatroom name to connect to.
 * [Identity](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/User-Identity)：Who connects to this chatroom
@@ -155,7 +155,7 @@ You should inject target chatroom name, [Identity](https://github.com/StraaS/Str
 ## Listen events
 Chatroom UI SDK provides listeners to learn chatroom status. 
 
-* [`setCredentialAuthorizeListener`](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html#setCredentialAuthorizeListener-io.straas.android.sdk.messaging.ui.interfaces.CredentialAuthorizeListener-)：When credential do authorization, this listener tell success or failure.
+* [`setCredentialAuthorizeListener`](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html#setCredentialAuthorizeListener-io.straas.android.sdk.messaging.ui.interfaces.CredentialAuthorizeListener-)：When credential do authorization, this listener tell success or failure.
 
 ```java
 mChatroomOutputView.setCredentialAuthorizeListener(new CredentialAuthorizeListener() {
@@ -176,7 +176,7 @@ mChatroomOutputView.setCredentialAuthorizeListener(new CredentialAuthorizeListen
 });
 ```
 
-* [`setSendMessageListener`](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomInputView.html#setSendMessageListener-com.google.android.gms.tasks.OnCompleteListener-)： When message sends, this listener tells success or failure.
+* [`setSendMessageListener`](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomInputView.html#setSendMessageListener-com.google.android.gms.tasks.OnCompleteListener-)： When message sends, this listener tells success or failure.
 
 ```java
 chatroomInputView.setSendMessageListener(new OnCompleteListener<Void>() {
@@ -187,7 +187,7 @@ chatroomInputView.setSendMessageListener(new OnCompleteListener<Void>() {
 });
 ```
 
-* [`setEventListener`](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html#setEventListener-io.straas.android.sdk.messaging.interfaces.EventListener-)：This listener tell about chatroom status and other events.
+* [`setEventListener`](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html#setEventListener-io.straas.android.sdk.messaging.interfaces.EventListener-)：This listener tell about chatroom status and other events.
 
 ```java
 chatroom.setEventListener(new EventListener() {
@@ -205,7 +205,7 @@ chatroom.setEventListener(new EventListener() {
 });
 ``` 
 
-More details about callback in listeners, please refer [API document](https://straas.github.io/StraaS-android-sdk-sample/).
+More details about callback in listeners, please refer [API document](https://straas.github.io/Straas-android-sdk-sample/).
 
 ## Disconnect
 * If you want to leave the chatroom, remember to call `disconnect()` method to notify server your leaving.
@@ -215,7 +215,7 @@ chatroom.disconnect();
 ```
 
 ## Style
-* If you want to set the style of [ChatroomOutputView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html) & [ChatroomInputView](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomInputView.html), you can create a style as the name `ChatroomTheme` to set attributes. **Remember to override all of this attributes if you create this style.**
+* If you want to set the style of [ChatroomOutputView](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomOutputView.html) & [ChatroomInputView](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ui/ChatroomInputView.html), you can create a style as the name `ChatroomTheme` to set attributes. **Remember to override all of this attributes if you create this style.**
 For example:
 ```xml
     <style name="ChatroomTheme">
