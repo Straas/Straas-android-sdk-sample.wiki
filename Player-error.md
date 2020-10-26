@@ -91,7 +91,7 @@ String detail = state.getExtras().getString(StraasMediaCore.EVENT_PLAYER_ERROR_M
 
 ## Retry
 
-可以利用 [COMMAND_PLAYER_RETRY](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_PLAYER_RETRY) 進行 retry(不適用於 [SOCKET_CONNECTION_ERROR](#)):
+可以利用 [COMMAND_PLAYER_RETRY](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_PLAYER_RETRY) 進行 retry(不適用於 [SOCKET_CONNECTION_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#SOCKET_CONNECTION_ERROR)):
 
 ```
 MediaControllerCompat controller = ...;
