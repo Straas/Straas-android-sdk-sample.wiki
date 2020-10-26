@@ -71,7 +71,7 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
     - e.g. server 承受 api 達到 rate limit
     - 關於 retry: 如繼續 retry 可能導致 server 負荷更重, 建議需等待一段時間再進行使用
 
-## error detail
+## Error detail
 
 大部分 error 都可以從 EVENT_PLAYER_ERROR_MESSAGE 取得進一步的資訊, 方法如下:
 
