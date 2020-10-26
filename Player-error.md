@@ -73,6 +73,6 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
 
 ## Error detail
 
-大部分 error 都可以從 EVENT_PLAYER_ERROR_MESSAGE 取得進一步的資訊, 方法如下:
+大部分 error 都可以取得進一步的資訊, 方法如下:
 
-從[前面](#ErrorReason)提到的 [PlaybackState](https://developer.android.com/reference/android/media/session/PlaybackState) 中利用[PlaybackState.getExtras()](https://developer.android.com/reference/android/media/session/PlaybackState#getExtras())取得 extras, 再利用 [BaseBundle.getString()](https://developer.android.com/reference/android/os/BaseBundle#getString(java.lang.String)) 取得 
+從[前面](#ErrorReason)提到的 [PlaybackState](https://developer.android.com/reference/android/media/session/PlaybackState) 中利用[PlaybackState.getExtras()](https://developer.android.com/reference/android/media/session/PlaybackState#getExtras())取得 extras, 再利用此 extras 呼叫 [BaseBundle.getString()](https://developer.android.com/reference/android/os/BaseBundle#getString(java.lang.String)) 填入 key: [EVENT_PLAYER_ERROR_MESSAGE](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#EVENT_PLAYER_ERROR_MESSAGE) 取得 detail
