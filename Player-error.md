@@ -80,3 +80,6 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
 ```
 String detail = state.getExtras().getString(StraasMediaCore.EVENT_PLAYER_ERROR_MESSAGE);
 ```
+
+## Error retry
+
