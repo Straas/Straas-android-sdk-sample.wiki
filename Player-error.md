@@ -1,10 +1,16 @@
 # ErrorReason
 
+## Outline
+
+- [Error message](#error-message)
+- [Error detail](#error-detail)
+- [Retry](#retry)
+
+## Error Message
+
 Player 在使用 [playFromMediaId(...)](https://developer.android.com/reference/android/media/session/MediaController.TransportControls#playFromMediaId(java.lang.String,%20android.os.Bundle)) 播放後有可能出現各種 error, 而用戶可以利用 [MediaControllerCompat.registerCallback(...)](https://developer.android.com/reference/kotlin/android/support/v4/media/session/MediaControllerCompat#registerCallback(android.support.v4.media.session.MediaControllerCompat.Callback)) 註冊 callback, 接著就可以從 callback [onPlaybackStateChanged(...)](https://developer.android.com/reference/android/media/session/MediaController.Callback#onPlaybackStateChanged(android.media.session.PlaybackState)) 中拿到 [PlaybackState](https://developer.android.com/reference/android/media/session/PlaybackState), 並利用 [PlaybackState.getErrorMessage()](https://developer.android.com/reference/android/media/session/PlaybackState#getErrorMessage()) 檢查是否有 error 發生
 
 error message 須先轉成 string, 而可能出現的 error message 都記錄在 [ErrorReason](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html) 中, 各 error 從該如何處理為出發點的說明如下:
-
-## Error Message
 
 ### 建議 Retry
 
@@ -77,7 +83,7 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
 
 大部分 error 都可以取得進一步的資訊, 方法如下:
 
-從 [前面](#ErrorReason) 提到的 [PlaybackState](https://developer.android.com/reference/android/media/session/PlaybackState) 中利用 [PlaybackState.getExtras()](https://developer.android.com/reference/android/media/session/PlaybackState#getExtras()) 取得 extras, 再利用此 extras 呼叫 [BaseBundle.getString()](https://developer.android.com/reference/android/os/BaseBundle#getString(java.lang.String)) 填入 key: [EVENT_PLAYER_ERROR_MESSAGE](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#EVENT_PLAYER_ERROR_MESSAGE) 取得 detail:
+從 [前面](#error-message) 提到的 [PlaybackState](https://developer.android.com/reference/android/media/session/PlaybackState) 中利用 [PlaybackState.getExtras()](https://developer.android.com/reference/android/media/session/PlaybackState#getExtras()) 取得 extras, 再利用此 extras 呼叫 [BaseBundle.getString()](https://developer.android.com/reference/android/os/BaseBundle#getString(java.lang.String)) 填入 key: [EVENT_PLAYER_ERROR_MESSAGE](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#EVENT_PLAYER_ERROR_MESSAGE) 取得 detail:
 
 ```
 String detail = state.getExtras().getString(StraasMediaCore.EVENT_PLAYER_ERROR_MESSAGE);
