@@ -35,12 +35,12 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
     - 關於 retry: 因為多為主播端訊號不穩, 所以不確定恢復時間, 建議如果用戶可以等再進行 retry
 
 - [INTERNAL_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#INTERNAL_ERROR)
-    - root cause: 未定義的 player error, 需從 `EVENT_PLAYER_ERROR_MESSAGE` 取得更多資訊以判斷原因
+    - root cause: 未定義的 player error, 需從 [Error detail](#error-detail) 取得更多資訊以判斷原因
     - e.g. player 出現非預期錯誤
     - 關於 retry: 不建議 retry, 因為成功機率不高
 
 - [UNKNOWN](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#UNKNOWN)
-    - root cause: cms server 傳來非預期 http status code, 需從 `EVENT_PLAYER_ERROR_MESSAGE` 取得更多資訊以判斷原因
+    - root cause: cms server 傳來非預期 http status code, 需從 [Error detail](#error-detail) 取得更多資訊以判斷原因
     - e.g. server 出現非預期錯誤 / client 端版本不相容於 server
     - 關於 retry: 不建議 retry, 因為成功機率不高
 
