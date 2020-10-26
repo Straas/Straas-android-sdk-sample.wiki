@@ -1,0 +1,56 @@
+Player 的 error 可以利用 [MediaControllerCompat.registerCallbac(...)](https://developer.android.com/reference/kotlin/android/support/v4/media/session/MediaControllerCompat#registerCallback(android.support.v4.media.session.MediaControllerCompat.Callback)) 註冊 callback, 接著就可以從 callback [onPlaybackStateChanged(...)](https://developer.android.com/reference/android/media/session/MediaController.Callback#onPlaybackStateChanged(android.media.session.PlaybackState)) 中拿到 state, 並利用 [state.getErrorMessage()](https://developer.android.com/reference/android/media/session/PlaybackState#getErrorMessage()) 檢查是否有 error 發生
+
+error message 須先轉成 string, 而可能出現的 error message 都記錄在 ErrorReason 中, 各 error 從該如何處理為出發點的說明如下:
+
+### 建議 Retry
+
+- NETWORK_ERROR
+    - root cause: 大多為和 server 連線出現問題
+    - e.g. client 端網路被關掉
+    - 關於 retry: 如 client 端網路正常, 可嘗試 retry
+- SLOW_INTERNET_SPEED
+    - 和 server 連線狀況不佳, 建議提示使用者此狀況
+    - e.g. client 端被限速
+    - 關於 retry: retry 即可恢復, 但如網路不佳則會持續發生
+
+### 由開發者決定是否 Retry
+
+- SOCKET_CONNECTION_ERROR
+    - root cause: socket 連線中斷
+    - e.g. client 端網路被關掉
+    - 關於 retry: 出現後會導致收不到 [LIVE_BROADCAST_STATE_V2](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_BROADCAST_STATE_V2)、[LIVE_BROADCAST_START_TIME](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_BROADCAST_START_TIME)、[LIVE_STATISTICS_CCU](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_STATISTICS_CCU)、[LIVE_STATISTICS_HIT_COUNT](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_STATISTICS_HIT_COUNT) 這些事件, 而
+- INTERNAL_ERROR
+    - 未定義的 player error, 需從 `EVENT_PLAYER_ERROR_MESSAGE` 取得更多資訊以判斷原因
+    - 給奧創: 建議不 retry, 因為成功機率不高
+    - e.g. player 出現非預期錯誤
+- UNKNOWN
+    - cms server 傳來非預期 http status code, 需從 `EVENT_PLAYER_ERROR_MESSAGE` 取得更多資訊以判斷原因
+    - 給奧創: 建議不 retry, 因為成功機率不高
+    - e.g. server 出現非預期錯誤 / client 端版本不相容於 server
+
+**主播**
+
+- PLAYLIST_STUCK
+    - m3u8 超過一定時間沒有更動, 可以先確認是否有 cache 住, 接著確認開播端是否穩定
+    - e.g. CDN 把 m3u8 cache 住 / 開播端打上來的串流不穩定
+- TEMPORARILY_UNAVAILABLE
+    - data source 拉失敗 (http status code 非 2xx) / 開播端異常終止, 又突然開播 / 找不到 rtmp url
+    - e.g. server 出現非預期錯誤
+
+**不應該 Retry**
+
+- DATA_DESERIALIZE_ERROR
+    - client 端版本和 server 不相容, 請聯繫 iKala
+    - e.g. 所使用 Staas Android SDK 版本過舊
+- NOT_FOUND
+    - 所要求 media 不存在
+    - e.g. 填入錯誤的 media id
+- NOT_PUBLIC
+    - 所要求 media 非公開
+    - e.g. media 設定為不公開
+- MEDIA_PERMISSION_DENIAL
+    - 使用者沒有權限觀看該 media
+    - e.g. 嘗試播放沒有權限觀看的付費 media
+- TOO_MANY_REQUESTS
+    - server 在短時間內收到太多 request
+    - e.g. server 承受 api 達到 rate limit
