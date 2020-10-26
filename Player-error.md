@@ -4,6 +4,8 @@ Player 在使用 [playFromMediaId(...)](https://developer.android.com/reference/
 
 error message 須先轉成 string, 而可能出現的 error message 都記錄在 [ErrorReason](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html) 中, 各 error 從該如何處理為出發點的說明如下:
 
+## Error Message
+
 ### 建議 Retry
 
 - [NETWORK_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#NETWORK_ERROR)
