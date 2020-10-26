@@ -83,3 +83,9 @@ String detail = state.getExtras().getString(StraasMediaCore.EVENT_PLAYER_ERROR_M
 
 ## Retry
 
+可以利用 [COMMAND_PLAYER_RETRY](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_PLAYER_RETRY) 進行 retry:
+
+```
+MediaControllerCompat controller = ...;
+controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_PLAYER_RETRY, null);
+```
