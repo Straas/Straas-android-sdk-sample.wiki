@@ -1,4 +1,4 @@
-### ErrorReason
+# ErrorReason
 
 Player 在使用 [playFromMediaId(...)](https://developer.android.com/reference/android/media/session/MediaController.TransportControls#playFromMediaId(java.lang.String,%20android.os.Bundle)) 播放後有可能出現各種 error, 而用戶可以利用 [MediaControllerCompat.registerCallbac(...)](https://developer.android.com/reference/kotlin/android/support/v4/media/session/MediaControllerCompat#registerCallback(android.support.v4.media.session.MediaControllerCompat.Callback)) 註冊 callback, 接著就可以從 callback [onPlaybackStateChanged(...)](https://developer.android.com/reference/android/media/session/MediaController.Callback#onPlaybackStateChanged(android.media.session.PlaybackState)) 中拿到 state, 並利用 [state.getErrorMessage()](https://developer.android.com/reference/android/media/session/PlaybackState#getErrorMessage()) 檢查是否有 error 發生
 
@@ -44,7 +44,7 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
     - e.g. server 出現非預期錯誤 / client 端版本不相容於 server
     - 關於 retry: 不建議 retry, 因為成功機率不高
 
-**不應該 Retry**
+### 不應該 Retry
 
 - [DATA_DESERIALIZE_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#DATA_DESERIALIZE_ERROR)
     - root cause: client 端版本和 server 不相容, 請聯繫 iKala FAE
@@ -70,3 +70,7 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
     - root cause: server 在短時間內收到太多 request
     - e.g. server 承受 api 達到 rate limit
     - 關於 retry: 如繼續 retry 可能導致 server 負荷更重, 建議需等待一段時間再進行使用
+
+## EVENT_PLAYER_ERROR_MESSAGE
+
+hi
