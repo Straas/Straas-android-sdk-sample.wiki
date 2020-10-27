@@ -38,7 +38,7 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
     - 關於 retry: 因為多為主播端訊號不穩, 所以不確定恢復時間, 建議如果用戶可以等再進行 retry
 
 - [TEMPORARILY_UNAVAILABLE](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#TEMPORARILY_UNAVAILABLE)
-    - root cause: data source 拉失敗 (http status code 非 2xx) / 開播端異常終止, 又突然開播 / 找不到 rtmp url
+    - root cause: 取得 data 失敗 (http status code 非 2xx) / 開播端異常終止, 又突然開播 / 找不到 rtmp url
     - e.g. 開播端切斷網路導致串流異常終止後, 又馬上進行一次開播
     - 關於 retry: 因為多為主播端訊號不穩, 所以不確定恢復時間, 建議如果用戶可以等再進行 retry
 
@@ -48,7 +48,7 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
     - 關於 retry: 不建議 retry, 因為成功機率不高
 
 - [UNKNOWN](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#UNKNOWN)
-    - root cause: cms server 傳來非預期 http status code, 需從 [Error detail](#error-detail) 取得更多資訊以判斷原因
+    - root cause: Straas server 傳來非預期 http status code, 需從 [Error detail](#error-detail) 取得更多資訊以判斷原因
     - e.g. server 出現非預期錯誤 / client 端版本不相容於 server
     - 關於 retry: 不建議 retry, 因為成功機率不高
 
@@ -66,8 +66,8 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
 
 - [NOT_PUBLIC](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#NOT_PUBLIC)
     - root cause: 所要求 media 非公開
-    - e.g. media 設定為不公開
-    - 關於 retry: 需設定為公開後, 才可能播放成功, 在此之前 retry 不會成功
+    - e.g. media 被設定為不公開
+    - 關於 retry: 需將 media 設定為公開後, 才可能播放成功, 在此之前 retry 不會成功
 
 - [MEDIA_PERMISSION_DENIAL](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#MEDIA_PERMISSION_DENIAL)
     - root cause: 使用者沒有權限觀看該 media
