@@ -22,7 +22,7 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
 - [SLOW_INTERNET_SPEED](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#SLOW_INTERNET_SPEED)
     - root cause: 和 server 連線狀況不佳, 建議提示使用者此狀況
     - e.g. client 端被限速
-    - retry 建議: retry 即可恢復, 但如網路不佳則會持續發生
+    - retry 建議: retry 即可恢復, 但如 client 端網路狀況不佳則會持續發生
 
 ### 由開發者決定是否 Retry
 
