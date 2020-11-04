@@ -27,10 +27,9 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
 ### 由開發者決定是否 Retry
 
 - [SOCKET_CONNECTION_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#SOCKET_CONNECTION_ERROR)
-    - root cause: socket 連線中斷
+    - root cause: socket 連線中斷, 且 SDK 內部經過 retry 還是失敗
     - e.g. client 端網路被關掉
-    - retry 建議: 只有出現這個 error 的狀況下並不會導致播放中斷, 這個 error 出現後會導致 [MediaController.Callback](https://developer.android.com/reference/android/media/session/MediaController.Callback) 收不到 [LIVE_BROADCAST_STATE_V2](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_BROADCAST_STATE_V2)、[LIVE_BROADCAST_START_TIME](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_BROADCAST_START_TIME)、[LIVE_STATISTICS_CCU](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_STATISTICS_CCU)、[LIVE_STATISTICS_HIT_COUNT](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_STATISTICS_HIT_COUNT) 這些事件。 
- 如果利用 [COMMAND_PLAYER_RETRY](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_PLAYER_RETRY) 進行 retry, 會以先前的 stream url 進行播放, 不會恢復 socket 連線; 如有需要恢復 socket 連線, 可以從 [playFromMediaId(...)](https://developer.android.com/reference/android/media/session/MediaController.TransportControls#playFromMediaId(java.lang.String,%20android.os.Bundle)) 重新輸入 media id 進行播放
+    - retry 建議: 利用 [playFromMediaId(...)](https://developer.android.com/reference/android/media/session/MediaController.TransportControls#playFromMediaId(java.lang.String,%20android.os.Bundle)) 重新輸入 media id 進行播放或放棄播放該 live event
 
 - [PLAYLIST_STUCK](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#PLAYLIST_STUCK)
     - root cause: m3u8 超過一定時間沒有更動, 可以先確認是否有 cache 住, 接著確認開播端是否穩定
