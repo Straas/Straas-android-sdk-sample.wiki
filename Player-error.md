@@ -98,7 +98,7 @@ controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_PLAYE
 ```
 
 例外:
-- [SOCKET_CONNECTION_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#SOCKET_CONNECTION_ERROR)): 不會恢復 socket 連線
+- [SOCKET_CONNECTION_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#SOCKET_CONNECTION_ERROR): 不會恢復 socket 連線
 - 先前沒有順利取得 stream url: 沒有 stream url 可以進行 retry  
 
 在例外的狀況下, 可以利用 [playFromMediaId(...)](https://developer.android.com/reference/android/media/session/MediaController.TransportControls#playFromMediaId(java.lang.String,%20android.os.Bundle)) 輸入 media id 重新跑一次播放流程即可
