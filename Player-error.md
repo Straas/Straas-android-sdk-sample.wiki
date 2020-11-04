@@ -27,7 +27,7 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
 ### 由開發者決定是否 Retry
 
 - [SOCKET_CONNECTION_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#SOCKET_CONNECTION_ERROR)
-    - root cause: socket 連線中斷, 且 SDK 內部經過 retry 還是失敗
+    - root cause: socket 連線中斷, 且 SDK 內部經過 retry 還是無法恢復連線
     - e.g. client 端網路被關掉
     - retry 建議: 利用 [playFromMediaId(...)](https://developer.android.com/reference/android/media/session/MediaController.TransportControls#playFromMediaId(java.lang.String,%20android.os.Bundle)) 重新輸入 media id 進行播放或放棄播放該 live event
 
