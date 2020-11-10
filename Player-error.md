@@ -100,7 +100,7 @@ String detail = state.getExtras().getString(StraasMediaCore.EVENT_PLAYER_ERROR_M
 
 ## Retry
 
-在 [建議-retry](#建議-retry) 或 [由開發者決定是否 Retry](#由開發者決定是否 Retry) 的狀況下, 大部分都可以利用 [COMMAND_PLAYER_RETRY](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_PLAYER_RETRY) 進行 retry
+在 [建議-retry](#建議-retry) 或 [由開發者決定是否 Retry](#由開發者決定是否-Retry) 的狀況下, 大部分都可以利用 [COMMAND_PLAYER_RETRY](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_PLAYER_RETRY) 進行 retry
 
 ```
 MediaControllerCompat controller = ...;
