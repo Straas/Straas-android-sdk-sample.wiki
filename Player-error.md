@@ -17,7 +17,7 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
 - [NETWORK_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#NETWORK_ERROR)
     - root cause: 取得 media 資訊時失敗
     - e.g. client 端網路被關掉時嘗試播放 media
-    - retry 建議: 如 client 端網路正常, 可重新輸入 media id 進行 retry
+    - retry 建議: 如 client 端網路正常, 可利用 [playFromMediaId(...)](https://developer.android.com/reference/android/media/session/MediaController.TransportControls#playFromMediaId(java.lang.String,%20android.os.Bundle)) 重新輸入 media id 進行 retry
 
 - [DATA_SOURCE_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#DATA_SOURCE_ERROR)
     - root cause: 取得 data source 失敗
@@ -32,7 +32,7 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
 ### 由開發者決定是否 Retry
 
 - [SOCKET_CONNECTION_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#SOCKET_CONNECTION_ERROR)
-    - root cause: socket 連線中斷, 且 SDK 內部經過 retry 還是無法恢復連線
+    - root cause: socket 連線中斷, 且 SDK 內部經過 retry 還是無法連線成功
     - e.g. client 端網路被關掉
     - retry 建議: 利用 [playFromMediaId(...)](https://developer.android.com/reference/android/media/session/MediaController.TransportControls#playFromMediaId(java.lang.String,%20android.os.Bundle)) 重新輸入 media id 進行播放或放棄播放該 live event
 
@@ -108,7 +108,8 @@ controller.getTransportControls().sendCustomAction(StraasMediaCore.COMMAND_PLAYE
 ```
 
 例外:
-- [SOCKET_CONNECTION_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#SOCKET_CONNECTION_ERROR): 不會恢復 socket 連線
-- 先前沒有順利取得 stream url: 沒有 stream url 可以進行 retry  
+- [SOCKET_CONNECTION_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#SOCKET_CONNECTION_ERROR): 需要重新輸入 media id 以復原
+- [NETWORK_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#NETWORK_ERROR): 因取得 media 資訊時就出錯, 故須重新輸入 media id 以復原
+- [UNKNOWN](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#UNKNOWN): 因取得 media 資訊時就出錯, 故須重新輸入 media id 以復原
 
 在例外的狀況下, 可以利用 [playFromMediaId(...)](https://developer.android.com/reference/android/media/session/MediaController.TransportControls#playFromMediaId(java.lang.String,%20android.os.Bundle)) 輸入 media id 重新跑一次播放流程即可
