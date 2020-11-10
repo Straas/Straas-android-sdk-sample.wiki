@@ -17,7 +17,7 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
 - [NETWORK_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#NETWORK_ERROR)
     - root cause: 取得 media 資訊時失敗
     - e.g. client 端網路被關掉時嘗試播放 media
-    - retry 建議: 如 client 端網路正常, 可嘗試 retry
+    - retry 建議: 如 client 端網路正常, 可重新輸入 media id 進行 retry
 
 - [DATA_SOURCE_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#DATA_SOURCE_ERROR)
     - root cause: 取得 data source 失敗
