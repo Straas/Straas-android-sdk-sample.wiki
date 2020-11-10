@@ -15,8 +15,13 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
 ### 建議 Retry
 
 - [NETWORK_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#NETWORK_ERROR)
-    - root cause: 大多為和 server 連線出現問題
-    - e.g. client 端網路被關掉
+    - root cause: 取得 media 資訊時失敗
+    - e.g. client 端網路被關掉時嘗試播放 media
+    - retry 建議: 如 client 端網路正常, 可嘗試 retry
+
+- [DATA_SOURCE_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#DATA_SOURCE_ERROR)
+    - root cause: 取得 data source 失敗
+    - e.g. 播放途中突然關掉 client 端網路
     - retry 建議: 如 client 端網路正常, 可嘗試 retry
 
 - [SLOW_INTERNET_SPEED](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#SLOW_INTERNET_SPEED)
@@ -52,6 +57,11 @@ error message 須先轉成 string, 而可能出現的 error message 都記錄在
     - retry 建議: 不建議 retry, 因為成功機率不高
 
 ### 不應該 Retry
+
+- [UNAUTHORIZED](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#UNAUTHORIZED)
+    - root cause: 使用者的 member token 無效, 可能輸入錯誤或過期
+    - e.g. 使用者的 member token 已過期
+    - retry 建議: 不該 retry, 需更新 member token 後再重新播放
 
 - [DATA_DESERIALIZE_ERROR](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.ErrorReason.html#DATA_DESERIALIZE_ERROR)
     - root cause: client 端版本和 server 不相容, 請聯繫 iKala FAE
