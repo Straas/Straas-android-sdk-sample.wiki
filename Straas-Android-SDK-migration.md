@@ -10,3 +10,6 @@ allprojects {
 }
 ```
 Some libraries Straas Android uses like [ExoPlayer](https://github.com/google/ExoPlayer) are still available on JCenter. As a result, the repository `jcenter()` is still necessary. But we will migrate to the new maven repository before they are not available on JCenter.
+
+
+**2021/5/4 update: version 0.19.0 is available on this repository now**
