@@ -2,6 +2,7 @@
  * [[Use Straas SDK]]
    * [[Registering your App|Use Straas SDK#registering-your-application]]
    * [[Setup Introduction|Use Straas SDK#set-straas-client-id]]
+   * [[Validation|Use Straas SDK#Validation]]
    * [[Troubleshooting|Use Straas SDK#troubleshooting]]
  * [[Straas Member]]
 
