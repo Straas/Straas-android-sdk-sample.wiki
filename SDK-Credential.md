@@ -85,6 +85,19 @@ If you don't want to set this value by [`gradle.properties`](https://github.com/
 </application>
 ```
 
+# Validate
+After validation, validated Apps can start using functions of Straas Android SDK.
+
+### Version `1.0.0` or later
+``` kotlin
+StraasCore.validate
+```
+
+### Before Version `1.0.0`
+``` java
+Credential.
+```
+
 # Troubleshooting 
 If you meet [CredentialFailException.WrongInformationException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/authentication/credential/CredentialFailException.WrongInformationException.html) after starting your app like this:
 ```bash
