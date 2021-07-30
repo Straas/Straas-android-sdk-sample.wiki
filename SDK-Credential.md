@@ -85,7 +85,7 @@ If you don't want to set this value by [`gradle.properties`](https://github.com/
 </application>
 ```
 
-# Validate
+# Validation
 After validation, validated Apps can start using functions of Straas Android SDK.
 
 ### For `media-core-kt` and `messaging-kt`(Version `1.0.0` or later)
