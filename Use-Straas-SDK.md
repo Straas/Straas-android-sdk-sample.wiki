@@ -107,7 +107,7 @@ StraasCore is a singleton object, it means you only need to validate once if you
 The validation is in methods of SDKs like [ChatroomManager.initialize()](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#initialize--), developers don't have to take care of this.
 
 
-# Troubleshooting 
+# Troubleshooting (before Version `1.0.0`)
 If you meet [CredentialFailException.WrongInformationException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/authentication/credential/CredentialFailException.WrongInformationException.html) after starting your app like this:
 ```bash
 E/Straas Credential: io.straas.android.sdk.authentication.credential.CredentialFailException$WrongInformationException: Please check your client ID, keystore hashes and applicationId.
