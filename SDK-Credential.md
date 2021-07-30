@@ -89,6 +89,19 @@ If you don't want to set this value by [`gradle.properties`](https://github.com/
 After validation, validated Apps can start using functions of Straas Android SDK.
 
 ### Version `1.0.0` or later
+
+Kotlin
+``` kotlin
+lifecycleScope.launch {
+     val context = getContext()
+     val straasCore = StraasCore.getInstance(context)
+     straasCore.validate(context)
+}
+```
+After validation, you can use this StraasCore to do create Straas classes, e.g. val chatroomManager = straasCore.createChatroomManager(StraasMember.GUEST)
+
+
+Java
 ``` kotlin
 StraasCore.validate
 ```
