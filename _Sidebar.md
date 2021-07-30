@@ -1,8 +1,8 @@
 ## Authentication
  * [[Use Straas SDK]]
-   * [[Registering your App|SDK Credential#registering-your-application]]
-   * [[Setup Introduction|SDK Credential#set-straas-client-id]]
-   * [[Troubleshooting|SDK Credential#troubleshooting]]
+   * [[Registering your App|Use Straas SDK#registering-your-application]]
+   * [[Setup Introduction|Use Straas SDK#set-straas-client-id]]
+   * [[Troubleshooting|Use Straas SDK#troubleshooting]]
  * [[User Identity]]
 
 ## Player
