@@ -98,7 +98,9 @@ lifecycleScope.launch {
      straasCore.validate(context)
 }
 ```
-After validation, you can use this straasCore to do create Straas modules, e.g. `val chatroomManager = straasCore.createChatroomManager(StraasMember.GUEST)`
+After validation, you can use this straasCore to do create Straas modules, e.g. `val chatroomManager = straasCore.createChatroomManager(StraasMember.GUEST)`.
+
+StraasCore is a singleton object, it means you only need to validate once if you pass.
 
 ### For other cases
 
