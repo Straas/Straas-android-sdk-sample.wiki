@@ -5,6 +5,8 @@ If you want to distinguish users, you can put Straas member token in. Use two st
  * [Create a Straas member](https://github.com/Straas/web-document/wiki/Register-a-member-avatar-in-Straas#create-a-new-member)
  * [Create Straas member token](https://github.com/Straas/Straas-web-document/wiki/Authentication#get-a-member-token)
 
+Then, create the object represents straas end user in SDK:
+
 ### Version 1.0.0 or later
 
 ```kotlin
