@@ -88,9 +88,9 @@ If you don't want to set this value by [`gradle.properties`](https://github.com/
 # Validate
 After validation, validated Apps can start using functions of Straas Android SDK.
 
-### Version `1.0.0` or later
+### For `media-core-kt` and `messaging-kt`(Version `1.0.0` or later)
 
-Kotlin
+Use kotlin:
 ``` kotlin
 lifecycleScope.launch {
      val context = getContext()
@@ -98,18 +98,12 @@ lifecycleScope.launch {
      straasCore.validate(context)
 }
 ```
-After validation, you can use this StraasCore to do create Straas classes, e.g. val chatroomManager = straasCore.createChatroomManager(StraasMember.GUEST)
+After validation, you can use this straasCore to do create Straas modules, e.g. `val chatroomManager = straasCore.createChatroomManager(StraasMember.GUEST)`
 
+### For other cases
 
-Java
-``` kotlin
-StraasCore.validate
-```
+The validation is in methods of SDKs like [ChatroomManager.initialize()](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#initialize--), developers don't have to take care of this.
 
-### Before Version `1.0.0`
-``` java
-Credential.
-```
 
 # Troubleshooting 
 If you meet [CredentialFailException.WrongInformationException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/authentication/credential/CredentialFailException.WrongInformationException.html) after starting your app like this:
