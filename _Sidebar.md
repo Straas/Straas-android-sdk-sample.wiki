@@ -3,7 +3,7 @@
    * [[Registering your App|Use Straas SDK#registering-your-application]]
    * [[Setup Introduction|Use Straas SDK#set-straas-client-id]]
    * [[Troubleshooting|Use Straas SDK#troubleshooting]]
- * [[Member]]
+ * [[Straas Member]]
 
 ## Player
  * [[Media browser and playback]]
