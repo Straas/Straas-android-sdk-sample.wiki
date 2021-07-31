@@ -1,6 +1,6 @@
 # Overview
 
-StraaS Messaging SDK provides a easy way to establish a Real-Time chatroom or message board!
+StraaS Messaging SDK provides an easy way to establish a Real-Time chatroom or message board!
 
 This page will show you how to use messaging SDK in kotlin.
 
