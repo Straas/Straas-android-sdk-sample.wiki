@@ -51,16 +51,28 @@ Here are some mapping for old functions to new functions:
 - [PLAY_OPTION_LIVE_LOW_LATENCY](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#PLAY_OPTION_LIVE_LOW_LATENCY) -> **PlayOptions.liveLowLatency**
 - [StraasMediaCore#setPlaneProjectionMode(...)](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#setPlaneProjectionMode-int-) -> **StraasPlayer.videoScalingMode**
    - We rename all of them and remove [PLANE_PROJECTION_MODE_FIT](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#PLANE_PROJECTION_MODE_FIT), but we demonstrate how to fulfill this mode in sample.
-
-- [COMMAND_DISABLE_AUDIO](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_DISABLE_AUDIO) -> **StraasPlayer.audioDisabled**
-- [COMMAND_DISABLE_AUDIO](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_DISABLE_AUDIO) -> **StraasPlayer.audioDisabled**
-
+- [LiveEventListener](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/LiveEventListener.html) -> **LiveEventListener**
+- [CancelledException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.CancelledException.html) -> [CancellationException](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.coroutines.cancellation/-cancellation-exception/)
+   - We use kotlin original instead.
+- [DataDeserializationException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.DataDeserializationException.html) -> **DataSerializationException**
+- [DataDeserializationException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.DataDeserializationException.html) -> **DataSerializationException**
+- [InternalException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.InternalException.html) -> **DataSerializationException**
+- [InvalidLiveIdException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.InvalidLiveIdException.html) -> **RequestRejectedException**
+- [NetworkException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.NetworkException.html) -> **NetworkException**
+- [NotFoundException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.NotFoundException.html) -> **NotFoundException**
+- [PermissionDenialException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.PermissionDeniedException.html) -> **PermissionDenialException**
+- [RequestRejectedException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.RequestRejectedException.html) -> **RequestRejectedException**
+- [ServerException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.ServerException.html) -> **ServerException**
+- [SocketConnectionException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.SocketConnectionException.html) -> **SocketConnectionException**
+- [TooManyRequestException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.TooManyRequestException.html) -> **TooManyRequestException**
+- [UnauthorizedException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.UnauthorizedException.html) -> **UnauthorizedException**
+- [UnavailableException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.UnavailableException.html) -> **UnavailableException**
+- [UnprocessableEntityException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.UnprocessableEntityException.html) -> **UnprocessableEntityException**
 
 Functions to be removed
-- [COMMAND_FOREGROUND](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND) is removed and demonstrated in sample
-- [COMMAND_FOREGROUND](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#DISPLAY_MODE_CARDBOARD)
-- [DRM supported](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#DRM_LICENSE_URL)
-
-- [COMMAND_FOREGROUND](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#DISPLAY_MODE_CARDBOARD)
+- [COMMAND_FOREGROUND](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND)
+   - We remove it from SDK and demonstrated it in sample.
+- [DRM](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#DRM_LICENSE_URL)
+- [ImaHelper](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/ImaHelper.html)
 
 ## messaging-kt
