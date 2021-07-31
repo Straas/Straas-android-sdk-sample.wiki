@@ -15,17 +15,67 @@ val straasPlayer = StraasCore.getInstance(context).createStraasPlayer(context, S
 
 StraasPlayer can play Straas media as a player.
 
-- Play a video
+- Attach Surface
+
+Before we start playing a Straas media, we need to notify StraasPlayer which [Surface](https://developer.android.com/reference/android/view/Surface) to render.
+
+In this example, we use SurfaceView for the View to render.
+``` kotlin
+val surfaceView = //get your SurfaceView
+surfaceView.holder.addCallback(object : SurfaceHolder.Callback {
+    override fun surfaceCreated(holder: SurfaceHolder) {
+        straasPlayer.attachSurface(holder.surface)
+    }
+
+    override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
+        straasPlayer.attachSurface(holder.surface)
+    }
+
+    override fun surfaceDestroyed(holder: SurfaceHolder) {
+        straasPlayer.attachSurface(null)
+    }
+})
+surfaceView.holder.surface?.let {
+    if (it.isValid) {
+        straasPlayer.attachSurface(it)
+    }
+}
+```
+
+
+## Play Straas media
+
+StraasPlayer can play PlayItems, i.e. LivePlayItem, VideoPlayItem, and PlaylistPlayItem.
+
+- Play Video
 
 To player a video, we need to get a VideoPlayItem by MediaApiManager first, see [fetching video information](https://github.com/Straas/Straas-android-sdk-sample/wiki/Fetch-Straas-media-information#fetching-video-information-by-mediaapimanager) for more information.
 ``` kotlin
 lifecycleScope.launch {
-    val videoPlayItem = try {
-        mediaApiManager.getVideo(id)
+    try {
+        val videoPlayItem mediaApiManager.getVideo(id)
+        straasPlayer.play(videoPlayItem)
     } catch (e: Exception) {
         //handle exception
     }
-    straasPlayer.play(videoPlayItem)
 }
 ```
 
+- Play playlist items
+
+You need to create PlaylistPlayItem by passing playlistItems.  
+``` kotlin
+lifecycleScope.launch {
+    try {
+        val listData = mMediaApiManager.getPlaylistItems(id)
+        mStraasPlayer.play(PlaylistPlayItem(listData.items))
+    } catch (e: Exception) {
+        //handle exception
+    }
+}
+```
+
+If you want to play more playlist items, you can passing more **PlaylistItems** to **PlaylistPlayItem**.  
+Then, you can use **skipToNext**, **skipToPrevious**, and **skipToQueueItem** to play target playlist item in the PlaylistPlayItem.
+
+Note. You can know the current playlist queue information by **queueItems** and **queueItemsIndex**
