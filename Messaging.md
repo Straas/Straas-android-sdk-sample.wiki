@@ -16,7 +16,7 @@ compile 'io.straas.android.sdk:straas-messaging:X.X.X'
 ```
 
 ## Credential
-Fill up [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable messaging SDK.
+Fill up [Using Straas SDK](https://github.com/Straas/Straas-android-sdk-sample/wiki/Use-Straas-SDK) to enable messaging SDK.
 
 ## Connect to a chatroom
 
