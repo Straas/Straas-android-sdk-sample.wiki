@@ -15,6 +15,8 @@ val straasPlayer = StraasCore.getInstance(context).createStraasPlayer(context, S
 
 StraasPlayer can play Straas media as a player.
 
+You will need to execute [suspend functions](https://kotlinlang.org/docs/composing-suspending-functions.html#lazily-started-async), so you need a [CoroutineScope](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/coroutine-scope.html). In this page, we use [lifecyclescope](https://developer.android.com/topic/libraries/architecture/coroutines#lifecyclescope) as the CoroutineScope.
+
 - Attach Surface
 
 Before we start playing a Straas media, we need to notify StraasPlayer which [Surface](https://developer.android.com/reference/android/view/Surface) to render.
@@ -72,6 +74,16 @@ lifecycleScope.launch {
     straasPlayer.play(livePlayItem)
 }
 ```
+When you start to play a live event. You can observe properties change of a live event like **liveBroadcastStateV2**, **liveBroadcastStartTimeMs**, **liveStatisticCcu**, and **liveStatisticHitCount** via [StateFlow](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-state-flow/).
+
+```kotlin
+lifecycleScope.launch {
+    straasPlayer.liveBroadcastStateV2.collect { broadcastStateV2 ->
+        //handle new liveBroadcastStateV2
+    }
+}
+```
+
 
 
 - Play playlist items
@@ -92,3 +104,48 @@ If you want to play more playlist items, you can passing more **PlaylistItems** 
 Then, you can use **skipToNext**, **skipToPrevious**, and **skipToQueueItem** to play target playlist item in the PlaylistPlayItem.
 
 Note. You can know the current playlist queue information by **queueItems** and **queueItemsIndex**
+
+## Observe playback state change
+
+You can get the playback state or observe the change of it by **StraasPlayer.playbackState** in [StateFlow](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-state-flow/).
+
+
+``` kotlin
+val currentPlaybaskState = straasPlayer.playbackState.value
+// handle current playback state
+```
+
+``` kotlin
+lifecycleScope.launch {
+    straasPlayer.playbackState.collect { playbackState ->
+        // handle new playback state
+    }
+}
+```
+
+## Error handle
+
+StraasPlayer broadcast error by **event.OnError** in [SharedFlow](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-shared-flow/index.html)
+
+``` kotlin
+lifecycleScope.launch {
+    straasPlayer.event.collect { event ->
+        if (event is io.straas.android.sdk.media.model.Event.OnError) {
+            val exception = event.exception
+            // handle exception
+        }
+    }
+}
+```
+
+## Other functions of StraasPlayer
+
+There are many functions in StraasPlayer.  
+Here are some examples:
+
+- **playbackSpeed**: To set or get the playback state.
+- **textTrack**: To get the text track, so you can show them on UI.
+- **getCurrentPosition**: Get the current playback position.
+- ...
+
+There are still some functions in StraasPlayer, you can read the **API document** for more information.
