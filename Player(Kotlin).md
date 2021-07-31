@@ -6,53 +6,26 @@ You can use StraasPlayer to play Straas media.
 
 ## Create StraasPlayer
 
-- Use straasCore.createStraasPlayer to create a MediaApiManager first:
+- Use straasCore.createStraasPlayer to create a StraasPlayer:
 ```kotlin
 val straasPlayer = StraasCore.getInstance(context).createStraasPlayer(context, StraasMember.GUEST)
 ```
 
-## Fetching video information by MediaApiManager
+## Functions of StraasPlayer
 
-All of these requests are implemented in [suspend function](https://kotlinlang.org/docs/composing-suspending-functions.html#lazily-started-async), so you need to execute these functions in a [CoroutineScope](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/coroutine-scope.html).  We use [lifecyclescope](https://developer.android.com/topic/libraries/architecture/coroutines#lifecyclescope) as an example in this page.
+StraasPlayer can play Straas media as a player.
 
-### Get Live event information
+- Play a video
+
+To player a video, we need to get a VideoPlayItem by MediaApiManager first, see [fetching video information](https://github.com/Straas/Straas-android-sdk-sample/wiki/Fetch-Straas-media-information#fetching-video-information-by-mediaapimanager) for more information.
 ``` kotlin
 lifecycleScope.launch {
-    try {
-        val liveInfo = mediaApiManager.getLive(liveEventId)
+    val videoPlayItem = try {
+        mediaApiManager.getVideo(id)
     } catch (e: Exception) {
-        // handle exception
+        //handle exception
     }
+    straasPlayer.play(videoPlayItem)
 }
 ```
 
-### Get listing information
-
-- Get public live event list
-```kotlin
-lifecycleScope.launch {
-    val listData = mMediaApiManager.getLiveList()
-}
-```
-
-We won't load all the live event once because there are too many live events. You can use getLiveListByPageUrl with the pageUrl in last page to get the next page.
-
-Note. ListData.nextPageUrl may be null if there is no next page.
-```kotlin
-lifecycleScope.launch {
-    listData.nextPageUrl?.let { pageUrl ->
-        mMediaApiManager.getLiveListByPageUrl(pageUrl)   
-    }?: kotlin.run { 
-        // handle no next page url
-    }
-}
-```
-
-- Get VOD of live event
-
-You can also get the VOD of live event by MediaApiManager.getVideoListOfLive:
-```kotlin
-lifecycleScope.launch {
-    val listData = mMediaApiManager.getVideoListOfLive(liveId)
-}
-```
