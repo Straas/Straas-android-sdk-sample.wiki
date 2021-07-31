@@ -75,15 +75,20 @@ The usage are the same, see **StraasMember** for more information.
 - [UnavailableException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.UnavailableException.html) -> **UnavailableException**
 - [UnprocessableEntityException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.UnprocessableEntityException.html) -> **UnprocessableEntityException**
 
+
 ### Functions to be removed
 - [COMMAND_FOREGROUND](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND)
    - We remove it from SDK and demonstrated it in sample.
 - [DRM](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#DRM_LICENSE_URL)
 - [ImaHelper](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/ImaHelper.html)
+- The unit of duration was changed to second.
+- We don't support external url now.
+- We don't support 360 media content now.
+- BroadcastStateV2 will change to NULL if errors happen.
 
-### Function usage
 
-There are still some functions change. To know how to use them, please read [MediaCore(Kotlin)](https://github.com/Straas/Straas-android-sdk-sample/wiki/MediaCore(Kotlin)).
+### Other changes
 
+- There are still some functions change. To know how to use them, please read [MediaCore(Kotlin)](https://github.com/Straas/Straas-android-sdk-sample/wiki/MediaCore(Kotlin)).
 
 ## messaging-kt
