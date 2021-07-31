@@ -1,0 +1,66 @@
+# Overview
+
+In Straas SDK 1.0.0, we add 3 SDK: `core`, `straas-media-core-kt`, and `straas-messaging-kt`
+
+- `core` is a replacement of SDK `authentication`  
+- `straas-media-core-kt` is a new version `media-core` SDK.
+- `straas-messaging-kt` is a new version `messaging` SDK.
+
+We implemented these SDKs in kotlin so developers can use many kotlin API like [StateFlow](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-state-flow/), [SharedFlow](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-shared-flow/index.html), [Suspending functions](https://www.google.com/search?q=kotlin+suspend+function&rlz=1C5CHFA_enTW931TW931&oq=kotlin+suspend&aqs=chrome.1.69i57j0i512l6j69i60.2299j0j4&sourceid=chrome&ie=UTF-8), etc. to make your code cleaner.  
+Besides, we change many interfaces and implement some of them in suspending function to make them more friendly.  
+Now, we are going to introduce how to migrate to new version SDK.
+
+## Core
+
+`core` is a replacement of SDK `authentication`, there are two changes:
+
+
+### Validation
+
+In core, we change the way to do [validation](https://github.com/Straas/Straas-android-sdk-sample/wiki/Use-Straas-SDK#Validation).  
+If you are going to use `straas-media-core-kt` and/or `straas-messaging-kt`, please take a look at [validation](https://github.com/Straas/Straas-android-sdk-sample/wiki/Use-Straas-SDK#Validation) to do the validation.  
+If you didn't call `Credential.validate()` by yourself and you won't use `straas-media-core-kt` or `straas-messaging-kt`, you don't have to do any change.
+
+
+### Identity to StraasMember
+
+Now, we use **StraasMember** to replace **Identity**.  
+The usage are the same, see **StraasMember** for more information.
+
+
+## media-core-kt
+
+`straas-media-core-kt` is a whole new version of `straas-media-core` written in kotlin. We don't use [StraasMediaCore](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html) or [MediaBrowser](https://developer.android.com/reference/android/media/browse/MediaBrowser) as the interface in this version. Instead, we design our own interface for better flexibility.
+
+Here are some mapping for old functions to new functions:
+
+- [COMMAND_DISABLE_AUDIO](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_DISABLE_AUDIO) -> **StraasPlayer.audioDisabled**
+- [COMMAND_SET_LOCATION](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_SET_LOCATION) -> **StraasPlayer.location**
+- [COMMAND_SET_PLAYBACK_SPEED](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_SET_PLAYBACK_SPEED) -> **StraasPlayer.playbackSpeed**
+- [COMMAND_GET_VIDEO_FORMATS](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_GET_VIDEO_FORMATS) -> **StraasPlayer.getVideoFormats**
+- [COMMAND_SET_FORMAT_INDEX](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_SET_FORMAT_INDEX) -> **StraasPlayer.setVideoFormatIndex**
+- [COMMAND_PLAY_AT_LIVE_EDGE](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_PLAY_AT_LIVE_EDGE) -> **StraasPlayer.playAtLiveEdge**
+- [COMMAND_PLAYER_RETRY](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_PLAYER_RETRY) -> **StraasPlayer.retry**
+- [EXTRA_TEXT_TRACKS_INFO](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#EXTRA_TEXT_TRACKS_INFO) -> **VideoInfo.textTracks**
+- [LIVE_BROADCAST_STATE_V2](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_BROADCAST_STATE_V2) -> **StraasPlayer.liveBroadcastStateV2**
+- [LIVE_BROADCAST_START_TIME](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_BROADCAST_START_TIME) -> **StraasPlayer.liveBroadcastStartTimeMs**
+- [LIVE_STATISTICS_CCU](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_STATISTICS_CCU) -> **StraasPlayer.liveStatisticCcu**
+- [LIVE_STATISTICS_HIT_COUNT](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/VideoCustomMetadata.html#LIVE_STATISTICS_HIT_COUNT) -> **StraasPlayer.liveStatisticHitCount**
+- [PLAY_OPTION_SEEK_TIME](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#PLAY_OPTION_SEEK_TIME) -> **PlayOptions.seekTime**
+- [PLAY_OPTION_HLS_LIVE_SYNC_INTERVAL_COUNT](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#PLAY_OPTION_HLS_LIVE_SYNC_INTERVAL_COUNT) -> **PlayOptions.hlsLiveSyncIntervalCount**
+- [PLAY_OPTION_LIVE_LOW_LATENCY](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#PLAY_OPTION_LIVE_LOW_LATENCY) -> **PlayOptions.liveLowLatency**
+- [StraasMediaCore#setPlaneProjectionMode(...)](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#setPlaneProjectionMode-int-) -> **StraasPlayer.videoScalingMode**
+   - We rename all of them and remove [PLANE_PROJECTION_MODE_FIT](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#PLANE_PROJECTION_MODE_FIT), but we demonstrate how to fulfill this mode in sample.
+
+- [COMMAND_DISABLE_AUDIO](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_DISABLE_AUDIO) -> **StraasPlayer.audioDisabled**
+- [COMMAND_DISABLE_AUDIO](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_DISABLE_AUDIO) -> **StraasPlayer.audioDisabled**
+
+
+Functions to be removed
+- [COMMAND_FOREGROUND](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND) is removed and demonstrated in sample
+- [COMMAND_FOREGROUND](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#DISPLAY_MODE_CARDBOARD)
+- [DRM supported](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#DRM_LICENSE_URL)
+
+- [COMMAND_FOREGROUND](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#DISPLAY_MODE_CARDBOARD)
+
+## messaging-kt
