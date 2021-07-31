@@ -12,7 +12,7 @@ Now, we are going to introduce how to migrate to new version SDK.
 
 ## Core
 
-`core` is a replacement of SDK `authentication`, there are two changes:
+`core` is a replacement of SDK `authentication`, there are some changes:
 
 
 ### Validation
@@ -26,6 +26,12 @@ If you didn't call `Credential.validate()` by yourself and you won't use `straas
 
 Now, we use **StraasMember** to replace **Identity**.  
 The usage are the same, see **StraasMember** for more information.
+
+### Exception
+
+- [NetworkException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/base/credential/CredentialFailException.NetworkException.html) -> **NetworkException**
+- [ServerException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/base/credential/CredentialFailException.ServerException.html) -> **ServerException**
+- [WrongInformationException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/base/credential/CredentialFailException.WrongInformationException.html) -> **WrongInformationException**
 
 
 ## media-core-kt
