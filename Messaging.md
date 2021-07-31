@@ -15,7 +15,7 @@ X.X.X is your preferred version. For the version information, see
 compile 'io.straas.android.sdk:straas-messaging:X.X.X'
 ```
 
-## Credential
+## Validation
 Fill up [Using Straas SDK](https://github.com/Straas/Straas-android-sdk-sample/wiki/Use-Straas-SDK) to enable messaging SDK.
 
 ## Connect to a chatroom
