@@ -1,8 +1,15 @@
 # Overview
 
-This page shows how to use messaging SDK in kotlin.
+StraaS Messaging SDK provides a easy way to establish a Real-Time chatroom or message board!
 
-The main component of messaging SDK is **ChatroomManager**. So, we need to create one first.
+This page will show you how to use messaging SDK in kotlin.
+
+# Getting Started
+This shows you how to use Messaging SDK step by step
+
+## Include
+Add dependency using Gradle.
+See [README](https://github.com/Straas/Straas-android-sdk-sample#using-straas-android-sdk)
 
 ## Create ChatroomManager
 
@@ -10,6 +17,7 @@ The main component of messaging SDK is **ChatroomManager**. So, we need to creat
 ```kotlin
 val chatroomManager = StraasCore.getInstance(context).createChatroomManager(StraasMember.GUEST)
 ```
+
 
 ## Functions of StraasPlayer
 
