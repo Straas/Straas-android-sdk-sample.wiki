@@ -52,26 +52,39 @@ StraasPlayer can play PlayItems, i.e. LivePlayItem, VideoPlayItem, and PlaylistP
 To player a video, we need to get a VideoPlayItem by MediaApiManager first, see [fetching video information](https://github.com/Straas/Straas-android-sdk-sample/wiki/Fetch-Straas-media-information#fetching-video-information-by-mediaapimanager) for more information.
 ``` kotlin
 lifecycleScope.launch {
-    try {
-        val videoPlayItem mediaApiManager.getVideo(id)
-        straasPlayer.play(videoPlayItem)
+    val videoPlayItem = try {
+        mediaApiManager.getVideo(id)
     } catch (e: Exception) {
         //handle exception
     }
+    straasPlayer.play(videoPlayItem)
 }
 ```
+
+- Play live event
+``` kotlin
+lifecycleScope.launch {
+    val livePlayItem = try {
+        mediaApiManager.getLive(liveId)
+    } catch (e: Exception) {
+        //handle exception
+    }
+    straasPlayer.play(livePlayItem)
+}
+```
+
 
 - Play playlist items
 
 You need to create PlaylistPlayItem by passing playlistItems.  
 ``` kotlin
 lifecycleScope.launch {
-    try {
-        val listData = mMediaApiManager.getPlaylistItems(id)
-        mStraasPlayer.play(PlaylistPlayItem(listData.items))
+    val listData = try {
+        mMediaApiManager.getPlaylistItems(id)
     } catch (e: Exception) {
         //handle exception
     }
+    mStraasPlayer.play(PlaylistPlayItem(listData.items))
 }
 ```
 
