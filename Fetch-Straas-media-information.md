@@ -19,9 +19,12 @@ All of these requests are implemented in [suspend function](https://kotlinlang.o
 ``` kotlin
 lifecycleScope.launch {
     try {
-        val live = mediaApiManager.getLive(liveEventId)
+        val liveInfo = mediaApiManager.getLive(liveEventId)
     } catch (e: Exception) {
         // handle exception
     }
 }
 ```
+
+- Get listing information
+
