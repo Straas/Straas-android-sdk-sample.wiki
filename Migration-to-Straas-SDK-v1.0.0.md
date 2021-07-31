@@ -32,7 +32,7 @@ The usage are the same, see **StraasMember** for more information.
 
 `straas-media-core-kt` is a whole new version of `straas-media-core` written in kotlin. We don't use [StraasMediaCore](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html) or [MediaBrowser](https://developer.android.com/reference/android/media/browse/MediaBrowser) as the interface in this version. Instead, we design our own interface for better flexibility.
 
-Here are some mapping for old functions to new functions:
+### Here are some mapping for old functions to new functions:
 
 - [COMMAND_DISABLE_AUDIO](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_DISABLE_AUDIO) -> **StraasPlayer.audioDisabled**
 - [COMMAND_SET_LOCATION](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_SET_LOCATION) -> **StraasPlayer.location**
@@ -69,10 +69,15 @@ Here are some mapping for old functions to new functions:
 - [UnavailableException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.UnavailableException.html) -> **UnavailableException**
 - [UnprocessableEntityException](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/MediaException.UnprocessableEntityException.html) -> **UnprocessableEntityException**
 
-Functions to be removed
+### Functions to be removed
 - [COMMAND_FOREGROUND](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#COMMAND_FOREGROUND)
    - We remove it from SDK and demonstrated it in sample.
 - [DRM](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html#DRM_LICENSE_URL)
 - [ImaHelper](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/ImaHelper.html)
+
+### Function usage
+
+There are still some functions change. To know how to use them, please read [MediaCore(Kotlin)](https://github.com/Straas/Straas-android-sdk-sample/wiki/MediaCore(Kotlin)).
+
 
 ## messaging-kt
