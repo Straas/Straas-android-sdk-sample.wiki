@@ -28,7 +28,7 @@ lifecycleScope.launch {
 
 ### Get listing information
 
-Get public live event list:
+- Get public live event list
 ```kotlin
 lifecycleScope.launch {
     val listData = mMediaApiManager.getLiveList()
@@ -45,5 +45,14 @@ lifecycleScope.launch {
     }?: kotlin.run { 
         // handle no next page url
     }
+}
+```
+
+- Get VOD of live event
+
+You can also get the VOD of live event by MediaApiManager.getVideoListOfLive:
+```kotlin
+lifecycleScope.launch {
+    val listData = mMediaApiManager.getVideoListOfLive(liveId)
 }
 ```
