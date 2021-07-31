@@ -34,3 +34,11 @@ lifecycleScope.launch {
 }
 ```
 
+## Stop
+
+If you don't need to observe these properties anymore, remember to call **stop** to disconnect from server and save the resources.
+``` kotlin
+liveEventListener.stop()
+```
+
+
