@@ -9,7 +9,7 @@ This shows you how to use Messaging SDK step by step
 
 ## Include
 Add dependency using Gradle.
-See [Using Straas Android SDK](https://github.com/Straas/Straas-android-sdk-sample#using-straas-android-sdk) and add SDK `straas-messaging-kt`.
+Add SDK `straas-messaging-kt` first. See [Using Straas Android SDK](https://github.com/Straas/Straas-android-sdk-sample#using-straas-android-sdk) for more information.
 
 
 ## Create ChatroomManager
