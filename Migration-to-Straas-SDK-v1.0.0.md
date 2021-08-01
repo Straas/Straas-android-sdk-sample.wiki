@@ -88,6 +88,9 @@ Instead, we design our own interface for better flexibility.
 - We don't support 360 media content now.
 - BroadcastStateV2 will change to NULL if errors happen.
 
+### Implementation improvement
+
+There are still many internal improvement of the implementation for better user experience, this might change the way SDK works.
 
 ### Document
 
