@@ -4,6 +4,8 @@ This page shows how to fetch Straas media information in kotlin.
 
 You can use MediaApiManager to fetch Straas media information.
 
+If you haven't read [MediaCore(Kotlin)](https://github.com/Straas/Straas-android-sdk-sample/wiki/MediaCore(Kotlin)), please read it first.
+
 ## Create MediaApiManager
 
 - Use straasCore.createMediaApiManager to create a MediaApiManager first:
