@@ -152,8 +152,24 @@ lifecycleScope.launch {
         // handle new ChatMode
     }
 }
-``` 
+```
 
+### Behavior changes
+
+- [EventListener.onChatWriteModeChanged()](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/interfaces/EventListener.html#onChatWriteModeChanged-io.straas.android.sdk.messaging.ChatMode-) -> **Event.ChatModeChanged**
+- [MessageRequest](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/message/MessageRequest.html) -> **MsgReqParams**
+- [getAggregatedData](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#getAggregatedData-io.straas.android.sdk.messaging.message.MessageRequest-) -> **getAggregatedDataHistory**
+- Add detail messages in **ServerException**
+- Adjust the message in **NotFoundException**
+- IllegalStateException when execute [updateNickName](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#updateNickname-java.lang.String-) -> wrap it with **RequestRejectedException**
+- Remove unused Role: [GLOBAL_MANAGER](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/Role.html#GLOBAL_MANAGER) and [MASTER](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/Role.html#MASTER)
+- updateUserRole
+
+
+
+### Implementation improvement
+
+There are still many internal improvement of the implementation for better user experience, this might change the way SDK works.
 
 ### Document
 
