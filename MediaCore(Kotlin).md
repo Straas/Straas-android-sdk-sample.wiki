@@ -1,10 +1,23 @@
 # Overview
 
-This page introduce how to use the SDK `straas-media-core-kt`. 
+Straas MediaCore SDK provides functions to interact with Straas media like get video information or play a live event.
 
-This SDK is written in Kotlin and we highly recommend developers to use it in kotlin.
+# Getting Started
 
-These are main modules of `straas-media-core-kt`:
-- MediaApiManager: Get media information
-- StraasPlayer: Player for Straas media
-- LiveEventListener: Observer of live event broadcast state and other properties
+This will show you how to use MediaCore SDK in kotlin.
+
+To use `straas-media-core-kt`, you will need to many execute [suspend functions](https://kotlinlang.org/docs/composing-suspending-functions.html#lazily-started-async), so you need a [CoroutineScope](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/coroutine-scope.html).  
+In our example, we use [lifecyclescope](https://developer.android.com/topic/libraries/architecture/coroutines#lifecyclescope) as the CoroutineScope.
+
+## Include
+Add dependency of SDK `straas-media-core-kt` in gradle file.  
+See [Using Straas Android SDK](https://github.com/Straas/Straas-android-sdk-sample#using-straas-android-sdk) for more information.
+
+## Enable Straas SDK
+Follow [Enable Straas SDK](https://github.com/Straas/Straas-android-sdk-sample/wiki/Enable-Straas-SDK) to enable Straas SDK.
+
+## Using MediaCore
+These are main components of `straas-media-core-kt`, please see each pages for more information:
+- **MediaApiManager**: Get media information
+- **StraasPlayer**: Player for Straas media
+- **LiveEventListener**: Observer of live event broadcast state and other properties
