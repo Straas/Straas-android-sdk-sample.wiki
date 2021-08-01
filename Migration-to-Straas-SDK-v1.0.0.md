@@ -164,6 +164,7 @@ lifecycleScope.launch {
 - IllegalStateException when execute [updateNickName](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#updateNickname-java.lang.String-) -> wrap it with **RequestRejectedException**
 - Remove unused Role: [GLOBAL_MANAGER](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/Role.html#GLOBAL_MANAGER) and [MASTER](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/Role.html#MASTER)
 - [updateUserRole](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html#updateUserRole-io.straas.android.sdk.messaging.User-io.straas.android.sdk.messaging.Role-) receive users label now.
+- There are still many little interface changes to make `straas-messaging-kt` kotlin friendly. 
 
 ### Implementation improvement
 
