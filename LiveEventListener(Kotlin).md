@@ -2,6 +2,8 @@
 
 **LiveEventListener** can observing the change of properties related with a live event.
 
+If you haven't read [MediaCore(Kotlin)](https://github.com/Straas/Straas-android-sdk-sample/wiki/MediaCore(Kotlin)), please read it first.
+
 ## Create LiveEventListener
 
 - Use straasCore.createLiveEventListener to create a LiveEventListener:
