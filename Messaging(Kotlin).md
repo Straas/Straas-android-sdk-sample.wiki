@@ -80,3 +80,86 @@ lifecycleScope.launch {
     chatroomManager.removeMessage(mnessage)
 }
 ```
+
+### Listen events
+You can get events of a chatroom to get the real-time change or information about this chatroom.
+```kotlin
+lifecycleScope.launch {
+    chatroomManager.events.collect { event -> 
+        when (event) {
+            is Event.AggregatedDataAdded -> TODO()
+            is Event.ChatModeChanged -> TODO()
+            is Event.ConnectError -> TODO()
+            Event.Connected -> TODO()
+            Event.Disconnected -> TODO()
+            is Event.InputIntervalChanged -> TODO()
+            is Event.MessageAdded -> TODO()
+            Event.MessageFlushed -> TODO()
+            is Event.MessageRemoved -> TODO()
+            is Event.MetadataUpdated -> TODO()
+            is Event.PinnedMessageUpdated -> TODO()
+            is Event.RawDataAdded -> TODO()
+            is Event.UserCount -> TODO()
+            is Event.UserJoined -> TODO()
+            is Event.UserLeft -> TODO()
+            is Event.UserUpdated -> TODO()
+        }
+    }
+}
+```
+
+To handle new messages in the chatroom:
+```kotlin
+lifecycleScope.launch {
+    chatroomManager.events.collect { event ->
+        when (event) {
+            is Event.MessageAdded -> {
+                val newMessage = event.message
+                // handle new message
+            }
+        }
+    }
+}
+```
+
+Some events can be collect independently:
+```kotlin
+lifecycleScope.launch {
+    chatroomManager.chatMode.collect { chatMode ->
+        // handle new ChatMode
+    }
+}
+```
+
+### Error handle
+For all the suspend functions, you can catch it to get a Exception if something went wrong.  
+The Exception could be **BannedWordException**, [CancellationException](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.coroutines.cancellation/-cancellation-exception/), etc.
+```
+lifecycleScope.launch {
+    val chatroomName = "your chatroom name"
+    try {
+        chatroomManager.connect(chatroomName)
+    } catch (e: Exception) {
+        // handle exception
+    }
+}
+```
+
+
+You can get the error when you disconnect from the chatroom unexpectedly.
+```kotlin
+lifecycleScope.launch {
+    chatroomManager.events.collect { event ->
+        if (event is Event.ConnectError) {
+            val exception = event.error
+            // handle connect error
+        }
+    }
+}
+```
+
+### Disconnect
+If you want to leave the chatroom, remember to call **disconnect(...)** method to let the Straas server know you're leaving.
+```kotlin
+chatroomManager.disconnect()
+```
