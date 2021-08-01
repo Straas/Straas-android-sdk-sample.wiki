@@ -13,7 +13,7 @@ In this page, we use [lifecyclescope](https://developer.android.com/topic/librar
 Add dependency of SDK `straas-messaging-kt` in gradle file.  
 See [Using Straas Android SDK](https://github.com/Straas/Straas-android-sdk-sample#using-straas-android-sdk) for more information.
 
-## Validation
+## Enable Straas SDK
 Follow [Enable Straas SDK](https://github.com/Straas/Straas-android-sdk-sample/wiki/Enable-Straas-SDK) to enable Straas SDK.
 
 ## Using ChatroomManager
