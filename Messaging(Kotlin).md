@@ -122,7 +122,7 @@ lifecycleScope.launch {
 }
 ```
 
-Some events can be collect independently:
+Some properties in event can also be collect independently:
 ```kotlin
 lifecycleScope.launch {
     chatroomManager.chatMode.collect { chatMode ->
