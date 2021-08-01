@@ -1,6 +1,6 @@
 # Overview
 
-StraaS Messaging SDK provides an easy way to establish a Real-Time chatroom or message board!
+Straas Messaging SDK provides an easy way to establish a Real-Time chatroom or message board!
 
 # Getting Started
 
