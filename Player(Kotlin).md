@@ -2,6 +2,8 @@
 
 This page shows how to play Straas media in kotlin.
 
+If you haven't read [MediaCore(Kotlin)](https://github.com/Straas/Straas-android-sdk-sample/wiki/MediaCore(Kotlin)), please read it first.
+
 You can use StraasPlayer to play Straas media.
 
 ## Create StraasPlayer
