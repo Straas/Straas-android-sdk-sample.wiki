@@ -163,3 +163,6 @@ If you want to leave the chatroom, remember to call **disconnect(...)** method t
 ```kotlin
 chatroomManager.disconnect()
 ```
+
+### Other functions
+There are still more functions of ChatroomManager, see **API document** for more information.
