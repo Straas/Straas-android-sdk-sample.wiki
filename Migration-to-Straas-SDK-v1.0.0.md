@@ -36,7 +36,9 @@ The usage are the same, see **StraasMember** for more information.
 
 ## media-core-kt
 
-`straas-media-core-kt` is a whole new version of `straas-media-core` written in kotlin. We don't use [StraasMediaCore](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html) or [MediaBrowser](https://developer.android.com/reference/android/media/browse/MediaBrowser) as the interface in this version. Instead, we design our own interface for better flexibility.
+`straas-media-core-kt` is a whole new version of `straas-media-core` written in kotlin.  
+We don't use [StraasMediaCore](https://straas.github.io/Straas-android-sdk-sample/io/straas/android/sdk/media/StraasMediaCore.html) or [MediaBrowser](https://developer.android.com/reference/android/media/browse/MediaBrowser) as the interface in this version.  
+Instead, we design our own interface for better flexibility.
 
 ### Here are some mapping for old functions to new functions:
 
@@ -87,8 +89,69 @@ The usage are the same, see **StraasMember** for more information.
 - BroadcastStateV2 will change to NULL if errors happen.
 
 
-### Other changes
+### Document
 
 - There are still some functions change. To know how to use them, please read [MediaCore(Kotlin)](https://github.com/Straas/Straas-android-sdk-sample/wiki/MediaCore(Kotlin)).
 
+
 ## messaging-kt
+
+`straas-messaging-kt` is a new version of `straas-messaging` written in kotlin.  
+We keep most of the functions, but change the interfaces to make it more friendly for kotlin developers.  
+So, you can benefit from it by using kotlin APIs.
+
+### Suspend function
+Many functions are implemented in suspend function, so you can control it by CoroutineScope and make your code cleaner.  
+For example:
+```kotlin
+lifecycleScope.launch {
+    val chatroomName = "your chatroom name"
+    try {
+        chatroomManager.connect(chatroomName)
+    } catch (e: Exception) {
+        // handle exception
+    }
+}
+```
+
+### Using Flow
+We use the [Flow API](https://developer.android.com/kotlin/flow) in the SDK.  You can use it to make your code cleaner.  
+For example:  
+- Get user count by StateFlow
+```kotlin
+val userCount = chatroomManager.userCount.value
+// handle user count
+```
+- Observe the change of user count by StateFlow
+```kotlin
+lifecycleScope.launch {
+    chatroomManager.userCount.collect { userCount -> 
+        // handle the change of user count
+    }
+}
+```
+
+- Besides, we use SharedFlow to implement Event listener, so you can use collect to observe new events:
+```kotlin
+lifecycleScope.launch {
+    chatroomManager.events.collect { event ->
+        if (event is Event.ConnectError) {
+            val exception = event.error
+            // handle connect error
+        }
+    }
+}
+```
+- Some properties in event can also be collected independently
+```kotlin
+lifecycleScope.launch {
+    chatroomManager.chatMode.collect { chatMode ->
+        // handle new ChatMode
+    }
+}
+``` 
+
+
+### Document
+
+- To know more about how to use `straas-messaging-kt`, please read [Messaging(Kotlin)](https://github.com/Straas/Straas-android-sdk-sample/wiki/Messaging(Kotlin)).
