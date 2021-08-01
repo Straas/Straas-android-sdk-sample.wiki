@@ -14,7 +14,7 @@ Add dependency of SDK `straas-messaging-kt` in gradle file.
 See [Using Straas Android SDK](https://github.com/Straas/Straas-android-sdk-sample#using-straas-android-sdk) for more information.
 
 ## Validation
-Follow [this page](https://github.com/Straas/Straas-android-sdk-sample/wiki/Use-Straas-SDK) to enable Straas SDK.
+Follow [Enable Straas SDK](https://github.com/Straas/Straas-android-sdk-sample/wiki/Enable-Straas-SDK) to enable Straas SDK.
 
 ## Using ChatroomManager
 Now, you can start to do operation about a chatroom by ChatroomMnager, which is the main component of ChatroomMnager.  
