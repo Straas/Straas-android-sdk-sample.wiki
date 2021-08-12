@@ -166,3 +166,7 @@ chatroomManager.disconnect()
 
 ### Other functions
 There are still more functions of ChatroomManager, see **API document** for more information.
+
+# Sample
+
+We have a module `SampleMessagingKt` for demonstrating how to use messaging-kt SDK, you can check it in this repository.
