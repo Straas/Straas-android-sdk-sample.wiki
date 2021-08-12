@@ -27,9 +27,5 @@
  * [[Messaging]]
  * [[Messaging UI]]
 
-## CirCall
- * [[Single Video Call | CirCall-Single-Video-Call]]
- * [[IPCam Broadcasting | CirCall-IPCam-Broadcasting]]
-
 ## API document
  * [Java document](https://straas.github.io/Straas-android-sdk-sample/)
