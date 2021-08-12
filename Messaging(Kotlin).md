@@ -131,6 +131,37 @@ lifecycleScope.launch {
 }
 ```
 
+### Interact with aggregated data
+Aggregated data is another type of text which would be aggregated by Straas server.  
+See [data channel](https://github.com/Straas/Straas-web-document/wiki/Messaging-Service-Concept#data-channel-web-ios-android) for more information.
+
+You can use sendAggregatedData to send any text you want to aggregate.
+```kotlin
+lifecycleScope.launch {
+    chatroomManager.sendAggregatedData("like")
+}
+```
+
+Then, use event to receive text and count of the added aggregated data.
+```kotlin
+viewModelScope.launch {
+    chatroomManager.events.collect {
+        if (it is AggregatedDataAdded) {
+            for ((key, value) in it.addedAggregatedData) {
+                Log.d(TAG, "new aggregated data: key=$key, value = $value")
+            }
+        }
+    }
+}
+```
+
+Or just get the total aggregated
+```kotlin
+for ((key, value) in chatroomManager.totalAggregatedData) {
+    Log.d(TAG, "total aggregated data: key=$key, value = $value")
+}
+```
+
 ### Error handle
 For all the suspend functions, you can catch it to get a Exception if something went wrong.  
 The Exception could be **BannedWordException**, [CancellationException](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.coroutines.cancellation/-cancellation-exception/), etc.
