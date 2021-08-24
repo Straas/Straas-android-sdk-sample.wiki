@@ -1,5 +1,6 @@
 ## Authentication
  * [[Using Straas SDK]]
+   * [[Registering your App|Using Straas SDK#add-straas-sdk]]
    * [[Registering your App|Using Straas SDK#registering-your-application]]
    * [[Setup Introduction|Using Straas SDK#set-straas-client-id]]
    * [[Validation|Using Straas SDK#Validation]]
