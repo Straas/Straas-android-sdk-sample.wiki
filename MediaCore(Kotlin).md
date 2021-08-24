@@ -11,7 +11,7 @@ In our example, we use [lifecyclescope](https://developer.android.com/topic/libr
 
 ## Include
 Add dependency of SDK `straas-media-core-kt` in gradle file.  
-See [Add Straas Android SDK](https://github.com/Straas/Straas-android-sdk-sample/wiki/Using-Straas-SDK#add-straas-sdk) for more information.
+See [Add Straas Android SDK](https://github.com/Straas/Straas-android-sdk-sample/wiki/Using-Straas-Android-SDK#add-straas-android-sdk) for more information.
 
 ## Enable Straas SDK
 Follow [Enable Straas SDK](https://github.com/Straas/Straas-android-sdk-sample/wiki/Enable-Straas-SDK) to enable Straas SDK.
