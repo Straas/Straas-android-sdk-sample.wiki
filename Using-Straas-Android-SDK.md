@@ -23,12 +23,12 @@ X.X.X is the your preferred version. For the version information, see
 
 - Media browser & playback:
 ```gradle
-implementation 'io.straas.android.sdk:straas-media-core-kt:X.X.X'
+implementation 'io.straas.android.sdk:straas-media-core:X.X.X'
 ```
 
 - ChatRoom:
 ```gradle
-implementation 'io.straas.android.sdk:straas-messaging-kt:X.X.X'
+implementation 'io.straas.android.sdk:straas-messaging:X.X.X'
 ```
 
 - Streaming:
