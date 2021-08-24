@@ -1,9 +1,9 @@
 ## Authentication
- * [[Enable Straas SDK]]
-   * [[Registering your App|Enable Straas SDK#registering-your-application]]
-   * [[Setup Introduction|Enable Straas SDK#set-straas-client-id]]
-   * [[Validation|Enable Straas SDK#Validation]]
-   * [[Troubleshooting|Enable Straas SDK#troubleshooting]]
+ * [[Using Straas SDK]]
+   * [[Registering your App|Using Straas SDK#registering-your-application]]
+   * [[Setup Introduction|Using Straas SDK#set-straas-client-id]]
+   * [[Validation|Using Straas SDK#Validation]]
+   * [[Troubleshooting|Using Straas SDK#troubleshooting]]
  * [[Straas Member]]
 
 ## Player
