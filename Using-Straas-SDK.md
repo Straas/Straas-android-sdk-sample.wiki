@@ -1,3 +1,42 @@
+# Add Straas SDK
+
+First, you need to add Straas SDK to your application.
+
+
+### 1. Add repositories
+
+Add repositories in the `build.gradle` file in the root of your project:
+
+```gradle
+repositories {
+    google()
+    maven { url "https://raw.githubusercontent.com/Straas/Straas-android-sdk-releases/main" }
+}
+```
+
+### 2. Add Straas module dependencies
+
+Then, add the dependencies in the `build.gradle` file of your application module:
+
+X.X.X is the your preferred version. For the version information, see
+[CHANGELOG](https://github.com/Straas/Straas-android-sdk-sample/blob/master/CHANGELOG.md)
+
+- Media browser & playback:
+```gradle
+implementation 'io.straas.android.sdk:straas-media-core-kt:X.X.X'
+```
+
+- ChatRoom:
+```gradle
+implementation 'io.straas.android.sdk:straas-messaging-kt:X.X.X'
+```
+
+- Streaming:
+```gradle
+implementation 'io.straas.android.sdk:straas-streaming:X.X.X'
+```
+
+
 # Registering your application
 You need to register your application, including your digitally signed `.apk` file's public certificate in the [Straas CMS](https://cms.straas.io/#/applications), to be able to use all the Straas Android SDK modules. The following steps explain how to register your application and certificate as well as how to set up your application's authorization credentials.
 
