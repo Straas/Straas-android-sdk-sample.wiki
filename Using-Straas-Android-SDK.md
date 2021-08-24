@@ -1,4 +1,4 @@
-# Add Straas SDK
+# Add Straas Android SDK
 
 First, you need to add Straas SDK to your application.
 
