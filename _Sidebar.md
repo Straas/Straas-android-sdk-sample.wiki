@@ -1,10 +1,10 @@
 ## Authentication
  * [[Using Straas Android SDK]]
-   * [[Add Straas Android SDK|Using Straas SDK#add-straas-android-sdk]]
-   * [[Registering your App|Using Straas SDK#registering-your-application]]
-   * [[Setup Introduction|Using Straas SDK#set-straas-client-id]]
-   * [[Validation|Using Straas SDK#Validation]]
-   * [[Troubleshooting|Using Straas SDK#troubleshooting]]
+   * [[Add Straas Android SDK|Using Straas Android SDK#add-straas-android-sdk]]
+   * [[Registering your App|Using Straas Android SDK#registering-your-application]]
+   * [[Setup Introduction|Using Straas Android SDK#set-straas-client-id]]
+   * [[Validation|Using Straas Android SDK#Validation]]
+   * [[Troubleshooting|Using Straas Android SDK#troubleshooting]]
  * [[Straas Member]]
 
 ## Player
